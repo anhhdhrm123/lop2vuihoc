@@ -357,6 +357,29 @@ nav.tabs button[data-tab=onthi].on{background:#e11d48;color:#fff}
 details.psg{margin-bottom:10px}details.psg summary{cursor:pointer;font-size:.9rem}
 .otcard{border:2px solid #fecdd3;background:linear-gradient(180deg,#fff,#fff7f7)}
 @media print{.ptl{border:0;background:none;color:#000;padding:0}.tomtat{border:1px solid #000;background:none}}
+/* ---------- báo cáo cho bố mẹ ---------- */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-top:12px}
+.kpi{background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.kl{font-size:.82rem;color:var(--muted);font-weight:800}.kv{font-size:1.6rem;font-weight:900;line-height:1.2}.kv small{font-size:.9rem;color:var(--muted)}.ks{font-size:.8rem;color:var(--muted)}
+.up{color:#15803d;font-weight:900}.down{color:#b91c1c;font-weight:900}.flat{color:#64748b;font-weight:800}
+.bchart{width:100%;height:auto;display:block}
+.bchart .grid{stroke:#e2e8f0;stroke-width:1}.bchart .grid.goal{stroke:#86efac;stroke-dasharray:4 4}
+.bchart .ax{font-size:11px;fill:#64748b;font-family:inherit}
+.bchart .bar{fill:#3b82f6}.bchart .bar:hover{fill:#1d4ed8}
+.bchart .ln{fill:none;stroke:#2563eb;stroke-width:2;stroke-linejoin:round}
+.bchart .dot{fill:#2563eb;stroke:#fff;stroke-width:2}
+#ctip{position:fixed;z-index:120;display:none;background:var(--ink);color:#fff;font-size:.85rem;font-weight:700;padding:6px 10px;border-radius:8px;pointer-events:none;max-width:220px}
+.mbar{display:inline-block;width:70px;height:8px;background:#e2e8f0;border-radius:6px;overflow:hidden;margin-right:6px;vertical-align:middle}.mbar i{display:block;height:100%;border-radius:6px}
+.stt{font-weight:800;white-space:nowrap}
+.tblwrap{overflow-x:auto}.bct{width:100%}.bct td,.bct th{vertical-align:middle}
+.bccm{padding-left:4px;list-style:none;margin:0}.bccm li{padding:8px 0;border-bottom:1px dashed var(--line);line-height:1.55}.bccm li:last-child{border:0}
+.wlist li{margin-bottom:10px;line-height:1.5}
+.pkt{width:100%;border-collapse:collapse;text-align:center;margin:6px 0}.pkt td{border:1px solid #999;padding:6px}
+.bcp h3{margin:12px 0 4px;break-after:avoid;page-break-after:avoid}.bcp svg,.bcp li,.bcp table{break-inside:avoid;page-break-inside:avoid}.bcp .bchart{max-height:46mm}
+@media print{.bcp .bchart .bar{fill:#555}.bcp .bchart .ln{stroke:#000}.bcp .bchart .dot{fill:#000}.bcp .mbar{border:1px solid #999}}
+.bct td:nth-child(4),.bct td:nth-child(5),.bct td:nth-child(7){white-space:nowrap}
+.bct .btn{white-space:nowrap}
+.bcnav{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;min-width:0}.bcnav h2{margin:0;font-size:clamp(1.05rem,3.6vw,1.4rem)}
 </style>
 </head>
 <body>
@@ -380,7 +403,7 @@ details.psg{margin-bottom:10px}details.psg summary{cursor:pointer;font-size:.9re
       <button data-tab="tn">🏆 Trạng Nguyên</button>
       <button data-tab="thi">📝 Đề ôn thi</button>
       <button data-tab="phieu">🖨️ Phiếu in</button>
-      <button data-tab="ph">⚙️ Phụ huynh</button>
+      <button data-tab="ph">📊 Phụ huynh</button>
     </nav>
   </div>
 </header>
@@ -430,9 +453,26 @@ let memOnly = false;
 function loadState() { try { const x = JSON.parse(localStorage.getItem(KEY) || 'null'); if (x) S = Object.assign(S, x); } catch (e) { memOnly = true; } }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { memOnly = true; } }
 function addStars(n) { S.stars += n; save(); const el = $('#stars'); if (el) el.textContent = S.stars; }
-function logResult(subject, title, right, total) {
+function logResult(subject, title, right, total, dur, pts) {
   S.hist.unshift({d: new Date().toLocaleString('vi-VN'), s: subject, t: title, r: right, n: total});
-  S.hist = S.hist.slice(0, 60); save();
+  S.hist = S.hist.slice(0, 60);
+  S.sess = S.sess || []; S.sess.push([Math.floor(Date.now() / 1000), subject, String(title).slice(0, 80), right, total, dur || 0, pts ?? null]);
+  if (S.sess.length > 800) S.sess.splice(0, S.sess.length - 800);
+  save();
+}
+/* ---------- ghi lại từng câu để làm báo cáo cho bố mẹ ---------- */
+// res: 2 = đúng ngay lần đầu, 1 = đúng sau khi làm lại, 0 = sai / bỏ qua
+function track(q, meta, res) {
+  if (!q || q.type === 'write' || q._tracked || !meta) return; q._tracked = 1;
+  const subj = meta.subject || 'khac', sk = q.sk || (subj === 'tv' ? 'dochieu' : subj + '_khac'), ts = Math.floor(Date.now() / 1000);
+  S.log = S.log || []; S.log.push([ts, subj, sk, res]); if (S.log.length > 8000) S.log.splice(0, S.log.length - 8000);
+  if (res < 2) {
+    S.wrong = S.wrong || [];
+    const txt = strip(String(q.q).replace(/<details class="psg"[\s\S]*?<\/details>/, '').replace(/<span class="ptl">[^<]*<\/span>/, '').replace(/\{\d\}/g, '…'));
+    S.wrong.push([ts, subj, sk, txt.slice(0, 170), String(ansText(q)).slice(0, 70), res]);
+    if (S.wrong.length > 400) S.wrong.splice(0, S.wrong.length - 400);
+  }
+  save();
 }
 
 /* ---------- GIỌNG ĐỌC: ưu tiên giọng tiếng Việt miền Bắc ---------- */
@@ -569,7 +609,7 @@ function hasInput(q, root) {
 }
 // questions: mảng Q; meta: {title, subject:'toan'|'tv'|'ta', back(), onDone(score)}
 function runQuiz(questions, meta) {
-  QZ = {qs: questions, i: 0, right: 0, tries: 0, meta};
+  QZ = {qs: questions, i: 0, right: 0, tries: 0, meta, t0: Date.now()};
   const v = $('#view'); TTS.stop();
   const draw = () => {
     const q = QZ.qs[QZ.i]; q._locked = false; q._sel = undefined; QZ.tries = 0;
@@ -583,7 +623,7 @@ function runQuiz(questions, meta) {
     $('#qspk').onclick = () => q.lang === 'en' && q.speakText ? TTS.speak(q.speakText, 'en') : TTS.speak(q.speak || mathSpeak(q.q), 'vi');
     if (q.listen) { $('#qlisten').onclick = () => TTS.speak(q.listen.text, q.listen.lang || 'vi', {rate: q.listen.rate}); setTimeout(() => $('#qlisten')?.click(), 350); }
     if (q.hint) $('#qhint').onclick = () => { $('#fb').innerHTML = `<div class="fb note">💡 ${q.hint}</div>`; };
-    $('#qskip').onclick = () => next();
+    $('#qskip').onclick = () => { if (!q._locked) track(q, meta, 0); next(); };
     $('#qcheck').onclick = () => {
       const qc = $('#qc');
       if (q._locked) return next();
@@ -591,13 +631,14 @@ function runQuiz(questions, meta) {
       const ok = checkQ(q, qc); QZ.tries++;
       if (ok) {
         if (QZ.tries === 1) { QZ.right++; addStars(1); q._ok = true; }
+        track(q, meta, QZ.tries === 1 ? 2 : 1);
         q._locked = true; SND.ok();
         $('#fb').innerHTML = `<div class="fb ok">✅ <b>${pick(['Đúng rồi!', 'Giỏi quá!', 'Chính xác!', 'Tuyệt vời!'])}</b>${q.explain ? '<br>' + q.explain : ''}</div>`;
         $('#qcheck').textContent = QZ.i + 1 < QZ.qs.length ? 'Câu tiếp →' : 'Xem kết quả';
       } else if (QZ.tries < 2 && q.type !== 'choice') {
         SND.bad(); $('#fb').innerHTML = `<div class="fb bad">❌ Chưa đúng. Em thử lại một lần nữa nhé!${q.hint ? '<br>💡 ' + q.hint : ''}</div>`;
       } else {
-        SND.bad(); q._locked = true;
+        SND.bad(); q._locked = true; track(q, meta, 0);
         if (q.type === 'num' || q.type === 'multi' || q.type === 'text') { const a = Array.isArray(q.ans) ? q.ans : [q.ans]; $$('#qc input.blank').forEach(inp => { inp.value = String(a[+inp.dataset.k] ?? a[0]).split('|')[0]; }); }
         $('#fb').innerHTML = `<div class="fb bad">❌ Chưa đúng. Đáp án: <b>${esc(ansText(q))}</b>${q.explain ? '<br>' + q.explain : ''}</div>`;
         $('#qcheck').textContent = QZ.i + 1 < QZ.qs.length ? 'Câu tiếp →' : 'Xem kết quả';
@@ -608,7 +649,7 @@ function runQuiz(questions, meta) {
   const end = () => {
     const n = QZ.qs.length, r = QZ.right, pct = Math.round(r / n * 100);
     const pts = meta.points ? Math.round(QZ.qs.reduce((p, q) => p + (q._ok ? (q.pts || 0) : 0), 0) * 100) / 100 : null;
-    logResult(meta.subject, meta.title, r, n);
+    logResult(meta.subject, meta.title, r, n, Math.min(3600, Math.round((Date.now() - QZ.t0) / 1000)), pts);
     if (meta.onDone) meta.onDone(pct, pts);
     const msg = pct >= 90 ? 'Xuất sắc! 🏆' : pct >= 70 ? 'Làm tốt lắm! 🌟' : pct >= 50 ? 'Cố lên một chút nữa! 💪' : 'Mình ôn lại rồi làm tiếp nhé! 📚';
     v.innerHTML = `<div class="quiz"><div class="card result"><div style="font-size:3.5rem">${pct >= 70 ? '🎉' : '🌱'}</div><div class="score">${pts !== null ? `${String(pts).replace('.', ',')} điểm` : `${r}/${n}`}</div>${pts !== null ? `<p><b>${r}/${n}</b> câu đúng ngay lần đầu · thang điểm 10 như đề thật</p>` : ''}<h2>${msg}</h2>
@@ -675,8 +716,8 @@ const SUBJ_NAME = {toan: 'Toán', tv: 'Tiếng Việt', ta: 'Tiếng Anh'};
 // doc: {title, subject, sections:[{h, qs, html}], key:bool, extraPages:[html], time}
 function printDoc(doc) {
   let n = 0; const keys = [];
-  const head = `<div class="ph"><div>Trường: ${(typeof CHILD !== 'undefined' && CHILD.truong) ? esc(CHILD.truong) : '..........................'}<br>Lớp: ${(typeof CHILD !== 'undefined' && CHILD.lop) ? esc(CHILD.lop) : '2......'}</div><div class="t">${esc(doc.title)}<div style="font-size:11pt;font-weight:700">Môn ${SUBJ_NAME[doc.subject] || ''}${doc.time ? ' · Thời gian: ' + doc.time : ''}</div></div><div style="text-align:right">Ngày ...... tháng ...... năm 20......</div></div>
-    <div class="pinfo">Họ và tên: <b>${(typeof CHILD !== 'undefined' && CHILD.full) ? esc(CHILD.full) : '.......................................'}</b> &nbsp;&nbsp; Điểm: ........ &nbsp; Nhận xét: .......................................</div>`;
+  const head = `<div class="ph"><div>Trường: ${(typeof CHILD !== 'undefined' && CHILD.truong) ? esc(CHILD.truong) : '..........................'}<br>Lớp: ${(typeof CHILD !== 'undefined' && CHILD.lop) ? esc(CHILD.lop) : '2......'}</div><div class="t">${esc(doc.title)}<div style="font-size:11pt;font-weight:700">${doc.headSub || 'Môn ' + (SUBJ_NAME[doc.subject] || '')}${doc.time ? ' · Thời gian: ' + doc.time : ''}</div></div><div style="text-align:right">Ngày ...... tháng ...... năm 20......</div></div>
+    ${doc.noInfo ? '' : ''}<div class="pinfo" ${doc.noInfo ? 'style="display:none"' : ''}>Họ và tên: <b>${(typeof CHILD !== 'undefined' && CHILD.full) ? esc(CHILD.full) : '.......................................'}</b> &nbsp;&nbsp; Điểm: ........ &nbsp; Nhận xét: .......................................</div>`;
   let body = '';
   for (const sec of doc.sections) {
     if (sec.h) body += `<div class="psec">${sec.h}</div>`;
@@ -1508,7 +1549,7 @@ TA.listenSent = u => { const p = pick(u.p), s = p[0].replace(' – ', ' '), w0 =
   const o = opts(s, c, 3); return Q({type: 'choice', lang: 'en', q: 'Listen and choose the sentence. <span class="muted small">(Nghe và chọn câu đúng)</span>', opts: o, ans: s, explain: `<b>${s}</b> – ${p[1]}`, listen: {text: s, lang: 'en', rate: .8}, speak: 'Nghe và chọn câu đúng'}); };
 TA.meaning = u => { const w = pick(u.w.concat(u.x)), c = sample(ALLW.filter(x => x.w !== w[0]).map(x => x.vi), 3); return Q({type: 'choice', q: `Từ <b class="big">${w[0]}</b> nghĩa là gì?`, opts: shuffle([w[1], ...c]), ans: w[1], explain: `${w[0]} – <b>${w[1]}</b>`, listen: {text: w[0], lang: 'en'}, speak: 'Từ này nghĩa là gì?'}); };
 const TA_KINDS = {listen: '🎧 Nghe – chọn tranh', look: '👀 Nhìn tranh – chọn từ', letter: '🔡 Điền chữ còn thiếu', meaning: '🇻🇳 Hiểu nghĩa của từ', listenSent: '🗣️ Nghe – chọn câu', sentence: '🧩 Sắp xếp câu'};
-function makeTASet(unitNums, n, kinds) { kinds = kinds || Object.keys(TA_KINDS); const qs = []; let g = 0; while (qs.length < n && g++ < n * 10) { const u = UNITS[pick(unitNums) - 1], k = kinds[qs.length % kinds.length], q = TA[k](u); q.lv = 0; if (!qs.some(x => x.q === q.q && x.ans === q.ans)) qs.push(q); } return qs; }
+function makeTASet(unitNums, n, kinds) { kinds = kinds || Object.keys(TA_KINDS); const qs = []; let g = 0; while (qs.length < n && g++ < n * 10) { const u = UNITS[pick(unitNums) - 1], k = kinds[qs.length % kinds.length], q = TA[k](u); q.lv = 0; q.sk = q.sk || 'ta_' + k; if (!qs.some(x => x.q === q.q && x.ans === q.ans)) qs.push(q); } return qs; }
 /* =====================================================================
    Phần giao diện: Trang chủ · Toán · Tiếng Việt · Tiếng Anh · Đề ôn thi · Phiếu in · Phụ huynh
    ===================================================================== */
@@ -1900,8 +1941,8 @@ function doMission(key) {
   if (MISSIONS.every(m => S.mission[m[0]])) { setTimeout(() => { addStars(5); const st = giveSticker(); confetti(); TTS.speak(`${nm()} đã hoàn thành cả ba nhiệm vụ hôm nay. Con được thưởng năm sao và một sticker!`); showModal(`<div style="font-size:4rem">${st || '🏆'}</div><h2>Hoàn thành nhiệm vụ hôm nay!</h2><p>${esc(nm())} được thưởng <b>5 ⭐</b> và sticker mới. Chuỗi học: <b>🔥 ${S.streak} ngày</b>.</p>`); }, 900); }
 }
 const _logResult = logResult;
-logResult = function (subject, title, right, total) {
-  _logResult(subject, title, right, total);
+logResult = function (subject, title, right, total, dur, pts) {
+  _logResult(subject, title, right, total, dur, pts); if (subject === 'game') return;
   if (subject === 'toan') doMission('toan'); else if (subject === 'tv' || subject === 'ta') doMission('tvta');
   if (total && right / total >= .8) { confetti(); TTS.speak(praise()); }
 };
@@ -1954,7 +1995,7 @@ function bestSet(key, val, higherBetter = true) { const b = S.best[key]; if (b =
 function gameHead(title, extra = '') { return `<div class="qhead"><button class="btn ghost sm" id="gback">← Trò chơi</button><b style="font-size:1.15rem">${title}</b><span class="grow"></span>${extra}</div>`; }
 function bindBack() { $('#gback').onclick = () => go('game'); }
 function gameEnd(key, title, msg, stars) {
-  doMission('play'); if (stars) addStars(stars); if (stars >= 3) { const s = giveSticker(); if (s) msg += `<br>🎁 Sticker mới: <span style="font-size:2rem">${s}</span>`; }
+  logResult('game', title, stars || 0, 3); doMission('play'); if (stars) addStars(stars); if (stars >= 3) { const s = giveSticker(); if (s) msg += `<br>🎁 Sticker mới: <span style="font-size:2rem">${s}</span>`; }
   confetti(); TTS.speak(praise());
   showModal(`<div style="font-size:3.5rem">${stars >= 3 ? '🏆' : stars >= 2 ? '🌟' : '👍'}</div><h2>${title}</h2><p>${msg}</p><p>Nhận thêm <b>${stars} ⭐</b></p>`, 'Chơi tiếp');
 }
@@ -2921,17 +2962,17 @@ function ltvcFromRead(p) {
   const qs = [];
   const k = pick(['sv', 'hd', 'dd']), others = ['sv', 'hd', 'dd'].filter(x => x !== k), right = pick(p[k]);
   const wrong = sample([...p[others[0]], ...p[others[1]]], 3);
-  qs.push(Q({type: 'choice', q: `Trong bài “${esc(p.t)}”, từ nào là <b>từ chỉ ${LOAITU[k]}</b>?`, opts: shuffle([right, ...wrong]), ans: right, explain: `“${right}” là từ chỉ ${LOAITU[k]}. Từ chỉ sự vật: người, con vật, đồ vật, cây cối… Từ chỉ hoạt động: việc làm. Từ chỉ đặc điểm: màu sắc, hình dáng, tính nết…`, hint: 'Hỏi thử: từ này chỉ cái gì, làm gì hay như thế nào?'}));
+  qs.push(Q({sk: 'tuloai', type: 'choice', q: `Trong bài “${esc(p.t)}”, từ nào là <b>từ chỉ ${LOAITU[k]}</b>?`, opts: shuffle([right, ...wrong]), ans: right, explain: `“${right}” là từ chỉ ${LOAITU[k]}. Từ chỉ sự vật: người, con vật, đồ vật, cây cối… Từ chỉ hoạt động: việc làm. Từ chỉ đặc điểm: màu sắc, hình dáng, tính nết…`, hint: 'Hỏi thử: từ này chỉ cái gì, làm gì hay như thế nào?'}));
   const two = sample(['sv', 'hd', 'dd'], 1)[0], list = sample(p[two], 3), mix = shuffle([...list, ...sample(p[['sv', 'hd', 'dd'].find(x => x !== two)], 1)]);
   const odd = mix.find(x => !list.includes(x));
-  qs.push(Q({type: 'choice', q: `Từ nào <b>không cùng nhóm</b> với các từ còn lại? (các từ trong bài “${esc(p.t)}”)`, opts: mix, ans: odd, explain: `${list.map(x => '“' + x + '”').join(', ')} đều là từ chỉ ${LOAITU[two]}; “${odd}” thì không.`}));
+  qs.push(Q({sk: 'tuloai', type: 'choice', q: `Từ nào <b>không cùng nhóm</b> với các từ còn lại? (các từ trong bài “${esc(p.t)}”)`, opts: mix, ans: odd, explain: `${list.map(x => '“' + x + '”').join(', ')} đều là từ chỉ ${LOAITU[two]}; “${odd}” thì không.`}));
   const [c, kc] = pick(p.cau);
-  qs.push(Q({type: 'choice', q: `Câu “<i>${esc(c)}</i>” thuộc kiểu câu nào?`, opts: Object.values(KIEUCAU), ans: KIEUCAU[kc], explain: {gt: 'Câu giới thiệu trả lời câu hỏi: Ai (cái gì, con gì) <b>là gì</b>?', hd: 'Câu nêu hoạt động trả lời câu hỏi: Ai (con gì) <b>làm gì</b>?', dd: 'Câu nêu đặc điểm trả lời câu hỏi: Ai (cái gì, con gì) <b>thế nào</b>?'}[kc]}));
+  qs.push(Q({sk: 'kieucau', type: 'choice', q: `Câu “<i>${esc(c)}</i>” thuộc kiểu câu nào?`, opts: Object.values(KIEUCAU), ans: KIEUCAU[kc], explain: {gt: 'Câu giới thiệu trả lời câu hỏi: Ai (cái gì, con gì) <b>là gì</b>?', hd: 'Câu nêu hoạt động trả lời câu hỏi: Ai (con gì) <b>làm gì</b>?', dd: 'Câu nêu đặc điểm trả lời câu hỏi: Ai (cái gì, con gì) <b>thế nào</b>?'}[kc]}));
   qs.push(genTV('daucau', 2, 0));
   qs.push(Q({type: 'write', q: esc(p.dat[0]), lines: 2, keyText: 'Ví dụ: ' + p.dat[1]}));
   return qs;
 }
-function readQs(p) { return p.qs.map(([q, a, w]) => Q({type: 'choice', q, opts: shuffle([a, ...w]), ans: a, explain: 'Em đọc lại đoạn có chứa câu trả lời nhé.', speak: q})); }
+function readQs(p) { return p.qs.map(([q, a, w]) => Q({sk: 'dochieu', type: 'choice', q, opts: shuffle([a, ...w]), ans: a, explain: 'Em đọc lại đoạn có chứa câu trả lời nhé.', speak: q})); }
 function passageBox(p) { return `<div class="pbox" style="line-height:1.65"><b>${esc(p.t)}</b><br>${esc(p.text)}<div class="small" style="text-align:right;font-style:italic">(Bài đọc do app biên soạn)</div></div>`; }
 
 // Đề Đọc – hiểu (thời gian 35 phút)
@@ -3119,6 +3160,225 @@ VIEWS.home = arg => {
   $('#hpall').onclick = () => go('onthi');
 };
 
+/* =====================================================================
+   BÁO CÁO HỌC TẬP CHO BỐ MẸ – theo buổi học (ngày), tuần, tháng
+   Dữ liệu: S.log [giây, môn, kĩ năng, kết quả 2/1/0], S.sess [giây, môn, tên bài, đúng, tổng, giây học, điểm], S.wrong
+   ===================================================================== */
+const BC_SUBJ = {toan: ['➗', 'Toán'], tv: ['📖', 'Tiếng Việt'], ta: ['🔤', 'Tiếng Anh'], tn: ['🏆', 'Trạng Nguyên'], game: ['🎮', 'Trò chơi']};
+const DOMAIN = {
+  toan: {so: ['Số, đọc – viết – so sánh số', ['so100', 'tiaso', 'tram_chuc', 'tron_tram', 'ss_tron', 'so3cs', 'tong3', 'ss3', 'phantich', 'sapxep', 'dayso', 'lientruoc']],
+    pt: ['Cộng, trừ (tính nhẩm, đặt tính, dãy tính)', ['thanhphan', 'ctkn100', 'cong20', 'tru20', 'cong21', 'cong22', 'tru21', 'tru22', 'cong1000', 'tru1000', 'nham1000', 'day2', 'ssbt', 'tenthanhphan', 'goiten', 'nhamnhanh', 'dattinh3', 'honkem']],
+    nc: ['Phép nhân, phép chia', ['nhan_yn', 'thuaso', 'bang2', 'bang5', 'chia_yn', 'sbc', 'bangchia2', 'bangchia5']],
+    dl: ['Đại lượng, đo lường (kg, lít, độ dài, tiền)', ['kg', 'lit', 'dodai', 'tien', 'donvi', 'tinhdonvi', 'cannang', 'dodoan']],
+    tg: ['Xem giờ, xem lịch', ['gio', 'lich', 'doigio', 'khoangtg', 'tuansau', 'ngaythang']],
+    hh: ['Hình học', ['hinh', 'thanghang', 'gapkhuc', 'tugiac', 'khoi', 'demhinh']],
+    gt: ['Giải toán có lời văn', ['bt_thembot', 'bt_nhieuit', 'bt100', 'bt_nhanchia', 'bt1000', 'bt_tomtat', 'bt_nguoc', 'bt_tach', 'bt_theott', 'bt_doan']],
+    nca: ['Toán nâng cao, tư duy', ['nc_thuantien', 'nc_chuso', 'nc_tronchuc', 'nc_thanhphan', 'nc_thaydoi', 'nc_suyluan', 'nc_chuoi']],
+    tk: ['Thống kê, xác suất', ['kiemdem', 'bieudo', 'khanang']]},
+  tv: {dh: ['Đọc hiểu', ['dochieu']], ct: ['Chính tả, chữ cái, viết hoa', ['ct_quytac', 'ct_phanbiet', 'abc', 'viethoa']],
+    ltvc: ['Luyện từ và câu, dấu câu', ['tuloai', 'kieucau', 'daucau', 'trainghia', 'tungu']], nn: ['Nói và nghe', ['loinoi', 'nghechon']]},
+  ta: {nghe: ['Nghe', ['ta_listen', 'ta_listenSent']], tu: ['Từ vựng', ['ta_look', 'ta_meaning']], chu: ['Chữ cái, chính tả', ['ta_letter']], cau: ['Câu', ['ta_sentence']]}
+};
+const BOTRO = {
+  so: 'Cho con đọc – viết số và so sánh hai số bằng cách nhìn chữ số hàng chục trước. Dùng que tính bó thành chục để con hiểu “chục – đơn vị”.',
+  pt: 'Ôn bảng cộng, trừ qua 10 mỗi ngày 5 phút. Khi đặt tính, nhắc con viết thẳng cột, tính từ phải sang trái, nhớ 1 sang hàng chục. Dãy tính thì làm lần lượt từ trái sang phải.',
+  nc: 'Đọc thuộc bảng nhân, chia 2 và 5 bằng cách đếm thêm 2, thêm 5. Dùng đồ vật thật chia đều thành nhóm.',
+  dl: 'Cho con cầm, cân, đong đồ thật trong nhà (túi gạo 1 kg, chai 1 lít, thước kẻ). Nhắc con luôn viết tên đơn vị sau kết quả.',
+  tg: 'Tập xem đồng hồ kim mỗi ngày gắn với giờ ăn, giờ ngủ. Xem lịch treo tường: “tuần sau” là cộng thêm 7 ngày, “tuần trước” là bớt 7 ngày.',
+  hh: 'Khi đếm hình: đếm hình nhỏ trước, rồi hình ghép từ 2, 3 hình nhỏ. Khi đo: đặt vạch 0 của thước trùng đầu đoạn thẳng.',
+  gt: 'Gạch chân từ khoá: “thêm, cả hai, nhiều hơn” → cộng; “bớt, còn lại, ít hơn, kém” → trừ. Bài “ngược” (A ít hơn B) thì nói lại thành “B nhiều hơn A” rồi mới tính. Luôn viết đủ lời giải, phép tính, đáp số.',
+  nca: 'Mỗi ngày làm 1 – 2 bài, cho con tự nói cách nghĩ. Với bài tổng, hiệu thay đổi, thử bằng ví dụ số nhỏ (10 − 4 = 6) để thấy quy luật.',
+  tk: 'Cho con đếm, ghi lại số đồ vật trong nhà rồi vẽ biểu đồ tranh đơn giản.',
+  dh: 'Cho con đọc to bài 2 lần, rồi hỏi “ai, ở đâu, làm gì, vì sao”. Khi làm trắc nghiệm, tìm câu trong bài có chứa đáp án rồi mới chọn.',
+  ct: 'Nghe – viết 5 phút mỗi ngày. Ghi riêng các từ con hay viết sai (s/x, ch/tr, l/n, dấu hỏi/ngã, c/k, g/gh, ng/ngh) và luyện lại vào hôm sau.',
+  ltvc: 'Hỏi “là gì? – làm gì? – thế nào?” để nhận ra câu giới thiệu, câu nêu hoạt động, câu nêu đặc điểm. Từ chỉ sự vật trả lời “cái gì, con gì”; hoạt động – “làm gì”; đặc điểm – “thế nào”.',
+  nn: 'Tập nói lời chào, cảm ơn, xin lỗi, đề nghị trong tình huống thật ở nhà.',
+  nghe: 'Nghe giọng mẫu nhiều lần, cho con nhắc lại to từng từ.', tu: 'Học 3 – 5 từ mỗi ngày bằng tranh, dán nhãn tiếng Anh lên đồ vật trong nhà.', chu: 'Cho con đánh vần từng chữ cái của từ, viết lại 2 lần.', cau: 'Đọc to mẫu câu, thay một từ để tạo câu mới.'
+};
+const SK_EXTRA = {day2: 'Dãy tính hai phép tính', ssbt: 'So sánh biểu thức', phantich: 'Đọc, viết, phân tích số', sapxep: 'Sắp xếp số', dayso: 'Dãy số có quy luật', tenthanhphan: 'Tìm tổng, hiệu', goiten: 'Gọi tên thành phần', lientruoc: 'Liền trước, liền sau', donvi: 'Chọn đơn vị đo', tinhdonvi: 'Tính với đơn vị đo', cannang: 'Cân thăng bằng', doigio: 'Đổi giờ (chiều, tối)', khoangtg: 'Khoảng thời gian', tuansau: 'Tuần trước, tuần sau', ngaythang: 'Số ngày trong tháng', demhinh: 'Đếm hình', bt_doan: 'Bài toán đoạn thẳng', bt_tomtat: 'Bài toán có tóm tắt', bt_nguoc: 'Bài toán “ngược” (ít hơn/nhiều hơn)', bt_tach: 'Bài toán tách tổng', bt_theott: 'Giải theo tóm tắt', nc_thuantien: 'Tính thuận tiện', nc_chuso: 'Tìm chữ số', nc_tronchuc: 'Số tròn chục ở giữa', nc_thanhphan: 'Bài toán về thành phần, cấu tạo số', nc_thaydoi: 'Tổng, hiệu thay đổi', nc_suyluan: 'Suy luận (nặng – nhẹ, cho – nhận)', nc_chuoi: 'Chuỗi phép tính', nhamnhanh: 'Tính nhẩm nhanh', dattinh3: 'Đặt tính có nhớ', dochieu: 'Đọc hiểu bài đọc'};
+function skName(subj, sk) {
+  if (subj === 'toan') return (typeof SK_NAME !== 'undefined' && SK_NAME[sk]) || SK_EXTRA[sk] || sk;
+  if (subj === 'tv') return (typeof TV_SKILLS !== 'undefined' && TV_SKILLS[sk]) || SK_EXTRA[sk] || sk;
+  if (subj === 'ta') return (typeof TA_KINDS !== 'undefined' && TA_KINDS[sk.replace('ta_', '')]) ? TA_KINDS[sk.replace('ta_', '')].replace(/^\S+\s/, '') : sk;
+  return sk;
+}
+function domOf(subj, sk) { const D = DOMAIN[subj]; if (!D) return null; for (const [k, [, list]] of Object.entries(D)) if (list.includes(sk)) return k; return null; }
+function domName(subj, d) { return DOMAIN[subj] && DOMAIN[subj][d] ? DOMAIN[subj][d][0] : 'Khác'; }
+
+/* ---------- thời gian ---------- */
+const dayStart = d => { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; };
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const dkey = ts => { const d = new Date(ts * 1000); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+const dm = d => `${d.getDate()}/${d.getMonth() + 1}`;
+function bcRange(mode, off) {
+  const t = dayStart(new Date());
+  if (mode === 'day') { const s = addDays(t, off); return {s, e: addDays(s, 1), label: `${THU[s.getDay()]}, ${dm(s)}/${s.getFullYear()}`, unit: 'buổi', ps: addDays(s, -7), pe: s, plabel: '7 ngày trước đó'}; }
+  if (mode === 'week') { const w = (t.getDay() + 6) % 7, s = addDays(t, -w + 7 * off), e = addDays(s, 7); return {s, e, label: `Tuần ${dm(s)} – ${dm(addDays(e, -1))}/${addDays(e, -1).getFullYear()}`, unit: 'tuần', ps: addDays(s, -7), pe: s, plabel: 'tuần trước'}; }
+  const s = new Date(t.getFullYear(), t.getMonth() + off, 1), e = new Date(s.getFullYear(), s.getMonth() + 1, 1);
+  return {s, e, label: `Tháng ${s.getMonth() + 1}/${s.getFullYear()}`, unit: 'tháng', ps: new Date(s.getFullYear(), s.getMonth() - 1, 1), pe: s, plabel: 'tháng trước'};
+}
+const inR = (ts, a, b) => ts >= a.getTime() / 1000 && ts < b.getTime() / 1000;
+function studySeconds(logs) { // cộng khoảng cách giữa các câu liên tiếp (tối đa 3 phút / câu)
+  let sec = 0; const ts = logs.map(l => l[0]).sort((a, b) => a - b);
+  ts.forEach((t, i) => { const g = i ? t - ts[i - 1] : 40; sec += g >= 0 && g <= 300 ? Math.min(Math.max(g, 8), 180) : 40; });
+  return sec;
+}
+const fmtDur = s => { const m = Math.round(s / 60); return m < 60 ? `${m} phút` : `${Math.floor(m / 60)} giờ ${m % 60 ? (m % 60) + ' phút' : ''}`.trim(); };
+const pctOf = a => a.length ? Math.round(a.filter(l => l[3] === 2).length / a.length * 100) : null;
+
+/* ---------- tổng hợp số liệu ---------- */
+function bcData(mode, off) {
+  const r = bcRange(mode, off), L = S.log || [], SS = S.sess || [];
+  const cur = L.filter(l => inR(l[0], r.s, r.e)), prev = L.filter(l => inR(l[0], r.ps, r.pe));
+  const sess = SS.filter(x => inR(x[0], r.s, r.e)), wrong = (S.wrong || []).filter(w => inR(w[0], r.s, r.e));
+  const days = new Set(cur.map(l => dkey(l[0])).concat(sess.map(x => dkey(x[0]))));
+  const bySubj = {}; for (const sj of ['toan', 'tv', 'ta']) { const a = cur.filter(l => l[1] === sj), b = prev.filter(l => l[1] === sj); if (a.length || b.length) bySubj[sj] = {n: a.length, p: pctOf(a), pp: pctOf(b), pn: b.length}; }
+  const dom = {};
+  for (const l of cur) { const d = domOf(l[1], l[2]) || 'khac', k = l[1] + ':' + d; (dom[k] = dom[k] || {subj: l[1], d, cur: [], prev: [], sk: {}}).cur.push(l); dom[k].sk[l[2]] = dom[k].sk[l[2]] || []; dom[k].sk[l[2]].push(l); }
+  for (const l of prev) { const d = domOf(l[1], l[2]) || 'khac', k = l[1] + ':' + d; if (dom[k]) dom[k].prev.push(l); }
+  const doms = Object.values(dom).map(x => ({...x, n: x.cur.length, p: pctOf(x.cur), pp: x.prev.length >= 5 ? pctOf(x.prev) : null, retry: x.cur.filter(l => l[3] === 1).length,
+    weakSk: Object.entries(x.sk).map(([k, a]) => [k, a.length, pctOf(a)]).sort((a, b) => a[2] - b[2])}));
+  const status = x => x.n < 5 ? 'na' : x.p < 60 ? 'bad' : x.p < 80 ? 'warn' : 'good';
+  doms.forEach(x => x.st = status(x));
+  doms.sort((a, b) => ({bad: 0, warn: 1, good: 2, na: 3}[a.st] - {bad: 0, warn: 1, good: 2, na: 3}[b.st]) || a.p - b.p);
+  // theo ngày (cho biểu đồ)
+  const nDays = Math.round((r.e - r.s) / 864e5), daily = [];
+  for (let i = 0; i < nDays; i++) { const a = addDays(r.s, i), b = addDays(a, 1), xs = cur.filter(l => inR(l[0], a, b)); daily.push({d: a, n: xs.length, p: xs.length >= 3 ? pctOf(xs) : null, sec: xs.length ? studySeconds(xs) : 0}); }
+  const exams = SS.filter(x => x[6] !== null && x[6] !== undefined && x[1] === 'toan').filter(x => x[0] < r.e.getTime() / 1000).slice(-8);
+  return {r, mode, off, cur, prev, sess, wrong, days, n: cur.length, p: pctOf(cur), pp: prev.length >= 10 ? pctOf(prev) : null, sec: studySeconds(cur), bySubj, doms, daily, exams,
+    stars: cur.filter(l => l[3] === 2).length, nDays, elapsed: off === 0 ? Math.max(1, Math.min(nDays, Math.round((dayStart(new Date()) - r.s) / 864e5) + 1)) : nDays};
+}
+const ST = {bad: ['🔴', 'Cần bổ trợ', '#dc2626'], warn: ['🟠', 'Luyện thêm', '#d97706'], good: ['🟢', 'Vững', '#16a34a'], na: ['⚪', 'Chưa đủ dữ liệu', '#64748b']};
+const delta = (p, pp) => p === null || pp === null ? '' : p - pp >= 3 ? `<span class="up">▲ +${p - pp}</span>` : p - pp <= -3 ? `<span class="down">▼ ${p - pp}</span>` : `<span class="flat">● giữ vững</span>`;
+
+/* ---------- nhận xét tự động ---------- */
+function bcComments(D) {
+  const out = [], name = nm() === 'con' ? 'Con' : nm();
+  if (!D.n && !D.sess.length) return [`Chưa có bài làm nào trong ${D.r.unit} này.`];
+  if (D.mode !== 'day') out.push(`📅 <b>Chuyên cần:</b> ${name} học <b>${D.days.size}/${D.elapsed}</b> ngày${D.elapsed < D.nDays ? ' (tính đến hôm nay)' : ''}, khoảng <b>${fmtDur(D.sec)}</b>, làm <b>${D.n}</b> câu. ${D.days.size >= Math.max(1, Math.round(D.elapsed * .7)) ? 'Rất đều đặn, bố mẹ khen con nhé! 👏' : D.days.size >= Math.round(D.elapsed * .4) ? 'Khá đều. Cố gắng học mỗi ngày một chút.' : 'Còn ít ngày học. Nên duy trì 20 – 30 phút mỗi ngày để nhớ bài lâu.'}`);
+  else out.push(`⏱️ <b>Buổi học:</b> ${name} học khoảng <b>${fmtDur(D.sec)}</b>, làm <b>${D.n}</b> câu, ${D.sess.length} bài.`);
+  if (D.p !== null) {
+    let t = `🎯 <b>Kết quả:</b> làm đúng ngay lần đầu <b>${D.p}%</b>`;
+    if (D.pp !== null) { const d = D.p - D.pp; t += ` (${D.r.plabel}: ${D.pp}%). ` + (d >= 5 ? `Con <b>tiến bộ rõ</b> (+${d} điểm %). 🌟` : d >= 1 ? `Con có tiến bộ nhẹ (+${d}).` : d > -5 ? 'Kết quả ổn định.' : `Kết quả giảm ${-d} điểm %; bố mẹ xem các câu sai bên dưới cùng con nhé.`); }
+    else t += '. ' + (D.p >= 85 ? 'Rất tốt!' : D.p >= 70 ? 'Khá tốt.' : 'Cần ôn thêm.');
+    out.push(t);
+  }
+  const good = D.doms.filter(x => x.st === 'good').sort((a, b) => b.p - a.p).slice(0, 3).map(x => `${domName(x.subj, x.d)} (${x.p}%)`);
+  if (good.length) out.push(`💪 <b>Mảng vững:</b> ${good.join('; ')}.`);
+  const weak = D.doms.filter(x => x.st === 'bad' || x.st === 'warn');
+  for (const x of weak.slice(0, 3)) {
+    const sk = x.weakSk.filter(s => s[1] >= 2 && s[2] < 80).slice(0, 2).map(s => `${skName(x.subj, s[0])} (${s[2]}%)`);
+    out.push(`${ST[x.st][0]} <b>${BC_SUBJ[x.subj][1]} – ${domName(x.subj, x.d)}: ${x.p}%</b>${x.pp !== null ? ` (trước: ${x.pp}%)` : ''}${sk.length ? `. Yếu nhất: ${sk.join(', ')}` : ''}.<br><span class="small">👉 ${BOTRO[x.d] || 'Cho con luyện thêm dạng bài này.'}</span>`);
+  }
+  if (!weak.length && D.n >= 20) out.push('✅ <b>Không có mảng nào dưới 80%.</b> Bố mẹ có thể cho con làm thêm Toán nâng cao hoặc đề thi thử.');
+  const imp = D.doms.filter(x => x.n >= 5 && x.pp !== null && x.p - x.pp >= 10).slice(0, 3).map(x => `${domName(x.subj, x.d)} (${x.pp}% → ${x.p}%)`);
+  if (imp.length) out.push(`📈 <b>Tiến bộ nổi bật:</b> ${imp.join('; ')}.`);
+  const retry = D.cur.filter(l => l[3] === 1).length;
+  if (D.n >= 10 && retry / D.n >= .15) out.push(`🔁 Có ${retry} câu con phải làm lại lần 2 mới đúng: con hay vội. Nhắc con <b>đọc kĩ đề và kiểm tra lại</b> trước khi bấm.`);
+  if (D.exams.length >= 2) out.push(`📝 <b>Đề Toán thử:</b> ${D.exams.map(x => String(x[6]).replace('.', ',')).join(' → ')} điểm.`);
+  return out;
+}
+
+/* ---------- biểu đồ (SVG nhỏ, một trục, có chú thích khi rê chuột) ---------- */
+function barChart(D) {
+  const W = 640, H = 150, pl = 30, pb = 22, pt = 10, n = D.daily.length, max = Math.max(10, ...D.daily.map(x => x.n)), step = (W - pl - 6) / n, bw = Math.max(4, Math.min(34, step - 4));
+  const y = v => H - pb - (v / max) * (H - pb - pt), nice = Math.ceil(max / 10) * 10;
+  let s = `<svg class="bchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Số câu luyện mỗi ngày">`;
+  [0, .5, 1].forEach(f => { const v = Math.round(nice * f), yy = H - pb - (v / max) * (H - pb - pt); if (yy >= pt - 1) s += `<line x1="${pl}" x2="${W}" y1="${yy}" y2="${yy}" class="grid"/><text x="${pl - 5}" y="${yy + 4}" class="ax" text-anchor="end">${v}</text>`; });
+  D.daily.forEach((x, i) => {
+    const cx = pl + step * i + step / 2, lab = n <= 7 ? THU[x.d.getDay()].replace('Thứ ', 'T').replace('Chủ nhật', 'CN') : (x.d.getDate() === 1 || x.d.getDate() % 5 === 0 ? x.d.getDate() : '');
+    const tip = `${dm(x.d)}: ${x.n} câu${x.p !== null ? `, đúng ${x.p}%` : ''}${x.sec ? `, ~${fmtDur(x.sec)}` : ''}`;
+    if (x.n) { const h = H - pb - y(x.n); s += `<path d="M${cx - bw / 2},${H - pb} v${-(h - 4)} q0,-4 4,-4 h${bw - 8} q4,0 4,4 v${h - 4} z" class="bar" data-tip="${tip}"/>`; }
+    s += `<rect x="${cx - step / 2}" y="${pt}" width="${step}" height="${H - pt - pb}" fill="transparent" data-tip="${tip}"/>`;
+    if (lab !== '') s += `<text x="${cx}" y="${H - 6}" class="ax" text-anchor="middle">${lab}</text>`;
+  });
+  return s + '</svg>';
+}
+function lineChart(D) {
+  const W = 640, H = 150, pl = 30, pb = 22, pt = 10, n = D.daily.length, step = (W - pl - 6) / n, y = v => H - pb - (v / 100) * (H - pb - pt);
+  let s = `<svg class="bchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Tỉ lệ làm đúng mỗi ngày">`;
+  [0, 50, 80, 100].forEach(v => s += `<line x1="${pl}" x2="${W}" y1="${y(v)}" y2="${y(v)}" class="grid ${v === 80 ? 'goal' : ''}"/><text x="${pl - 5}" y="${y(v) + 4}" class="ax" text-anchor="end">${v}</text>`);
+  s += `<text x="${W - 4}" y="${y(80) - 4}" class="ax" text-anchor="end">mục tiêu 80%</text>`;
+  const pts = D.daily.map((x, i) => x.p === null ? null : [pl + step * i + step / 2, y(x.p), x]);
+  let seg = []; const segs = []; pts.forEach(p => { if (p) seg.push(p); else if (seg.length) { segs.push(seg); seg = []; } }); if (seg.length) segs.push(seg);
+  segs.forEach(g => { if (g.length > 1) s += `<polyline points="${g.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')}" class="ln"/>`; });
+  pts.filter(Boolean).forEach(([cx, cy, x]) => s += `<circle cx="${cx}" cy="${cy}" r="4.5" class="dot" data-tip="${dm(x.d)}: đúng ${x.p}% (${x.n} câu)"/><circle cx="${cx}" cy="${cy}" r="12" fill="transparent" data-tip="${dm(x.d)}: đúng ${x.p}% (${x.n} câu)"/>`);
+  D.daily.forEach((x, i) => { const lab = n <= 7 ? THU[x.d.getDay()].replace('Thứ ', 'T').replace('Chủ nhật', 'CN') : (x.d.getDate() === 1 || x.d.getDate() % 5 === 0 ? x.d.getDate() : ''); if (lab !== '') s += `<text x="${pl + step * i + step / 2}" y="${H - 6}" class="ax" text-anchor="middle">${lab}</text>`; });
+  return s + '</svg>';
+}
+function bindTips(root) {
+  let tip = $('#ctip'); if (!tip) { tip = document.createElement('div'); tip.id = 'ctip'; document.body.appendChild(tip); }
+  $$('[data-tip]', root).forEach(el => {
+    el.addEventListener('mouseenter', () => { tip.textContent = el.dataset.tip; tip.style.display = 'block'; });
+    el.addEventListener('mousemove', e => { tip.style.left = Math.min(innerWidth - 230, e.clientX + 12) + 'px'; tip.style.top = (e.clientY - 34) + 'px'; });
+    el.addEventListener('mouseleave', () => tip.style.display = 'none');
+    el.addEventListener('click', () => toast(el.dataset.tip));
+  });
+}
+
+/* ---------- luyện bổ trợ đúng chỗ yếu ---------- */
+function practiceWeak(subj, d, sks) {
+  const back = () => go('ph'), meta = t => ({title: `Bổ trợ: ${t}`, subject: subj, back, backLabel: 'Báo cáo', again: () => practiceWeak(subj, d, sks)});
+  const list = sks.length ? sks : DOMAIN[subj][d][1];
+  if (subj === 'toan') { const ok = list.filter(s => G[s]); return runQuiz(makeToanSet(ok.length ? ok : ['ctkn100'], 10, 'mix'), meta(domName(subj, d))); }
+  if (subj === 'tv') { if (list.includes('dochieu') && typeof runTVDoc === 'function') return runTVDoc(pick(READS_CK1)); const ok = list.filter(s => GV[s]); return runQuiz(makeTVSet(ok.length ? ok : ['tuloai'], 10, 'mix', 3), meta(domName(subj, d))); }
+  if (subj === 'ta') { const ks = list.map(s => s.replace('ta_', '')).filter(k => TA[k]); return runQuiz(makeTASet(UNITS.map(u => u.n).slice(0, 8), 10, ks.length ? ks : undefined), meta(domName(subj, d))); }
+}
+
+/* ---------- văn bản gửi Zalo ---------- */
+function bcText(D) {
+  const L = [`📊 BÁO CÁO HỌC TẬP – ${CHILD.full || nm()}`, `${D.r.label}`, ''];
+  bcComments(D).forEach(c => L.push('• ' + strip(c.replace(/<br>/g, ' — '))));
+  const sj = Object.entries(D.bySubj).map(([k, v]) => `${BC_SUBJ[k][1]} ${v.p ?? '–'}% (${v.n} câu)`); if (sj.length) L.push('• Theo môn: ' + sj.join(' · '));
+  L.push('', '(Lớp 2 Vui Học – Mầm Xanh Tri Thức)');
+  return L.join('\n');
+}
+function bcPrint(D) {
+  const html = `<div class="bcp"><p><b>${esc(D.r.label)}</b> · Học sinh: <b>${esc(CHILD.full || nm())}</b>${CHILD.lop ? ' · Lớp ' + esc(CHILD.lop) : ''}</p>
+    <table class="pkt"><tr><td>Số ngày học<br><b>${D.days.size}${D.mode !== 'day' ? '/' + D.elapsed : ''}</b></td><td>Thời gian<br><b>${fmtDur(D.sec)}</b></td><td>Số câu<br><b>${D.n}</b></td><td>Đúng ngay lần đầu<br><b>${D.p ?? '–'}%</b>${D.pp !== null ? ` (${D.r.plabel} ${D.pp}%)` : ''}</td></tr></table>
+    <h3>Nhận xét và gợi ý cho bố mẹ</h3><ul>${bcComments(D).map(c => `<li>${c}</li>`).join('')}</ul>
+    ${D.mode !== 'day' && D.n ? `<h3>Số câu luyện mỗi ngày</h3>${barChart(D)}<h3>Tỉ lệ làm đúng mỗi ngày (%)</h3>${lineChart(D)}` : ''}
+    <h3>Kết quả theo mảng kiến thức</h3>${domTable(D, true)}
+    ${D.wrong.length ? `<h3>Một số câu con làm sai (để ôn lại)</h3><ol class="small">${D.wrong.slice(-15).map(w => `<li>${esc(w[3])} <i>→ Đáp án: ${esc(w[4])}</i></li>`).join('')}</ol>` : ''}</div>`;
+  printDoc({title: D.mode === 'day' ? 'Báo cáo buổi học' : D.mode === 'week' ? 'Báo cáo học tập tuần' : 'Báo cáo học tập tháng', headSub: 'Dành cho bố mẹ', subject: '', noInfo: true, sections: [{html}]});
+}
+function domTable(D, print) {
+  if (!D.doms.length) return '<p class="muted">Chưa có dữ liệu.</p>';
+  return `<table class="tbl bct"><tr><th>Môn</th><th>Mảng kiến thức</th><th>Số câu</th><th>Đúng</th><th>So với trước</th><th>Đánh giá</th>${print ? '' : '<th></th>'}</tr>${D.doms.map(x => `<tr><td>${BC_SUBJ[x.subj] ? BC_SUBJ[x.subj][0] : ''} ${BC_SUBJ[x.subj] ? BC_SUBJ[x.subj][1] : x.subj}</td><td>${esc(domName(x.subj, x.d))}${x.weakSk.length > 1 && x.st !== 'good' && x.st !== 'na' ? `<div class="small muted">Yếu nhất: ${x.weakSk.filter(s => s[1] >= 2).slice(0, 2).map(s => esc(skName(x.subj, s[0])) + ' ' + s[2] + '%').join(', ')}</div>` : ''}</td><td>${x.n}</td><td><div class="mbar"><i style="width:${x.p ?? 0}%;background:${ST[x.st][2]}"></i></div>${x.p ?? '–'}%</td><td>${x.pp !== null ? x.pp + '% ' + delta(x.p, x.pp) : '–'}</td><td><span class="stt" style="color:${ST[x.st][2]}">${ST[x.st][0]} ${ST[x.st][1]}</span></td>${print ? '' : `<td>${x.st === 'bad' || x.st === 'warn' ? `<button class="btn sm sun" data-px="${x.subj}|${x.d}|${x.weakSk.filter(s => s[2] < 80).map(s => s[0]).join(',')}">Luyện bổ trợ</button>` : ''}</td>`}</tr>`).join('')}</table>`;
+}
+
+/* ---------- màn hình báo cáo ---------- */
+UI.bc = UI.bc || {mode: 'week', off: 0};
+function bcView() {
+  const B = UI.bc, D = bcData(B.mode, B.off), cm = bcComments(D);
+  const subjCards = Object.entries(D.bySubj).map(([k, v]) => `<div class="kpi"><div class="kl">${BC_SUBJ[k][0]} ${BC_SUBJ[k][1]}</div><div class="kv">${v.p ?? '–'}%</div><div class="ks">${v.n} câu ${delta(v.p, v.pp)}</div></div>`).join('');
+  const sessRows = D.sess.slice().reverse().slice(0, 40).map(x => { const d = new Date(x[0] * 1000); return `<tr><td>${D.mode === 'day' ? '' : dm(d) + ' '}${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}</td><td>${BC_SUBJ[x[1]] ? BC_SUBJ[x[1]][0] : ''} ${esc(x[2])}</td><td>${x[1] === 'game' ? '⭐'.repeat(x[3]) || '–' : x[6] !== null && x[6] !== undefined ? `<b>${String(x[6]).replace('.', ',')} điểm</b>` : `${x[3]}/${x[4]}`}</td><td>${x[5] ? fmtDur(x[5]) : ''}</td></tr>`; }).join('');
+  return `<div class="row sec bcmode">${[['day', '📅 Buổi học (ngày)'], ['week', '🗓️ Tuần'], ['month', '📆 Tháng']].map(([k, t]) => `<button class="chip ${B.mode === k ? 'on' : ''}" data-bm="${k}">${t}</button>`).join('')}</div>
+   <div class="card sec"><div class="row" style="justify-content:space-between"><div class="bcnav"><button class="btn ghost sm" data-bo="-1">◀</button><h2>${esc(D.r.label)}</h2><button class="btn ghost sm" data-bo="1" ${B.off >= 0 ? 'disabled' : ''}>▶</button></div>
+     <div class="row"><button class="btn ghost sm" id="bcprint">🖨️ In báo cáo</button><button class="btn ghost sm" id="bccopy">📋 Chép gửi Zalo</button></div></div>
+    <div class="kpis"><div class="kpi"><div class="kl">Ngày học</div><div class="kv">${D.days.size}${D.mode !== 'day' ? `<small>/${D.elapsed}</small>` : ''}</div></div><div class="kpi"><div class="kl">Thời gian học</div><div class="kv">${fmtDur(D.sec)}</div></div><div class="kpi"><div class="kl">Số câu đã làm</div><div class="kv">${D.n}</div></div><div class="kpi"><div class="kl">Đúng ngay lần đầu</div><div class="kv">${D.p ?? '–'}${D.p !== null ? '%' : ''}</div><div class="ks">${D.pp !== null ? `${D.r.plabel}: ${D.pp}% ${delta(D.p, D.pp)}` : ''}</div></div>${subjCards}</div></div>
+   <div class="card sec"><h2>💬 Nhận xét và gợi ý cho bố mẹ</h2><ul class="bccm">${cm.map(c => `<li>${c}</li>`).join('')}</ul></div>
+   ${D.mode !== 'day' && D.n ? `<div class="grid g2 sec"><div class="card"><h3>Số câu luyện mỗi ngày</h3>${barChart(D)}</div><div class="card"><h3>Tỉ lệ làm đúng ngay lần đầu (%)</h3>${lineChart(D)}<p class="small muted">Chỉ tính những ngày làm từ 3 câu trở lên. Rê chuột hoặc chạm vào điểm để xem số liệu.</p></div></div>
+    <details class="sec"><summary class="small">Xem số liệu dạng bảng</summary><table class="tbl small">${D.daily.filter(x => x.n).map(x => `<tr><td>${THU[x.d.getDay()]} ${dm(x.d)}</td><td>${x.n} câu</td><td>${x.p ?? '–'}${x.p !== null ? '%' : ''}</td><td>${fmtDur(x.sec)}</td></tr>`).join('')}</table></details>` : ''}
+   <div class="card sec"><h2>🧭 Mảng kiến thức: mạnh – yếu</h2><p class="small muted">🟢 Vững: từ 80% · 🟠 Luyện thêm: 60 – 79% · 🔴 Cần bổ trợ: dưới 60% · ⚪ dưới 5 câu, chưa đủ để đánh giá. Bấm “Luyện bổ trợ” để con làm 10 câu đúng dạng còn yếu.</p><div class="tblwrap">${domTable(D)}</div></div>
+   ${D.wrong.length ? `<div class="card sec"><h2>❌ Câu con làm sai (${D.wrong.length})</h2><p class="small muted">Bố mẹ ngồi cùng con xem lại từng câu, hỏi con vì sao sai.</p><ol class="wlist">${D.wrong.slice().reverse().slice(0, 30).map(w => `<li><span class="small muted">${BC_SUBJ[w[1]] ? BC_SUBJ[w[1]][0] : ''} ${esc(skName(w[1], w[2]))}${w[5] === 1 ? ' · làm lại mới đúng' : ''}</span><br>${esc(w[3])}<br><b>Đáp án: ${esc(w[4])}</b></li>`).join('')}</ol></div>` : ''}
+   ${sessRows ? `<div class="card sec"><h2>🕘 Các bài đã làm</h2><div class="tblwrap"><table class="tbl bct"><tr><th>Giờ</th><th>Bài</th><th>Kết quả</th><th>Thời gian</th></tr>${sessRows}</table></div></div>` : ''}`;
+}
+const _phBC = VIEWS.ph;
+VIEWS.ph = arg => {
+  const sub = UI.phSub || 'bc';
+  if (sub === 'set') { _phBC(arg); V().insertAdjacentHTML('afterbegin', phTabs('set')); bindPhTabs(); return; }
+  V().innerHTML = phTabs('bc') + `<div class="hero home sec"><div class="big">📊</div><div><h1>Báo cáo học tập của ${esc(nm() === 'con' ? 'con' : nm())}</h1><div>App tự ghi lại từng câu con làm: bố mẹ xem theo buổi, tuần, tháng để biết con <b>mạnh – yếu mảng nào</b>, <b>có tiến bộ không</b> và <b>cần bổ trợ chỗ nào</b>.</div></div></div>` + bcView();
+  bindPhTabs(); bindTips(V());
+  $$('[data-bm]').forEach(b => b.onclick = () => { UI.bc = {mode: b.dataset.bm, off: 0}; go('ph'); });
+  $$('[data-bo]').forEach(b => b.onclick = () => { UI.bc.off = Math.min(0, UI.bc.off + +b.dataset.bo); go('ph'); });
+  $$('[data-px]').forEach(b => b.onclick = () => { const [s, d, k] = b.dataset.px.split('|'); practiceWeak(s, d, k ? k.split(',') : []); });
+  $('#bcprint').onclick = () => bcPrint(bcData(UI.bc.mode, UI.bc.off));
+  $('#bccopy').onclick = () => { const t = bcText(bcData(UI.bc.mode, UI.bc.off)); if (navigator.share && /Mobi|Android|iPhone/i.test(navigator.userAgent)) navigator.share({text: t}).catch(() => {}); else if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => toast('📋 Đã chép báo cáo. Mở Zalo và dán (Ctrl+V) để gửi.'), () => showModal(`<pre style="white-space:pre-wrap;text-align:left">${esc(t)}</pre>`, 'Đóng')); else showModal(`<pre style="white-space:pre-wrap;text-align:left">${esc(t)}</pre>`, 'Đóng'); };
+};
+function phTabs(on) { return `<div class="row sec"><button class="chip ${on === 'bc' ? 'on' : ''}" data-phs="bc">📊 Báo cáo học tập</button><button class="chip ${on === 'set' ? 'on' : ''}" data-phs="set">⚙️ Cài đặt</button></div>`; }
+function bindPhTabs() { $$('[data-phs]').forEach(b => b.onclick = () => { UI.phSub = b.dataset.phs; go('ph'); }); }
+
 /* ---------- khởi động app ---------- */
 init(); paintHeader(); ensureDay();
 
@@ -3191,7 +3451,7 @@ function setupChild() {
     <label class="f">Họ và tên (in trên phiếu)<input id="obf" placeholder="Ví dụ: Nguyễn Minh An" maxlength="60"></label>
     <div class="row" style="gap:8px"><label class="f" style="flex:1">Lớp<input id="obl" placeholder="2A1" maxlength="12"></label>
     <label class="f" style="flex:2">Trường<input id="obt" placeholder="Tiểu học ..." maxlength="80"></label></div>
-    <p class="small muted">🔒 Thông tin chỉ lưu trên máy này, không gửi đi đâu. Sửa lại bất cứ lúc nào ở mục <b>Phụ huynh</b>.</p>
+    <p class="small muted">🔒 Thông tin chỉ lưu trên máy này, không gửi đi đâu. Sửa lại bất cứ lúc nào ở mục <b>Phụ huynh → Cài đặt</b>.</p>
     <div class="row" style="gap:8px;justify-content:center;margin-top:10px"><button class="btn sun" id="obgo">Bắt đầu học 🚀</button><button class="btn ghost" id="obskip">Để sau</button></div>
   </div></div>`;
   const done = () => { S.onboarded = true; save(); m.innerHTML = ''; paintFooter(); paintHeader(); go('home'); };
