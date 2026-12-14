@@ -390,7 +390,7 @@ details.psg{margin-bottom:10px}details.psg summary{cursor:pointer;font-size:.9re
   .pwm img{width:100%;height:auto;display:block}
   #print .pg{position:relative;z-index:1}
   .pq{break-inside:avoid;page-break-inside:avoid}
-  .pkey{columns:2;column-gap:10mm}.pkey>div{break-inside:avoid}
+  .pkey>div{break-inside:avoid}
 }
 /* ---------- chân trang app: logo giữa, cân đối ---------- */
 footer.foot .wrap{display:block}
@@ -398,11 +398,34 @@ footer.foot .wrap{display:block}
 .ftxt{color:var(--muted);line-height:1.6}
 .plines{margin:0 0 2mm 22px}.plines div{height:7.5mm;border-bottom:1px dotted #666}
 .pq.cmp{display:inline-block;width:32%;vertical-align:top;margin-right:1%}
-.pkeywrap{margin-top:7mm;break-inside:avoid;page-break-inside:avoid}
+.pkeywrap{margin-top:6mm}.cutline{break-after:avoid;page-break-after:avoid}
 .cutline{font-size:10pt;font-weight:800;text-align:center;color:#333;border-top:1.5px dashed #333;padding-top:2mm;margin-bottom:2mm}
-.pkey{font-size:10.5pt;columns:2;column-gap:10mm}.pkey>div{break-inside:avoid}
+.pkey{font-size:9.5pt;columns:3;column-gap:8mm;line-height:1.35}.pkey>div{break-inside:avoid}
 #print .pvis .emo,#print .pvis [style*="font-size"]{font-size:24pt!important;line-height:1.1}
 #print .pvis svg{max-height:38mm;width:auto}
+/* ---------- in dồn trang: 2 cột, khoảng cách gọn ---------- */
+.pcols{columns:2;column-gap:7mm;column-rule:1px dotted #bbb;column-fill:auto}
+.pcols .pq{margin:0 0 7px}
+.pcols .pq.cmp{display:block;width:auto;margin-right:0}
+.pcols .popts{gap:3px 16px;margin-left:14px}
+.pcols .pvis{margin-left:10px!important}
+.pcols .plines{margin-left:10px}
+#print svg{max-width:100%;height:auto}
+#print table.cal,#print .pvis table{max-width:100%}
+.pinfo2{font-size:11pt}
+.psec{margin:8px 0 4px}
+/* câu có hình: hình bên trái, đáp án bên phải; thu nhỏ hình khi in */
+#print .pvis svg{max-height:30mm;width:auto}
+#print .popts svg{max-height:20mm;width:auto}
+#print .pvis table:not(.tomtat){font-size:8.5pt}#print .pvis table td,#print .pvis table th{padding:1px 4px}
+#print .pvis .emo,#print .pvis [style*="font-size"]{font-size:20pt!important}
+.pq{margin:0 0 8px}
+#print.measure .pcols{column-fill:balance}
+.pvis{margin:4px 0 2px 22px}
+.hvrow{display:flex;align-items:center;gap:7mm;margin:3px 0 0 22px}
+.hvrow .pvis{margin:0}
+.popts.vcol{flex-direction:column;gap:2px;margin:0}
+.pcols .hvrow{margin-left:10px;gap:4mm}
 </style>
 </head>
 <body>
@@ -563,7 +586,7 @@ function toChoice(q) {
   if (q.type === 'choice') return q;
   if (q.type === 'num') {
     const a = q.ans, c = numOpts(a, [-10, -1, 1, 10, -2, 2, 5]);
-    return Object.assign({}, q, {type: 'choice', q: q.q.includes('{0}') ? q.q.replace('{0}', '<span class="pb">?</span>') : q.q, opts: c.map(String), ans: String(a)});
+    return Object.assign({}, q, {pcompact: false, printVis: '', vis: q.pcompact ? '' : q.vis, type: 'choice', q: q.q.includes('{0}') ? q.q.replace('{0}', '<span class="pb">?</span>') : q.q, opts: c.map(String), ans: String(a)});
   }
   return q;
 }
@@ -719,11 +742,11 @@ function qPrintHTML(q, n) {
     if (!/\{\d\}/.test(body)) body += ' {0}';
     body = body.replace(/\{\d\}/g, '<span class="pb">&nbsp;</span>');
   }
-  let h = `<div class="pq${q.pcompact ? ' cmp' : ''}"><span class="qn">Câu ${n}.</span> ${body}`;
-  if (q.vis || q.printVis) h += `<div class="pvis" style="margin:4px 0 2px 22px">${q.printVis || q.vis}</div>`;
-  if (q.type === 'choice') {
-    h += `<div class="popts">${q.opts.map((o, i) => `<span>${'ABCDE'[i]}. ${q.optHTML ? q.optHTML[o] : esc(o)}</span>`).join('')}</div>`;
-  }
+  let h = `<div class="pq${q.pcompact ? ' cmp' : ''}${(q.vis || q.printVis) && !q.pcompact && !q.work ? ' hv' : ''}"><span class="qn">Câu ${n}.</span> ${body}`;
+  const visH = (q.vis || q.printVis) ? `<div class="pvis">${q.printVis || q.vis}</div>` : '';
+  const optH = q.type === 'choice' ? `<div class="popts">${q.opts.map((o, i) => `<span>${'ABCDE'[i]}. ${q.optHTML ? q.optHTML[o] : esc(o)}</span>`).join('')}</div>` : '';
+  if (visH && optH && !q.optHTML && !q.pcompact) h += `<div class="hvrow">${visH}${optH.replace('class="popts"', 'class="popts vcol"')}</div>`;
+  else h += visH + optH;
   if (q.type === 'order') h += `<div class="popts">${(q.tiles || shuffle(q.ans.split(' '))).map(t => `<span style="border:1px solid #000;border-radius:4px;padding:0 6px">${esc(t)}</span>`).join('')}</div>${oliSVG(2)}`;
   if (q.type === 'write') h += oliSVG(q.lines || 6, q.traceTexts || []);
   if (q.work) h += `<div style="margin-left:22px"><i>Bài giải</i></div><div class="plines">${'<div></div>'.repeat(q.work)}</div>`;
@@ -737,16 +760,30 @@ function keyLine(q, n) {
 const SUBJ_NAME = {toan: 'Toán', tv: 'Tiếng Việt', ta: 'Tiếng Anh'};
 // doc: {title, subject, sections:[{h, qs, html}], key:bool, extraPages:[html], time}
 function printDoc(doc) {
-  let n = 0; const keys = [];
+
   const C = typeof CHILD !== 'undefined' ? CHILD : {}, dots = n => '.'.repeat(n);
   const head = `<div class="ph2"><div class="t">${esc(doc.title)}</div><div class="sub">${doc.headSub || 'Môn ' + (SUBJ_NAME[doc.subject] || '')}${doc.time ? ' · Thời gian: ' + doc.time : ''}</div></div>
     <div class="pinfo2"><span>Họ và tên: <b>${C.full ? esc(C.full) : dots(34)}</b></span><span>Lớp: <b>${C.lop ? esc(C.lop) : '2' + dots(6)}</b></span>${C.truong ? `<span>Trường: <b>${esc(C.truong)}</b></span>` : ''}<span>Ngày ${dots(5)} tháng ${dots(5)} năm 20${dots(4)}</span></div>
     ${doc.noInfo ? '' : `<div class="pinfo">Điểm: ${dots(10)} &nbsp; Nhận xét: ${dots(70)}</div>`}`;
-  let body = '';
-  for (const sec of doc.sections) {
-    if (sec.h) body += `<div class="psec">${sec.h}</div>`;
-    if (sec.html) body += sec.html;
-    for (const q of (sec.qs || [])) { n++; body += qPrintHTML(q, n); keys.push(keyLine(q, n)); }
+  const build = mode => { let n = 0, body = ''; const keys = [];
+    for (const sec of doc.sections) {
+      if (sec.h) body += `<div class="psec">${sec.h}</div>`;
+      if (sec.html) body += sec.html;
+      const qs = sec.qs || [], shortOnly = qs.every(q => ['choice', 'num', 'multi', 'text'].includes(q.type) && !q.work && !q.vis && !q.printVis && !q.optHTML && strip(q.q).length < 160);
+      const twoCol = sec.cols === 2 || (sec.cols !== 1 && qs.length >= 4 && !qs.some(q => q.type === 'write') && (shortOnly || mode === 'two'));
+      if (twoCol) body += '<div class="pcols">';
+      for (const q of qs) { n++; body += qPrintHTML(q, n); keys.push(keyLine(q, n)); }
+      if (twoCol) body += '</div>';
+    }
+    return {body, keys}; };
+  let {body, keys} = build('auto');
+  const alt = build('two');
+  if (alt.body !== body && doc.sections.length === 1 && !doc.sections[0].h) { // phiếu luyện tập: đo thử hai cách trình bày, chọn cách ngắn hơn (đỡ tốn giấy)
+    const pr = $('#print'), old = pr.getAttribute('style') || '';
+    pr.style.cssText = 'display:block;position:absolute;left:-10000px;top:0;width:186mm;visibility:hidden'; pr.classList.add('measure');
+    const hOf = b => { pr.innerHTML = head + b; return pr.scrollHeight; };
+    if (hOf(alt.body) < hOf(body) * 0.93) body = alt.body;
+    pr.setAttribute('style', old); pr.classList.remove('measure'); pr.innerHTML = '';
   }
   const pages = [head + body, ...(doc.extraPages || [])];
   if (doc.key && keys.length) { const K = `<div class="pkeywrap"><div class="cutline">✂ ─ ─ ─ ─ ĐÁP ÁN – ${esc(doc.title)} (dành cho bố mẹ, cắt rời) ─ ─ ─ ─</div>${doc.keyNote ? `<p>${doc.keyNote}</p>` : ''}<div class="pkey">${keys.join('')}</div></div>`; if (doc.keyNewPage) pages.push(K); else pages[pages.length - 1] += K; }
@@ -903,7 +940,7 @@ function wpChoose(kind, a, b) { // chọn phép tính đúng cho bài toán (tư
   return Q({type: 'choice', q: T.q + '<br><b>Phép tính đúng để giải bài toán là:</b>', opts: opts(right, c), ans: right, explain: HINT[kind], speak: T.q});
 }
 function cmpQ(a, b, disp) { const [l, r] = disp || [a, b]; return Q({type: 'choice', q: `Chọn dấu thích hợp: <b class="big">${l}</b> <span class="pb">?</span> <b class="big">${r}</b>`, opts: CMP, ans: sym(a, b), explain: `Vì ${a} ${sym(a, b)} ${b} nên điền dấu <b>${sym(a, b)}</b>.`, speak: `Điền dấu lớn hơn, bé hơn hay bằng vào chỗ trống giữa ${strip(String(l))} và ${strip(String(r))}`}); }
-function dtQ(a, b, op) { const r = op === '+' ? a + b : a - b; return Q({pcompact: true, q: `Đặt tính rồi tính: <b>${a} ${op === '+' ? '+' : MINUS} ${b}</b> = {0}`, vis: colVis(a, b, op), printVis: `<span class="pbox" style="display:inline-block;width:120px;height:90px"></span>`, ans: r, explain: `Viết các chữ số cùng hàng thẳng cột, tính từ phải sang trái (từ hàng đơn vị). Kết quả: <b>${r}</b>.`, hint: op === '+' ? 'Cộng hàng đơn vị trước; nếu được 10 trở lên thì viết chữ số hàng đơn vị, nhớ 1 sang hàng chục.' : 'Trừ hàng đơn vị trước; nếu không trừ được thì lấy thêm 10 (mượn 1 chục), rồi nhớ 1 vào số trừ ở hàng chục.', speak: `Đặt tính rồi tính ${a} ${op === '+' ? 'cộng' : 'trừ'} ${b}`}); }
+function dtQ(a, b, op) { const r = op === '+' ? a + b : a - b; return Q({pcompact: true, q: `Đặt tính rồi tính: <b>${a} ${op === '+' ? '+' : MINUS} ${b}</b> = {0}`, vis: colVis(a, b, op), printVis: `<span class="pbox" style="display:inline-block;width:100px;height:72px"></span>`, ans: r, explain: `Viết các chữ số cùng hàng thẳng cột, tính từ phải sang trái (từ hàng đơn vị). Kết quả: <b>${r}</b>.`, hint: op === '+' ? 'Cộng hàng đơn vị trước; nếu được 10 trở lên thì viết chữ số hàng đơn vị, nhớ 1 sang hàng chục.' : 'Trừ hàng đơn vị trước; nếu không trừ được thì lấy thêm 10 (mượn 1 chục), rồi nhớ 1 vào số trừ ở hàng chục.', speak: `Đặt tính rồi tính ${a} ${op === '+' ? 'cộng' : 'trừ'} ${b}`}); }
 
 /* ---------- BỘ SINH CÂU HỎI ---------- */
 const G = {};
