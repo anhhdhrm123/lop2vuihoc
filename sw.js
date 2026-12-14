@@ -1,5 +1,5 @@
 /* Lớp 2 Vui Học – service worker: dùng được khi mất mạng */
-const CACHE = 'lop2vuihoc-v6';
+const CACHE = 'lop2vuihoc-v7';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'favicon.png'];
 
 self.addEventListener('install', e => {
@@ -21,7 +21,7 @@ self.addEventListener('fetch', e => {
   }
   // trang chính: ưu tiên mạng để luôn có bản mới, mất mạng thì dùng bản đã lưu
   if (req.mode === 'navigate' || url.pathname.endsWith('/index.html') || url.pathname.endsWith('/')) {
-    e.respondWith(fetch(req).then(res => { const cp = res.clone(); caches.open(CACHE).then(c => c.put('index.html', cp)); return res; })
+    e.respondWith(fetch(req.url, {cache: 'no-cache', credentials: 'same-origin'}).then(res => { const cp = res.clone(); caches.open(CACHE).then(c => c.put('index.html', cp)); return res; })
       .catch(() => caches.match('index.html')));
     return;
   }
