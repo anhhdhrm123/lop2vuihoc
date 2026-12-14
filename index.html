@@ -3445,6 +3445,7 @@ init(); paintHeader(); ensureDay();
 
 /* ---------- CÀI APP (PWA) + TẢI FILE ---------- */
 const ONLINE_URL = 'https://anhhdhrm123.github.io/lop2vuihoc/';
+const APK_URL = ONLINE_URL + 'Lop2_Vui_Hoc.apk';
 let _installEvt = null;
 const isStandalone = () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
 const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -3464,7 +3465,8 @@ function installGuide() {
     <li>Kéo xuống, chọn <b>“Thêm vào MH chính”</b>.</li>
     <li>Bấm <b>Thêm</b>. Biểu tượng mầm xanh sẽ hiện trên màn hình chính.</li></ol>`;
   return `<h2>📲 Cài app vào máy</h2><ol style="text-align:left;line-height:1.7">
-    <li><b>Android</b>: mở link bằng <b>Chrome</b> → bấm dấu <b>⋮</b> góc trên → <b>“Cài đặt ứng dụng”</b> (hoặc “Thêm vào màn hình chính”).</li>
+    <li><b>Android – cách 1 (file APK)</b>: bấm nút <b>📱 Tải app Android</b> → mở file <b>Lop2_Vui_Hoc.apk</b> vừa tải → cho phép <b>“Cài ứng dụng không rõ nguồn”</b> → <b>Cài đặt</b>. Nếu Play Protect hỏi, chọn <b>Chi tiết → Vẫn cài đặt</b>.</li>
+    <li><b>Android – cách 2</b>: mở link bằng <b>Chrome</b> → bấm dấu <b>⋮</b> góc trên → <b>“Cài đặt ứng dụng”</b> (hoặc “Thêm vào màn hình chính”).</li>
     <li><b>Máy tính</b>: mở bằng Chrome hoặc Edge → bấm biểu tượng <b>cài đặt</b> (màn hình có mũi tên ⬇️) ở cuối thanh địa chỉ → <b>Cài đặt</b>.</li>
     <li>Cài xong, app mở như ứng dụng riêng và <b>dùng được cả khi mất mạng</b>.</li></ol>`;
 }
@@ -3484,6 +3486,11 @@ async function downloadApp() {
     toast('⬇️ Đang tải file Lop2_Vui_Hoc.html');
   } catch (e) { toast('Chưa tải được, chị kiểm tra mạng rồi thử lại nhé.'); }
 }
+function getApk() {
+  const a = document.createElement('a'); a.href = APK_URL; a.download = 'Lop2_Vui_Hoc.apk';
+  document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 1000);
+  toast('📱 Đang tải Lop2_Vui_Hoc.apk – tải xong bấm mở file để cài');
+}
 function shareApp() {
   if (navigator.share) { navigator.share({title: 'Lớp 2 Vui Học', text: 'App học Toán, Tiếng Việt, Tiếng Anh lớp 2 – Mầm Xanh Tri Thức', url: ONLINE_URL}).catch(() => {}); return; }
   if (navigator.clipboard) navigator.clipboard.writeText(ONLINE_URL).then(() => toast('📋 Đã chép link: ' + ONLINE_URL), () => toast(ONLINE_URL));
@@ -3493,6 +3500,7 @@ function paintInstall() {
   const box = $('#installbox'); if (!box) return;
   const inst = isStandalone();
   box.innerHTML = `${inst ? '<span class="small">✅ Đang chạy như app đã cài</span>' : `<button class="btn sun" onclick="installApp()">📲 Cài app vào máy</button>`}
+    ${(!inst && !isIOS()) ? '<button class="btn" onclick="getApk()">📱 Tải app Android (APK)</button>' : ''}
     <button class="btn" onclick="downloadApp()">⬇️ Tải file app</button>
     <button class="btn" onclick="shareApp()">🔗 Chia sẻ link</button>`;
 }
