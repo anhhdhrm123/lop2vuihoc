@@ -1,7 +1,7 @@
 {
   "name": "Lớp 2 Vui Học – Mầm Xanh Tri Thức",
   "short_name": "Lớp 2 Vui Học",
-  "description": "Toán, Tiếng Việt, Tiếng Anh lớp 2 theo Kết nối tri thức: bài học, trò chơi tư duy, luyện Trạng Nguyên, phiếu in.",
+  "description": "Toán, Tiếng Việt, Tiếng Anh lớp 2: bài học, trò chơi tư duy, luyện Trạng Nguyên, ôn thi, phiếu in, báo cáo cho bố mẹ.",
   "lang": "vi",
   "id": "/lop2vuihoc/",
   "start_url": "./",
@@ -11,8 +11,23 @@
   "background_color": "#fffbf0",
   "theme_color": "#16a34a",
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

@@ -1,6 +1,6 @@
 # Lớp 2 Vui Học – Mầm Xanh Tri Thức
 
-App học Toán, Tiếng Việt, Tiếng Anh lớp 2 bám mục lục sách **Kết nối tri thức**: bài học, đề ôn giữa kì/cuối kì, phiếu in A4 có đáp án, trò chơi tư duy, rèn tập trung và luyện theo dạng đề Trạng Nguyên.
+App học Toán, Tiếng Việt, Tiếng Anh lớp 2: bài học, đề ôn giữa kì/cuối kì, phiếu in A4 có đáp án, trò chơi tư duy, rèn tập trung và luyện theo dạng đề Trạng Nguyên.
 
 **Mở app:** https://anhhdhrm123.github.io/lop2vuihoc/
 
