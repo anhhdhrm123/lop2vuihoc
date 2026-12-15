@@ -426,6 +426,122 @@ footer.foot .wrap{display:block}
 .hvrow .pvis{margin:0}
 .popts.vcol{flex-direction:column;gap:2px;margin:0}
 .pcols .hvrow{margin-left:10px;gap:4mm}
+
+/* ---------- 🧰 ĐỒ DÙNG HỌC TẬP ---------- */
+nav.tabs{grid-template-columns:repeat(6,1fr)}
+nav.tabs button[data-tab=ph]{grid-column:span 2}
+nav.tabs button[data-tab=dodung]{background:#e0f7fa}
+nav.tabs button[data-tab=dodung].on{background:#0891b2;color:#fff}
+@media(max-width:1180px){nav.tabs{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:700px){nav.tabs{grid-template-columns:repeat(2,1fr)}}
+.hero.dd{background:linear-gradient(120deg,#0e7490,#06b6d4 55%,#67e8f9)}
+.ddpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
+.ddpick .ddt{display:flex;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);background:#fff;border-radius:16px;padding:14px;cursor:pointer;color:var(--ink);font:inherit;box-shadow:0 3px 0 #dbe3ef}
+.ddpick .ddt:hover{border-color:#06b6d4}
+.ddpick .ddt .ddi{font-size:2.2rem;line-height:1}
+.ddpick .ddt small{display:block;color:var(--muted);font-weight:600;margin-top:2px;font-size:.85rem}
+.ddpick.mini{grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:6px}
+.ddpick.mini .ddt{padding:7px 10px;border-radius:12px;font-size:.88rem;gap:8px;box-shadow:none}
+.ddpick.mini .ddt .ddi{font-size:1.4rem}
+.ddpick .ddt.on{border-color:#0891b2;background:#e0f7fa}
+.ddbox{overflow:hidden}
+.ddgrid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.ddgrid2{grid-template-columns:minmax(0,1fr)}}
+.ddcol{display:flex;flex-direction:column;gap:10px;min-width:0}
+.ddsvg{width:100%;height:auto;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+.clocksvg{max-width:380px;margin:0 auto}
+.clocksvg .hand{cursor:grab}
+.skysvg{border-radius:16px}
+.ddbtns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ddbtns .btn{min-height:42px}
+.ddbtns .btn:disabled{opacity:.45;cursor:not-allowed}
+.numctl{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;background:#f3f6fb;border-radius:12px;padding:5px 10px;font-weight:700}
+.numctl b{min-width:28px;text-align:center;font-size:1.2rem}
+.ddch{display:none;background:#fff7e6;border:2px dashed #f5b400;border-radius:14px;padding:12px 14px;font-size:1.05rem}
+.ddch.on{display:block}
+.ckread{background:#f3f6fb;border-radius:14px;padding:12px 14px;display:grid;gap:4px;font-size:1.08rem}
+.ckdig{font-size:2.6rem;font-weight:900;letter-spacing:2px;font-variant-numeric:tabular-nums;line-height:1}
+.ckb{display:inline-block;width:max-content;padding:3px 12px;border-radius:999px;font-weight:900;color:#fff}
+.ckb.b-sáng{background:#f59e0b}.ckb.b-trưa{background:#f97316}.ckb.b-chiều{background:#0ea5e9}.ckb.b-tối{background:#7c3aed}.ckb.b-đêm{background:#1e2a5a}
+.tline{user-select:none}
+.tlbar{position:relative;height:34px;border-radius:10px;overflow:hidden;cursor:pointer}
+.tlbar span{position:absolute;top:0;bottom:0;display:grid;place-items:center;color:#fff;font-weight:800;font-size:.8rem}
+.tlbar i{position:absolute;top:-2px;bottom:-2px;width:4px;margin-left:-2px;background:#e8572f;box-shadow:0 0 0 2px #fff}
+.tlnum{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);font-weight:700}
+.calhead{display:flex;align-items:center;justify-content:space-between;font-size:1.15rem}
+.calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.calgrid .cw{text-align:center;font-weight:900;font-size:.85rem;color:var(--muted);padding:4px 0}
+.calgrid .cw.sun,.calgrid .cd.sun{color:#dc2626}
+.calgrid .cd{position:relative;aspect-ratio:1/1;min-height:36px;border:1px solid var(--line);background:#fff;border-radius:10px;font-weight:800;font-size:1.05rem;color:var(--ink);cursor:pointer;font-family:inherit;padding:0}
+.calgrid .cd.e{border:0;background:none}
+.calgrid .cd.sat{color:#2563eb}
+.calgrid .cd.today{box-shadow:inset 0 0 0 3px #0891b2}
+.calgrid .cd.sel{background:#f5b400;color:#3a2a00}
+.calgrid .cd.hl{background:#fde68a}
+.calgrid .cd em{position:absolute;top:1px;right:4px;font-size:.62rem;font-style:normal;color:#b45309}
+.tolich{margin:0 auto;width:min(100%,230px);border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.12);text-align:center;background:#fff;border:1px solid var(--line)}
+.tolich .tlm{background:#dc2626;color:#fff;font-weight:900;padding:6px}
+.tolich .tld{font-size:4.4rem;font-weight:900;line-height:1.15;color:#1f2a44}
+.tolich .tld.sun{color:#dc2626}
+.tolich .tlt{font-weight:900;font-size:1.2rem;padding-bottom:10px}
+.pvwrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pvc{background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.pvh{display:flex;justify-content:space-between;font-weight:900}
+.pvh span{background:var(--ink);color:#fff;border-radius:8px;padding:0 9px}
+.pvv{min-height:96px;display:flex;flex-wrap:wrap;gap:4px;align-content:flex-start;align-items:flex-end}
+.pvb{display:flex;gap:6px}.pvb .btn{flex:1;font-size:1.3rem;padding:6px}
+i.que{display:inline-block;width:7px;height:62px;border-radius:4px;background:linear-gradient(90deg,#fcd34d,#f59e0b)}
+i.bo{display:inline-block;width:36px;height:62px;border-radius:5px;background:repeating-linear-gradient(90deg,#f59e0b 0 3px,#fcd34d 3px 3.6px);position:relative}
+i.bo::after{content:'';position:absolute;left:-2px;right:-2px;top:26px;height:8px;background:#dc2626;border-radius:3px}
+i.tram{display:inline-block;width:56px;height:56px;border-radius:4px;background-color:#93c5fd;background-image:linear-gradient(#1e3a8a 1px,transparent 1px),linear-gradient(90deg,#1e3a8a 1px,transparent 1px);background-size:5.6px 5.6px;border:1px solid #1e3a8a}
+.pvnum{background:#f3f6fb;border-radius:14px;padding:10px 14px;text-align:center;display:grid;gap:4px}
+.pvnum .big{font-size:2.4rem;font-weight:900;line-height:1.1}
+@media(max-width:600px){.pvwrap{grid-template-columns:minmax(0,1fr)}.pvv{min-height:66px}}
+.hscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tlsvg,.rusvg{min-width:0}
+.tlexpr{font-size:1.4rem;text-align:center;min-height:2rem}
+.frwrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+.tf{display:grid;grid-template-columns:repeat(5,52px);grid-template-rows:repeat(2,52px);border:3px solid #1f2a44;border-radius:8px;overflow:hidden;background:#fff}
+.tf span{border:1px solid #94a3b8;display:grid;place-items:center}
+@media(max-width:460px){.tf{grid-template-columns:repeat(5,40px);grid-template-rows:repeat(2,40px)}}
+i.dot{display:block;width:70%;height:70%;border-radius:50%;animation:pop .25s}
+i.dot.r{background:#ef4444}i.dot.b{background:#3b82f6}
+i.dot.x{background:#fecaca;position:relative}i.dot.x::after{content:'✕';position:absolute;inset:0;display:grid;place-items:center;color:#991b1b;font-weight:900;font-style:normal}
+@keyframes pop{from{transform:scale(.2)}to{transform:scale(1)}}
+.frlines{background:#f3f6fb;border-radius:12px;padding:10px 14px;font-size:1.12rem;display:grid;gap:4px;margin:10px 0}
+.mx{display:inline-block;background:#1f2a44;color:#fff;border-radius:10px;padding:2px 12px;font-weight:900;font-size:1.2rem}
+.plates{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:10px 0}
+.plate{background:#fff;border:3px solid #e2e8f0;border-radius:50%;width:112px;height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:1.35rem;text-align:center;line-height:1.15;padding:10px;box-shadow:inset 0 -6px 0 #f1f5f9}
+.plate small{font-size:.72rem;color:var(--muted);font-weight:700}
+.pile{text-align:center;font-size:1.5rem;min-height:2.2rem;letter-spacing:2px}
+.scsvg{max-width:440px;margin:0 auto}
+.scsvg .wt{cursor:pointer}
+.wico{display:inline-grid;place-items:center;width:30px;height:24px;border-radius:5px;color:#fff;font-size:.62rem;font-weight:900}
+.wico.w1{background:#94a3b8}.wico.w2{background:#64748b}.wico.w5{background:#334155}
+.lisvg{max-width:250px;margin:0 auto}
+.shake{animation:shk .4s}
+@keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.mnb{border:0;background:none;padding:2px;cursor:pointer}
+.mnb:hover .note-vnd{transform:translateY(-2px)}
+.wallet{background:#fdf6e3;border:2px solid #e9d8a6;border-radius:14px;padding:10px;margin:10px 0}
+.mnw{display:flex;flex-wrap:wrap;gap:4px;min-height:62px;align-items:center}
+.stage3d{height:240px;display:grid;place-items:center;perspective:700px;touch-action:none;cursor:grab;user-select:none}
+.obj3d{position:relative;transform-style:preserve-3d}
+.f3{position:absolute;border:2px solid rgba(15,23,42,.75);box-sizing:border-box}
+.ramp{position:relative;height:120px;overflow:hidden;border-radius:12px;background:#f0f9ff}
+.rampslope{position:absolute;left:0;right:0;bottom:0;height:120px;background:#a16207;clip-path:polygon(0 30%,100% 92%,100% 100%,0 100%)}
+.roller{position:absolute;left:8px;top:2px;font-size:2rem;line-height:1}
+.roller i{display:block}
+.rcyl{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle,#bbf7d0 30%,#16a34a 32%)}
+.rcube{width:34px;height:34px;background:#3b82f6;border:2px solid #1e3a8a;transform:rotate(17deg)}
+.rbox{width:48px;height:28px;background:#f59e0b;border:2px solid #92400e;transform:rotate(17deg)}
+.roller.go{animation:rollgo 2.2s cubic-bezier(.4,0,.6,1) forwards}
+.roller.stop{animation:rollstop 1.2s ease-out forwards}
+@keyframes rollgo{from{transform:translate(0,0) rotate(0)}to{transform:translate(min(78vw,560px),62px) rotate(900deg)}}
+@keyframes rollstop{from{transform:translate(0,0)}to{transform:translate(30px,6px)}}
+.ddlink{margin-top:10px;background:#e0f7fa;border-radius:12px;padding:8px 10px;gap:8px}
+.ddlink .ddgo{background:#0891b2}
+@media print{.ddbox,.ddpick{display:none}}
 </style>
 </head>
 <body>
@@ -445,6 +561,7 @@ footer.foot .wrap{display:block}
       <button data-tab="toan">➗ Toán</button>
       <button data-tab="tv">📖 Tiếng Việt</button>
       <button data-tab="ta">🔤 Tiếng Anh</button>
+      <button data-tab="dodung">🧰 Đồ dùng học tập</button>
       <button data-tab="game">🎮 Trò chơi</button>
       <button data-tab="tn">🏆 Trạng Nguyên</button>
       <button data-tab="thi">📝 Đề ôn thi</button>
@@ -3439,6 +3556,563 @@ VIEWS.ph = arg => {
 };
 function phTabs(on) { return `<div class="row sec"><button class="chip ${on === 'bc' ? 'on' : ''}" data-phs="bc">📊 Báo cáo học tập</button><button class="chip ${on === 'set' ? 'on' : ''}" data-phs="set">⚙️ Cài đặt</button></div>`; }
 function bindPhTabs() { $$('[data-phs]').forEach(b => b.onclick = () => { UI.phSub = b.dataset.phs; go('ph'); }); }
+
+/* =====================================================================
+   🧰 ĐỒ DÙNG HỌC TẬP — mô hình kéo, bấm, thử được (Toán 2)
+   Đồng hồ ngày – đêm · Lịch · Que tính · Tia số · Khung 10 ô · Nhân – chia
+   Thước đo · Cân đĩa · Ca lít · Tiền Việt Nam · Hình khối
+   ===================================================================== */
+const DD_TOOLS = [
+  ['clock', '🕐', 'Đồng hồ ngày – đêm', 'Kéo kim dài, kim ngắn; xem giờ sáng, trưa, chiều, tối, đêm'],
+  ['cal', '📅', 'Lịch tháng', 'Xem thứ, ngày, tháng; tìm ngày, đếm 1 tuần'],
+  ['pv', '🥢', 'Que tính: trăm – chục – đơn vị', 'Bó 10 que thành 1 chục, ghép 10 chục thành 1 trăm'],
+  ['line', '🐸', 'Tia số', 'Ếch nhảy để cộng, trừ trên tia số'],
+  ['frame', '🔟', 'Khung 10 ô (cộng, trừ qua 10)', 'Gộp cho đủ 10 rồi tính tiếp'],
+  ['mul', '🍎', 'Nhân – chia bằng đồ vật', 'Xếp nhóm để nhân, chia đều để chia'],
+  ['ruler', '📏', 'Thước đo (cm, dm)', 'Kéo đồ vật lên thước để đo độ dài'],
+  ['scale', '⚖️', 'Cân (ki-lô-gam)', 'Đặt quả cân cho thăng bằng, đọc cân đồng hồ'],
+  ['liter', '🥛', 'Ca và bình (lít)', 'Đổ nước, đếm số lít trong bình'],
+  ['money', '💰', 'Tiền Việt Nam', 'Lấy tiền mua đồ, đổi tiền, trả lại tiền'],
+  ['solid', '🧊', 'Hình khối', 'Xoay khối, lăn thử, đoán đồ vật có dạng khối gì']
+];
+const DD_SK = {gio: 'clock', lich: 'cal', so100: 'pv', tram_chuc: 'pv', so3cs: 'pv', tong3: 'pv', tron_tram: 'pv', ss3: 'pv', tiaso: 'line', cong20: 'frame', tru20: 'frame', nhan_yn: 'mul', thuaso: 'mul', bang2: 'mul', bang5: 'mul', chia_yn: 'mul', sbc: 'mul', bangchia2: 'mul', bangchia5: 'mul', bt_nhanchia: 'mul', dodoan: 'ruler', dodai: 'ruler', kg: 'scale', lit: 'liter', tien: 'money', khoi: 'solid'};
+const DD = {};
+let DD_T = [];
+function ddClear() { DD_T.forEach(clearTimeout); DD_T = []; }
+function ddLater(fn, ms) { const id = setTimeout(fn, ms); DD_T.push(id); return id; }
+const ddSay = t => TTS.speak(t, 'vi');
+const ddTool = k => DD_TOOLS.find(x => x[0] === k);
+function ddWin(msg) { addStars(1); toast('⭐ ' + msg); ddSay(msg); }
+function svgPt(svg, e) { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); }
+function dragOn(el, onMove, onEnd) {
+  el.addEventListener('pointerdown', e => {
+    e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch (x) {}
+    onMove(e, true);
+    const mv = ev => onMove(ev, false);
+    const up = ev => { el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); onEnd && onEnd(ev); };
+    el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  });
+}
+function ddCh(html, sayText) { const c = $('#ddch'); if (!c) return; c.innerHTML = html; c.classList.toggle('on', !!html); if (sayText) ddSay(sayText); }
+
+VIEWS.dodung = arg => {
+  ddClear();
+  if (arg !== undefined) UI.dd = arg;
+  const t = ddTool(UI.dd);
+  V().innerHTML = `<div class="hero dd sec"><div class="big">${t ? t[1] : '🧰'}</div><div><div class="small">🧰 Đồ dùng học tập · Toán 2</div><h1>${t ? esc(t[2]) : 'Đồ dùng học tập'}</h1><div class="small">${t ? esc(t[3]) : 'Chọn một đồ dùng để xem, kéo, bấm và thử. Mỗi thử thách làm đúng được ⭐!'}</div></div></div>
+  <div class="ddpick sec ${t ? 'mini' : ''}">${DD_TOOLS.map(x => `<button class="ddt ${t && x[0] === t[0] ? 'on' : ''}" data-dd="${x[0]}"><span class="ddi">${x[1]}</span><span><b>${esc(x[2])}</b>${t ? '' : `<small>${esc(x[3])}</small>`}</span></button>`).join('')}</div>
+  ${t ? `<div class="card sec ddbox" id="ddbox"></div>` : ''}`;
+  $$('[data-dd]').forEach(b => b.onclick = () => go('dodung', b.dataset.dd));
+  if (t) { DD[t[0]]($('#ddbox')); bindSay($('#ddbox')); }
+};
+
+/* ---------- nút mở đồ dùng ngay trong bài Toán ---------- */
+const _toanDD = VIEWS.toan;
+VIEWS.toan = arg => {
+  _toanDD(arg);
+  const L = TOAN_LESSON[UI.toanL]; if (!L) return;
+  const ks = [...new Set(L.sk.map(s => DD_SK[s]).filter(Boolean))];
+  const note = $('#view .note'); if (!ks.length || !note) return;
+  note.insertAdjacentHTML('afterend', `<div class="row ddlink">🧰 <b>Thử với đồ dùng:</b> ${ks.map(k => { const t = ddTool(k); return `<button class="btn sm ddgo" data-ddg="${k}">${t[1]} ${esc(t[2])}</button>`; }).join('')}</div>`);
+  $$('[data-ddg]').forEach(b => b.onclick = () => go('dodung', b.dataset.ddg));
+};
+
+/* =================== 1. ĐỒNG HỒ NGÀY – ĐÊM =================== */
+function ckBuoi(h) { const x = h === 0 ? 24 : h; return x <= 10 ? 'sáng' : x <= 12 ? 'trưa' : x <= 18 ? 'chiều' : x <= 21 ? 'tối' : 'đêm'; }
+function ckText(t) {
+  const h = Math.floor(t / 60), m = t % 60, b = ckBuoi(h), h12 = h % 12 || 12;
+  const s24 = h === 0 ? (m ? `0 giờ ${m} phút` : '24 giờ (0 giờ)') : `${h} giờ${m ? ` ${m} phút` : ''}`;
+  const s12 = `${h12} giờ${m ? ` ${m} phút` : ''} ${b}`;
+  const r = m === 30 ? `${h12} giờ rưỡi ${b}` : '';
+  return {h, m, b, h12, s24, s12, r, dig: String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0')};
+}
+const CK_ACT = [[0, 5, '😴', 'Mọi người đang ngủ say'], [5, 6, '🐓', 'Trời hửng sáng, gà gáy'], [6, 7, '🪥', 'Thức dậy, đánh răng, ăn sáng'], [7, 11, '🏫', 'Đang học ở trường'], [11, 13, '🍚', 'Ăn trưa, nghỉ trưa'], [13, 17, '📘', 'Học buổi chiều'], [17, 19, '⚽', 'Vui chơi, tắm rửa'], [19, 20, '🍲', 'Ăn tối cùng gia đình'], [20, 21, '📚', 'Ôn bài, đọc sách'], [21, 24, '🌙', 'Đi ngủ']];
+const ckAct = h => CK_ACT.find(a => h >= a[0] && h < a[1]);
+const CK_SEG = [[0, 1, 'đêm', '#1e2a5a'], [1, 11, 'sáng', '#fbbf24'], [11, 13, 'trưa', '#f97316'], [13, 19, 'chiều', '#38bdf8'], [19, 22, 'tối', '#7c3aed'], [22, 24, 'đêm', '#1e2a5a']];
+function ckSky(t) {
+  const hr = t / 60;
+  const g = hr < 5 || hr >= 21 ? ['#0b1d4a', '#24366e'] : hr < 7 ? ['#ffb88c', '#ffe29f'] : hr < 16 ? ['#4fb3ff', '#c4e8ff'] : hr < 19 ? ['#ff8a5c', '#ffd27f'] : ['#2b2f77', '#6d5a9e'];
+  const day = hr >= 6 && hr < 18, a = day ? (hr - 6) / 12 : ((hr + 6) % 24) / 12;
+  const x = 30 + a * 260, y = 118 - Math.sin(Math.PI * a) * 88;
+  const body = day ? `<circle cx="${x}" cy="${y}" r="17" fill="#ffd23f" stroke="#ffb400" stroke-width="3"/>` : `<circle cx="${x}" cy="${y}" r="14" fill="#f8f4d0"/><circle cx="${x + 7}" cy="${y - 4}" r="12" fill="${g[0]}"/>`;
+  const stars = day ? '' : [[40, 25], [90, 50], [150, 20], [210, 45], [270, 22], [300, 60], [120, 75]].map(([sx, sy]) => `<circle cx="${sx}" cy="${sy}" r="1.8" fill="#fff"/>`).join('');
+  const ac = ckAct(Math.floor(hr)), win = hr >= 18 || hr < 6 ? '#ffe27a' : '#cfe8ff';
+  return `<defs><linearGradient id="skg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${g[0]}"/><stop offset="1" stop-color="${g[1]}"/></linearGradient></defs>
+  <rect width="320" height="150" rx="16" fill="url(#skg)"/>${stars}${body}
+  <path d="M0 125 Q80 100 160 118 T320 112 V150 H0Z" fill="${day ? '#5cb85c' : '#2f5d3a'}"/>
+  <rect x="218" y="88" width="46" height="34" fill="#f4e1c1"/><path d="M212 90 L241 66 L270 90Z" fill="#c2410c"/><rect x="236" y="104" width="11" height="18" fill="#7c4a1e"/><rect x="223" y="96" width="10" height="9" fill="${win}"/><rect x="250" y="96" width="10" height="9" fill="${win}"/>
+  <text x="14" y="140" font-size="22">${ac ? ac[2] : ''}</text>`;
+}
+DD.clock = box => {
+  const now = new Date();
+  const st = UI.clk || (UI.clk = {t: now.getHours() * 60 + Math.round(now.getMinutes() / 5) * 5 % 60, n24: true, step: 5, ch: null, auto: true});
+  box.innerHTML = `<div class="ddgrid2">
+    <div class="ddcol"><svg id="ck" viewBox="0 0 300 300" class="ddsvg clocksvg" aria-label="Mô hình đồng hồ"></svg>
+      <div class="small muted" style="text-align:center">👆 Kéo <b style="color:#e8572f">kim dài (kim phút)</b> hoặc <b>kim ngắn (kim giờ)</b> để quay đồng hồ</div>
+      <div class="ddbtns"><button class="btn ghost" data-ck="-60">⏪ −1 giờ</button><button class="btn ghost" data-ck="-s">◀ −${st.step} phút</button><button class="btn ghost" data-ck="+s">+${st.step} phút ▶</button><button class="btn ghost" data-ck="60">+1 giờ ⏩</button></div>
+      <div class="ddbtns"><button class="btn ghost sm" id="ckn24">${st.n24 ? '☑' : '☐'} Hiện số 13 – 24</button><button class="btn ghost sm" id="ckstep">Bước quay: ${st.step === 5 ? '5 phút' : '1 phút'}</button><button class="btn ghost sm" id="ckauto">${st.auto ? '🔊 Tự đọc: bật' : '🔇 Tự đọc: tắt'}</button><button class="btn ghost sm" id="cknow">🕒 Giờ hiện tại</button></div>
+    </div>
+    <div class="ddcol"><svg id="sky" viewBox="0 0 320 150" class="ddsvg skysvg"></svg>
+      <div class="ckread" id="ckr"></div>
+      <div class="tline" id="tl"></div>
+      <div class="ddbtns"><button class="btn toan" id="cksay">🔊 Đọc giờ</button><button class="btn sun" id="ckch">🎯 Thử thách</button><button class="btn ok" id="ckok" style="display:none">✅ Kiểm tra</button></div>
+      <div class="ddch" id="ddch"></div>
+      <div class="note small">📌 Một ngày có <b>24 giờ</b>, một giờ có <b>60 phút</b>. Buổi <b>sáng</b>: 1 giờ → 10 giờ · <b>trưa</b>: 11 giờ → 12 giờ · <b>chiều</b>: 13 giờ (1 giờ chiều) → 18 giờ (6 giờ chiều) · <b>tối</b>: 19 giờ (7 giờ tối) → 21 giờ (9 giờ tối) · <b>đêm</b>: 22 giờ (10 giờ đêm) → 24 giờ (12 giờ đêm). Kim dài chỉ số 3: <b>15 phút</b>; chỉ số 6: <b>30 phút (rưỡi)</b>.</div>
+    </div></div>`;
+  const svg = $('#ck');
+  const face = () => {
+    let s = `<circle cx="150" cy="150" r="142" fill="#fff" stroke="#1f2a44" stroke-width="8"/>`;
+    for (let i = 0; i < 60; i++) { const a = i * 6 * Math.PI / 180, r1 = 132, r2 = i % 5 ? 126 : 118; s += `<line x1="${150 + r1 * Math.sin(a)}" y1="${150 - r1 * Math.cos(a)}" x2="${150 + r2 * Math.sin(a)}" y2="${150 - r2 * Math.cos(a)}" stroke="#1f2a44" stroke-width="${i % 5 ? 1.6 : 3.6}"/>`; }
+    for (let i = 1; i <= 12; i++) { const a = i * 30 * Math.PI / 180; s += `<text x="${(150 + 101 * Math.sin(a)).toFixed(1)}" y="${(150 - 101 * Math.cos(a) + 9).toFixed(1)}" text-anchor="middle" font-size="26" font-weight="900" fill="#1f2a44" font-family="Nunito,Arial">${i}</text>`; }
+    if (st.n24) { s += `<circle cx="150" cy="150" r="84" fill="#fff7ed" stroke="#fdba74" stroke-dasharray="4 4"/>`; for (let i = 1; i <= 12; i++) { const a = i * 30 * Math.PI / 180; s += `<text x="${(150 + 70 * Math.sin(a)).toFixed(1)}" y="${(150 - 70 * Math.cos(a) + 5).toFixed(1)}" text-anchor="middle" font-size="14" font-weight="800" fill="#e8572f" font-family="Nunito,Arial">${i + 12}</text>`; } }
+    s += `<g id="hh" class="hand"><line x1="150" y1="150" x2="150" y2="92" stroke="transparent" stroke-width="34" stroke-linecap="round"/><line x1="150" y1="162" x2="150" y2="92" stroke="#1f2a44" stroke-width="10" stroke-linecap="round"/></g>
+      <g id="mh" class="hand"><line x1="150" y1="150" x2="150" y2="36" stroke="transparent" stroke-width="34" stroke-linecap="round"/><line x1="150" y1="168" x2="150" y2="40" stroke="#e8572f" stroke-width="6" stroke-linecap="round"/><circle cx="150" cy="40" r="9" fill="#e8572f"/></g>
+      <circle cx="150" cy="150" r="9" fill="#1f2a44"/><circle cx="150" cy="150" r="3.5" fill="#fff"/>`;
+    svg.innerHTML = s;
+    const ang = e => { const p = svgPt(svg, e); return (Math.atan2(p.x - 150, -(p.y - 150)) * 180 / Math.PI + 360) % 360; };
+    dragOn($('#mh'), e => {
+      const h = Math.floor(st.t / 60), m = st.t % 60; let nm = Math.round(ang(e) / 6 / st.step) * st.step % 60, nh = h;
+      const d = nm - m; if (d < -30) nh = h + 1; else if (d > 30) nh = h - 1;
+      st.t = ((nh * 60 + nm) % 1440 + 1440) % 1440; upd(false);
+    }, () => upd(true));
+    dragOn($('#hh'), e => {
+      const a = ang(e); let h12 = Math.floor(a / 30) % 12, mm = Math.round((a % 30) / 30 * 60 / st.step) * st.step;
+      if (mm >= 60) { mm = 0; h12 = (h12 + 1) % 12; }
+      const c = [h12 * 60 + mm, (h12 + 12) * 60 + mm], dist = x => { const d = Math.abs(x - st.t); return Math.min(d, 1440 - d); };
+      st.t = dist(c[0]) <= dist(c[1]) ? c[0] : c[1]; upd(false);
+    }, () => upd(true));
+  };
+  const upd = speakIt => {
+    const T = ckText(st.t);
+    $('#mh').setAttribute('transform', `rotate(${T.m * 6} 150 150)`);
+    $('#hh').setAttribute('transform', `rotate(${((T.h % 12) + T.m / 60) * 30} 150 150)`);
+    $('#sky').innerHTML = ckSky(st.t);
+    const ac = ckAct(T.h);
+    $('#ckr').innerHTML = `<div class="ckdig">${T.dig}</div><div class="ckb b-${T.b}">Buổi ${T.b}</div>
+      <div><b>${T.s24}</b>${T.h > 12 || T.h === 0 ? ` &nbsp;=&nbsp; <b>${T.s12}</b>` : ` ${T.b}`}${T.r ? ` &nbsp;·&nbsp; <b>${T.r}</b>` : ''}</div>
+      <div class="small muted">${ac ? ac[2] + ' ' + ac[3] : ''}</div>`;
+    $('#tl').innerHTML = `<div class="tlbar">${CK_SEG.map(s => `<span style="left:${s[0] / 24 * 100}%;width:${(s[1] - s[0]) / 24 * 100}%;background:${s[3]}" title="${s[2]}">${s[1] - s[0] >= 2 ? s[2] : ''}</span>`).join('')}<i style="left:${st.t / 1440 * 100}%"></i></div><div class="tlnum"><span>0</span><span>6</span><span>12</span><span>18</span><span>24 giờ</span></div>`;
+    $('#tl .tlbar').onclick = e => { const r = e.currentTarget.getBoundingClientRect(); st.t = Math.min(23, Math.floor((e.clientX - r.left) / r.width * 24)) * 60; upd(true); };
+    if (speakIt && st.auto) sayTime();
+  };
+  const sayTime = () => { const T = ckText(st.t); ddSay(T.h > 12 || T.h === 0 ? `${T.s24}, tức là ${T.r || T.s12}` : (T.r || T.s12)); };
+  face(); upd(false);
+  $$('[data-ck]').forEach(b => b.onclick = () => { const v = b.dataset.ck, d = v === '-s' ? -st.step : v === '+s' ? st.step : +v; st.t = ((st.t + d) % 1440 + 1440) % 1440; upd(true); });
+  $('#ckn24').onclick = () => { st.n24 = !st.n24; DD.clock(box); };
+  $('#ckstep').onclick = () => { st.step = st.step === 5 ? 1 : 5; DD.clock(box); };
+  $('#ckauto').onclick = () => { st.auto = !st.auto; DD.clock(box); };
+  $('#cknow').onclick = () => { const d = new Date(); st.t = d.getHours() * 60 + d.getMinutes(); upd(true); };
+  $('#cksay').onclick = sayTime;
+  const newCh = () => {
+    const h = R(0, 23), m = pick([0, 0, 15, 30, 30]); st.ch = h * 60 + m; const T = ckText(st.ch);
+    const f = Math.random() < .5 && (h > 12 || h === 0) ? T.s24.replace(' (0 giờ)', '') : (T.r && Math.random() < .6 ? T.r : T.s12);
+    ddCh(`🎯 Hãy quay kim để đồng hồ chỉ: <b>${f}</b>. Xong bấm <b>✅ Kiểm tra</b>.`, `Hãy quay kim để đồng hồ chỉ ${f}`);
+    $('#ckok').style.display = '';
+  };
+  $('#ckch').onclick = newCh;
+  $('#ckok').onclick = () => {
+    if (st.ch === null) return;
+    if (st.t === st.ch) { ddWin('Đúng rồi! ' + ckText(st.ch).s12); ddCh(`✅ Chính xác! Bấm <b>🎯 Thử thách</b> để làm câu khác.`); $('#ckok').style.display = 'none'; st.ch = null; confetti(); return; }
+    const same12 = st.t % 720 === st.ch % 720;
+    ddCh(same12 ? `🤏 Kim đã đúng chỗ rồi, nhưng đang là <b>buổi ${ckText(st.t).b}</b>. Hãy quay kim ngắn thêm <b>một vòng</b> (12 giờ) cho đúng buổi ${ckText(st.ch).b} nhé!` : `❌ Chưa đúng. Nhìn lại kim ngắn (giờ) và kim dài (phút) nhé. Đề: <b>${ckText(st.ch).s12}</b>`, same12 ? 'Kim đúng chỗ rồi, nhưng chưa đúng buổi. Hãy quay thêm một vòng nữa nhé' : 'Chưa đúng, con thử lại nhé');
+  };
+  if (st.ch !== null) { $('#ckok').style.display = ''; ddCh(`🎯 Hãy quay kim để đồng hồ chỉ: <b>${ckText(st.ch).s12}</b>.`); }
+};
+
+/* =================== 2. LỊCH THÁNG =================== */
+const ddThu = (y, m, d) => THU[new Date(y, m, d).getDay()];          // m: 0 – 11
+const ddDays = (y, m) => new Date(y, m + 1, 0).getDate();
+DD.cal = box => {
+  const td = new Date();
+  const st = UI.cal || (UI.cal = {y: td.getFullYear(), m: td.getMonth(), d: td.getDate(), ch: null, hl: []});
+  const setD = dt => { st.y = dt.getFullYear(); st.m = dt.getMonth(); st.d = dt.getDate(); };
+  const render = () => {
+    const first = (new Date(st.y, st.m, 1).getDay() + 6) % 7, n = ddDays(st.y, st.m);
+    const isToday = d => d === td.getDate() && st.m === td.getMonth() && st.y === td.getFullYear();
+    let cells = ''; for (let i = 0; i < first; i++) cells += '<span class="cd e"></span>';
+    for (let d = 1; d <= n; d++) { const dow = new Date(st.y, st.m, d).getDay(), hi = st.hl.indexOf(d); cells += `<button class="cd ${dow === 0 ? 'sun' : ''} ${dow === 6 ? 'sat' : ''} ${d === st.d ? 'sel' : ''} ${isToday(d) ? 'today' : ''} ${hi >= 0 ? 'hl' : ''}" data-cd="${d}">${d}${hi >= 0 ? `<em>${hi + 1}</em>` : ''}</button>`; }
+    const sundays = range(1, n).filter(d => new Date(st.y, st.m, d).getDay() === 0).length;
+    box.innerHTML = `<div class="ddgrid2 cal">
+      <div class="ddcol"><div class="calhead"><button class="btn ghost sm" id="cpm">◀</button><b>Tháng ${st.m + 1} năm ${st.y}</b><button class="btn ghost sm" id="cnm">▶</button></div>
+        <div class="calgrid">${['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map((x, i) => `<span class="cw ${i === 6 ? 'sun' : ''}" title="${THU[(i + 1) % 7]}">${x}</span>`).join('')}${cells}</div>
+        <div class="small muted">T2 = Thứ Hai … T7 = Thứ Bảy, CN = Chủ nhật. Ô viền xanh là <b>hôm nay</b>.</div></div>
+      <div class="ddcol"><div class="tolich"><div class="tlm">Tháng ${st.m + 1} – ${st.y}</div><div class="tld ${new Date(st.y, st.m, st.d).getDay() === 0 ? 'sun' : ''}">${st.d}</div><div class="tlt">${ddThu(st.y, st.m, st.d)}</div></div>
+        <div class="ddbtns"><button class="btn toan" id="csay">🔊 Đọc ngày</button><button class="btn ghost" id="ctd">📍 Hôm nay</button></div>
+        <div class="ddbtns"><button class="btn ghost" data-cmv="-1">← Hôm qua</button><button class="btn ghost" data-cmv="1">Ngày mai →</button><button class="btn ghost" data-cmv="-7">⏪ 1 tuần trước</button><button class="btn ghost" data-cmv="7">1 tuần sau ⏩</button></div>
+        <div class="note small">📌 Tháng ${st.m + 1} có <b>${n} ngày</b>, ngày 1 là <b>${ddThu(st.y, st.m, 1)}</b>, có <b>${sundays}</b> ngày Chủ nhật. Một tuần lễ có <b>7 ngày</b>: Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật.</div>
+        <div class="ddbtns"><button class="btn sun" id="cch">🎯 Thử thách</button></div>
+        <div class="ddch" id="ddch"></div></div></div>`;
+    $('#cpm').onclick = () => { setD(new Date(st.y, st.m - 1, 1)); st.hl = []; render(); };
+    $('#cnm').onclick = () => { setD(new Date(st.y, st.m + 1, 1)); st.hl = []; render(); };
+    $('#ctd').onclick = () => { setD(new Date()); st.hl = []; render(); sayD(); };
+    $('#csay').onclick = sayD;
+    $$('[data-cd]').forEach(b => b.onclick = () => { const d = +b.dataset.cd; if (st.ch && st.ch.k === 'tap') return checkTap(d); st.d = d; st.hl = []; render(); sayD(); });
+    $$('[data-cmv]').forEach(b => b.onclick = () => move(+b.dataset.cmv));
+    $('#cch').onclick = newCh;
+    if (st.ch) showCh(false);
+  };
+  const sayD = () => ddSay(`${ddThu(st.y, st.m, st.d)}, ngày ${st.d} tháng ${st.m + 1} năm ${st.y}`);
+  const move = k => {
+    ddClear(); const from = new Date(st.y, st.m, st.d);
+    if (Math.abs(k) === 7) {
+      st.hl = []; let i = 0;
+      const tick = () => { i++; const dt = new Date(from); dt.setDate(dt.getDate() + Math.sign(k) * i); if (dt.getMonth() !== st.m) { setD(dt); st.hl = []; } else { st.d = dt.getDate(); st.hl.push(st.d); } render(); if (i < 7) ddLater(tick, 260); else { sayD(); ddLater(() => { st.hl = []; }, 50); } };
+      tick(); return;
+    }
+    from.setDate(from.getDate() + k); setD(from); st.hl = []; render(); sayD();
+  };
+  const showCh = speak => { const c = st.ch; ddCh(`🎯 ${c.q}${c.k === 'thu' ? `<div class="ddbtns" style="margin-top:8px">${[1, 2, 3, 4, 5, 6, 0].map(i => `<button class="btn ghost sm" data-thu="${i}">${THU[i]}</button>`).join('')}</div>` : ''}`, speak ? strip(c.q) : '');
+    $$('[data-thu]').forEach(b => b.onclick = () => { if (+b.dataset.thu === c.a) { const d = c.d; st.ch = null; st.d = d; render(); ddWin(`Đúng rồi! Ngày ${d} tháng ${st.m + 1} là ${THU[c.a]}`); } else { toast('❌ Chưa đúng, con tìm ngày ' + c.d + ' trên lịch rồi nhìn lên đầu cột nhé'); ddSay('Chưa đúng. Con tìm ngày ' + c.d + ' rồi nhìn lên đầu cột nhé'); } }); };
+  const checkTap = d => { const c = st.ch; if (d === c.a) { st.ch = null; st.d = d; render(); ddWin(`Đúng rồi! ${ddThu(st.y, st.m, d)}, ngày ${d}`); } else { toast('❌ Chưa đúng, thử lại nhé'); ddSay('Chưa đúng, con thử lại nhé'); } };
+  const newCh = () => {
+    const n = ddDays(st.y, st.m), k = R(0, 2);
+    if (k === 0) { const d = R(1, n); st.ch = {k: 'thu', d, a: new Date(st.y, st.m, d).getDay(), q: `Ngày <b>${d}</b> tháng ${st.m + 1} là thứ mấy?`}; }
+    else if (k === 1) { const w = R(0, 6); const d = range(1, 7).find(x => new Date(st.y, st.m, x).getDay() === w); st.ch = {k: 'tap', a: d, q: `Bấm vào ngày <b>${THU[w]} đầu tiên</b> của tháng ${st.m + 1}.`}; }
+    else { const d = R(1, n - 7); st.ch = {k: 'tap', a: d + 7, q: `Hôm nay là <b>${ddThu(st.y, st.m, d)}, ngày ${d}</b>. Bấm vào ngày <b>${ddThu(st.y, st.m, d)} của tuần sau</b>.`}; }
+    showCh(true);
+  };
+  render();
+};
+
+/* =================== 3. QUE TÍNH: TRĂM – CHỤC – ĐƠN VỊ =================== */
+DD.pv = box => {
+  const st = UI.pv || (UI.pv = {t: 1, c: 2, d: 5, ch: null});
+  const val = () => st.t * 100 + st.c * 10 + st.d;
+  const render = () => {
+    const v = val(), neat = st.c < 10 && st.d < 10;
+    const col = (k, name, n, vis, hint) => `<div class="pvc"><div class="pvh">${name}<span>${n}</span></div><div class="pvv ${k}">${vis || '<span class="muted small">trống</span>'}</div><div class="pvb"><button class="btn ghost" data-pv="${k}-">−</button><button class="btn toan" data-pv="${k}+">+</button></div><div class="small muted">${hint}</div></div>`;
+    box.innerHTML = `<div class="pvwrap">${col('t', 'Trăm', st.t, '<i class="tram"></i>'.repeat(st.t), '1 tấm = 100 que')}${col('c', 'Chục', st.c, '<i class="bo"></i>'.repeat(st.c), '1 bó = 10 que')}${col('d', 'Đơn vị', st.d, '<i class="que"></i>'.repeat(st.d), '1 que')}</div>
+      <div class="ddbtns"><button class="btn sun" id="pvbo" ${st.d >= 10 ? '' : 'disabled'}>🎀 Bó 10 que thành 1 chục</button><button class="btn sun" id="pvgop" ${st.c >= 10 ? '' : 'disabled'}>🟦 Ghép 10 chục thành 1 trăm</button><button class="btn ghost" id="pvthao" ${st.c > 0 && st.d < 10 ? '' : 'disabled'}>✂️ Tháo 1 bó chục</button><button class="btn ghost" id="pvthao2" ${st.t > 0 && st.c < 10 ? '' : 'disabled'}>✂️ Tháo 1 tấm trăm</button><button class="btn ghost" id="pv0">↺ Xoá hết</button></div>
+      <div class="pvnum"><div class="big">${v}</div><div>Đọc là: <b>${docSo(v)}</b> ${speakBtn(docSo(v))}</div>
+      <div class="small">${neat ? `${v} gồm <b>${st.t} trăm, ${st.c} chục, ${st.d} đơn vị</b> · ${v} = ${[st.t * 100, st.c * 10, st.d].filter(x => x).join(' + ') || 0}` : `⚠️ Có ${st.d >= 10 ? st.d + ' que lẻ' : st.c + ' bó chục'} — nhiều hơn 9. Hãy ${st.d >= 10 ? 'bó 10 que thành 1 chục' : 'ghép 10 chục thành 1 trăm'} cho gọn!`}</div></div>
+      <div class="ddbtns"><button class="btn sun" id="pvch">🎯 Thử thách</button>${st.ch !== null ? '<button class="btn ok" id="pvok">✅ Kiểm tra</button>' : ''}</div><div class="ddch" id="ddch"></div>`;
+    bindSay(box);
+    $$('[data-pv]').forEach(b => b.onclick = () => {
+      const [k, s] = [b.dataset.pv[0], b.dataset.pv[1]], dv = {t: 100, c: 10, d: 1}[k];
+      if (s === '+') { if (val() + dv > 1000) return toast('Mô hình chỉ đến 1000 thôi nhé'); if (st[k] >= 19) return toast('Nhiều quá rồi, bó lại cho gọn nhé'); st[k]++; } else if (st[k] > 0) st[k]--;
+      render();
+    });
+    $('#pvbo').onclick = () => { st.d -= 10; st.c++; render(); ddSay('10 que tính bó lại thành 1 chục'); };
+    $('#pvgop').onclick = () => { st.c -= 10; st.t++; render(); ddSay('10 chục ghép lại thành 1 trăm'); };
+    $('#pvthao').onclick = () => { st.c--; st.d += 10; render(); ddSay('Tháo 1 chục được 10 que tính'); };
+    $('#pvthao2').onclick = () => { st.t--; st.c += 10; render(); ddSay('Tháo 1 trăm được 10 chục'); };
+    $('#pv0').onclick = () => { st.t = st.c = st.d = 0; render(); };
+    $('#pvch').onclick = () => { st.ch = Math.random() < .4 ? R(11, 99) : R(101, 999); render(); ddCh(`🎯 Hãy lấy que tính để được số <b>${st.ch}</b> (${docSo(st.ch)}). Xong bấm <b>✅ Kiểm tra</b>.`, `Hãy lấy que tính để được số ${docSo(st.ch)}`); };
+    if ($('#pvok')) $('#pvok').onclick = () => {
+      if (val() !== st.ch) { ddCh(`❌ Đang có <b>${val()}</b>, cần <b>${st.ch}</b>. ${val() < st.ch ? 'Thêm' : 'Bớt'} cho đúng nhé!`, 'Chưa đúng, con thử lại nhé'); return; }
+      const n = st.ch; st.ch = null; render(); ddWin(`Đúng rồi! Số ${docSo(n)}` + (st.c < 10 && st.d < 10 ? '' : '. Nhớ bó lại cho gọn nhé'));
+    };
+    if (st.ch !== null) ddCh(`🎯 Hãy lấy que tính để được số <b>${st.ch}</b> (${docSo(st.ch)}).`);
+  };
+  render();
+};
+
+/* =================== 4. TIA SỐ =================== */
+const TL_MODES = [{max: 20, minor: 1, lab: 1, j: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], name: '0 – 20'}, {max: 100, minor: 1, lab: 10, j: [1, 2, 5, 10, 20, 30], name: '0 – 100'}, {max: 1000, minor: 10, lab: 100, j: [10, 50, 100, 200, 300], name: '0 – 1000'}];
+DD.line = box => {
+  const st = UI.tl || (UI.tl = {mi: 0, pos: 8, arcs: [], expr: '', busy: false});
+  const M = () => TL_MODES[st.mi], X = v => 40 + v / M().max * 920;
+  const render = () => {
+    const md = M(), sm = box.clientWidth < 620; let tk = '';
+    for (let v = 0; v <= md.max; v += md.minor) { const big = v % md.lab === 0; tk += `<line x1="${X(v)}" y1="${big ? 104 : 112}" x2="${X(v)}" y2="${big ? 136 : 128}" stroke="#1f2a44" stroke-width="${big ? (sm ? 4 : 2.5) : 1.2}"/>`; if (big) tk += `<text x="${X(v)}" y="${sm ? 170 : 160}" text-anchor="middle" font-size="${sm ? (md.max === 1000 ? 30 : 36) : md.max === 20 ? 24 : 22}" font-weight="800" fill="#1f2a44" font-family="Nunito,Arial">${v}</text>`; }
+    box.innerHTML = `<div class="row" style="margin-bottom:8px">${TL_MODES.map((m, i) => `<button class="chip ${i === st.mi ? 'on' : ''}" data-tlm="${i}">Tia số ${m.name}</button>`).join('')}</div>
+      <div><svg id="tls" viewBox="0 0 1000 ${sm ? 182 : 175}" class="ddsvg tlsvg"><line x1="30" y1="120" x2="975" y2="120" stroke="#1f2a44" stroke-width="3"/><path d="M975 112 L990 120 L975 128Z" fill="#1f2a44"/>${tk}<g id="arcs">${st.arcs.join('')}</g><g id="frog" style="transition:transform .38s ease;transform:translate(${X(st.pos)}px,0)"><text x="0" y="98" text-anchor="middle" font-size="${sm ? 60 : 40}">🐸</text><circle cx="0" cy="120" r="7" fill="#16a34a" stroke="#fff" stroke-width="2"/></g></svg></div>
+      <div class="small muted">👆 Bấm vào một vạch để đặt ếch ở đó. Ếch đang ở số <b>${st.pos}</b>.</div>
+      <div class="tlexpr">${st.expr || '&nbsp;'}</div>
+      <div class="ddbtns">${M().j.map(j => `<button class="btn toan sm" data-jp="${j}">+${j}</button>`).join('')}</div>
+      <div class="ddbtns">${M().j.map(j => `<button class="btn tv sm" data-jp="${-j}">−${j}</button>`).join('')}</div>
+      <div class="ddbtns"><button class="btn sun" id="tlch">🎯 Thử thách</button><button class="btn ghost" id="tlclr">↺ Xoá vết nhảy</button></div><div class="ddch" id="ddch"></div>`;
+    $$('[data-tlm]').forEach(b => b.onclick = () => { st.mi = +b.dataset.tlm; st.pos = st.mi === 2 ? 300 : st.mi === 1 ? 30 : 8; st.arcs = []; st.expr = ''; render(); });
+    $('#tls').onclick = e => { if (st.busy) return; const p = svgPt($('#tls'), e), md = M(); let v = Math.round((p.x - 40) / 920 * md.max / md.minor) * md.minor; v = Math.max(0, Math.min(md.max, v)); st.pos = v; st.arcs = []; st.expr = ''; render(); ddSay(md.max === 1000 ? docSo(v) : String(v)); };
+    $$('[data-jp]').forEach(b => b.onclick = () => jump(+b.dataset.jp));
+    $('#tlch').onclick = newCh;
+    $('#tlclr').onclick = () => { st.arcs = []; st.expr = ''; render(); };
+  };
+  const jump = (k, done) => {
+    if (st.busy) return; const md = M(), to = st.pos + k;
+    if (to < 0 || to > md.max) { toast('🐸 Ếch nhảy ra ngoài tia số mất rồi!'); return; }
+    const a = Math.abs(k); let u = a <= 10 && md.max === 20 ? 1 : a % 100 === 0 && a / 100 <= 10 ? 100 : a % 10 === 0 && a / 10 <= 10 ? 10 : a <= 10 ? 1 : a;
+    if (md.max === 1000 && u === 1) u = a;
+    const hops = a / u, s = Math.sign(k), from = st.pos; st.busy = true; st.arcs = []; let i = 0;
+    const hop = () => {
+      const p0 = st.pos, p1 = p0 + s * u, x0 = X(p0), x1 = X(p1), top = 120 - Math.min(70, 24 + Math.abs(x1 - x0) * .45);
+      st.arcs.push(`<path d="M${x0} 116 Q${(x0 + x1) / 2} ${top} ${x1} 116" fill="none" stroke="${s > 0 ? '#2563eb' : '#e8572f'}" stroke-width="3" stroke-dasharray="6 4" marker-end=""/>`);
+      st.pos = p1; const g = $('#arcs'), fr = $('#frog'); if (!g) { st.busy = false; return; }
+      g.innerHTML = st.arcs.join(''); fr.style.transform = `translate(${x1}px,0)`;
+      if (++i < hops) ddLater(hop, 420); else ddLater(() => { st.busy = false; st.expr = `${from} ${s > 0 ? '+' : MINUS} ${a} = <b>${st.pos}</b>`; render(); ddSay(`${from} ${s > 0 ? 'cộng' : 'trừ'} ${a} bằng ${st.pos}`); done && done(); }, 380);
+    };
+    hop();
+  };
+  const newCh = () => {
+    const md = M(), k = pick(md.j) * (Math.random() < .5 ? 1 : -1); let p0 = k > 0 ? R(0, md.max - k) : R(-k, md.max); p0 = Math.round(p0 / md.minor) * md.minor;
+    st.pos = p0; st.arcs = []; st.expr = ''; render();
+    const ans = p0 + k, op = opts(ans, [ans + md.minor, ans - md.minor, ans + 2 * md.minor, p0 - k, ans + (md.lab > 1 ? md.lab : 2)].filter(x => x >= 0 && x <= md.max));
+    ddCh(`🎯 Ếch đang ở số <b>${p0}</b>. Ếch nhảy ${k > 0 ? 'thêm' : 'lùi'} <b>${Math.abs(k)}</b>. Ếch đến số mấy?<div class="ddbtns" style="margin-top:8px">${op.map(o => `<button class="btn ghost" data-tla="${o}">${o}</button>`).join('')}</div>`, `Ếch đang ở số ${p0}. Ếch nhảy ${k > 0 ? 'thêm' : 'lùi'} ${Math.abs(k)}. Ếch đến số mấy?`);
+    $$('[data-tla]').forEach(b => b.onclick = () => { const ok = +b.dataset.tla === ans; $$('[data-tla]').forEach(x => x.disabled = true); jump(k, () => { if (ok) ddWin(`Đúng rồi! ${p0} ${k > 0 ? 'cộng' : 'trừ'} ${Math.abs(k)} bằng ${ans}`); else { toast(`❌ Ếch đến số ${ans} cơ. Xem vết nhảy nhé!`); ddSay(`Chưa đúng. Ếch đến số ${ans}`); } }); });
+  };
+  render();
+};
+
+/* =================== 5. KHUNG 10 Ô =================== */
+DD.frame = box => {
+  const st = UI.fr || (UI.fr = {mode: 'cong', a: 9, b: 5, k: 0, busy: false});
+  const need = () => st.mode === 'cong' ? 10 - st.a : st.a - 10;           // cộng: số cần chuyển; trừ: số lẻ ngoài chục
+  const fix = () => {
+    if (st.mode === 'cong') { st.a = Math.max(2, Math.min(9, st.a)); st.b = Math.max(2, Math.min(9, st.b)); if (st.a + st.b < 11) st.b = 11 - st.a; }
+    else { st.a = Math.max(11, Math.min(18, st.a)); st.b = Math.max(2, Math.min(9, st.b)); if (st.b <= st.a - 10) st.b = st.a - 9; if (st.b > 9) { st.b = 9; } }
+  };
+  const cells = arr => `<div class="tf">${range(0, 9).map(i => `<span>${arr[i] ? `<i class="dot ${arr[i]}"></i>` : ''}</span>`).join('')}</div>`;
+  const render = () => {
+    fix(); const n = need(); let f1 = [], f2 = [], lines = [];
+    if (st.mode === 'cong') {
+      f1 = Array(st.a).fill('r').concat(Array(st.k).fill('b')); f2 = Array(st.b - st.k).fill('b');
+      lines.push(`${st.a} + ${st.b} = ?`);
+      if (st.k >= n) lines.push(`Tách ${st.b} = ${n} + ${st.b - n}. Chuyển ${n} chấm xanh sang cho đủ 10: ${st.a} + ${n} = 10`, `10 + ${st.b - n} = <b>${st.a + st.b}</b>`, `Vậy ${st.a} + ${st.b} = <b>${st.a + st.b}</b>`);
+    } else {
+      const gone = st.k; f1 = Array(10).fill('r').map((c, i) => i >= 10 - Math.max(0, gone - n) ? 'x' : c); f2 = Array(n).fill('r').map((c, i) => i >= n - Math.min(gone, n) ? 'x' : c);
+      lines.push(`${st.a} − ${st.b} = ?`);
+      if (st.k >= st.b) lines.push(`Tách ${st.b} = ${n} + ${st.b - n}. Bớt ${n} trước: ${st.a} − ${n} = 10`, `10 − ${st.b - n} = <b>${st.a - st.b}</b>`, `Vậy ${st.a} − ${st.b} = <b>${st.a - st.b}</b>`);
+    }
+    const total = st.mode === 'cong' ? n : st.b;
+    box.innerHTML = `<div class="row" style="margin-bottom:8px"><button class="chip ${st.mode === 'cong' ? 'on' : ''}" data-frm="cong">➕ Cộng qua 10</button><button class="chip ${st.mode === 'tru' ? 'on' : ''}" data-frm="tru">➖ Trừ qua 10</button></div>
+      <div class="frwrap"><div>${cells(f1)}<div class="small muted" style="text-align:center">Khung 1 (đủ 10)</div></div><div>${cells(f2)}<div class="small muted" style="text-align:center">Khung 2</div></div></div>
+      <div class="frlines">${lines.map(l => `<div>${l}</div>`).join('')}</div>
+      <div class="ddbtns"><span class="numctl">Số thứ nhất <button class="btn ghost sm" data-fa="-1">−</button><b>${st.a}</b><button class="btn ghost sm" data-fa="1">+</button></span><span class="numctl">Số thứ hai <button class="btn ghost sm" data-fb="-1">−</button><b>${st.b}</b><button class="btn ghost sm" data-fb="1">+</button></span></div>
+      <div class="ddbtns"><button class="btn toan" id="frgo" ${st.k >= total ? 'disabled' : ''}>▶ Làm từng bước</button><button class="btn ghost" id="frrs">↺ Làm lại</button><button class="btn sun" id="frnew">🎲 Phép tính khác</button><button class="btn ghost" id="frsay">🔊 Đọc</button></div>
+      <div class="note small">📌 ${st.mode === 'cong' ? 'Cộng qua 10: <b>tách số thứ hai</b> để gộp với số thứ nhất cho <b>đủ 10</b>, rồi cộng phần còn lại.' : 'Trừ qua 10: <b>bớt phần lẻ trước</b> cho còn 10, rồi bớt tiếp phần còn lại.'} Chấm có dấu ✕ là đã bớt đi.</div>`;
+    $$('[data-frm]').forEach(b => b.onclick = () => { st.mode = b.dataset.frm; st.k = 0; if (st.mode === 'tru') { st.a = 13; st.b = 5; } else { st.a = 9; st.b = 5; } ddClear(); st.busy = false; render(); });
+    $$('[data-fa]').forEach(b => b.onclick = () => { if (st.busy) return; st.a += +b.dataset.fa; st.k = 0; render(); });
+    $$('[data-fb]').forEach(b => b.onclick = () => { if (st.busy) return; st.b += +b.dataset.fb; st.k = 0; render(); });
+    $('#frrs').onclick = () => { ddClear(); st.busy = false; st.k = 0; render(); };
+    $('#frnew').onclick = () => { ddClear(); st.busy = false; if (st.mode === 'cong') { st.a = R(5, 9); st.b = R(11 - st.a, 9); } else { st.a = R(11, 17); st.b = R(st.a - 9, 9); } st.k = 0; render(); ddSay(st.mode === 'cong' ? `${st.a} cộng ${st.b}` : `${st.a} trừ ${st.b}`); };
+    $('#frsay').onclick = () => ddSay(strip(lines.join('. ')).replace(/\+/g, ' cộng ').replace(/−/g, ' trừ ').replace(/=/g, ' bằng '));
+    $('#frgo').onclick = () => { if (st.busy) return; st.busy = true; const step = () => { if (st.k < total) { st.k++; render(); ddLater(step, 450); } else { st.busy = false; render(); $('#frsay').click(); } }; step(); };
+  };
+  render();
+};
+
+/* =================== 6. NHÂN – CHIA BẰNG ĐỒ VẬT =================== */
+const MUL_EMO = ['🍎', '🍬', '🌸', '⭐', '🐟', '🥕', '🍊', '🧁'];
+DD.mul = box => {
+  const st = UI.mul || (UI.mul = {mode: 'nhan', a: 2, b: 3, e: '🍎', d: 2, q: 4, dealt: 0, busy: false});
+  const render = () => {
+    let body = '';
+    if (st.mode === 'nhan') {
+      const n = st.a * st.b;
+      body = `<div class="ddbtns"><span class="numctl">Mỗi nhóm có ${[2, 3, 4, 5].map(x => `<button class="btn ${x === st.a ? 'toan' : 'ghost'} sm" data-ma="${x}">${x}</button>`).join('')}</span><span class="numctl">Số nhóm <button class="btn ghost sm" data-mb="-1">−</button><b>${st.b}</b><button class="btn ghost sm" data-mb="1">+</button></span><button class="btn ghost sm" id="memo">${st.e} Đổi đồ vật</button></div>
+        <div class="plates">${range(1, st.b).map(i => `<div class="plate"><div>${st.e.repeat(st.a)}</div><small>Nhóm ${i}</small></div>`).join('')}</div>
+        <div class="frlines"><div>${Array(st.b).fill(st.a).join(' + ')} = <b>${n}</b></div><div><b>${st.a}</b> được lấy <b>${st.b}</b> lần: &nbsp;<span class="mx">${st.a} × ${st.b} = ${n}</span></div><div class="small muted">${st.a} và ${st.b} là <b>thừa số</b>, ${n} là <b>tích</b>.</div></div>
+        <div class="ddbtns"><button class="btn toan" id="mplus" ${st.b >= 10 ? 'disabled' : ''}>➕ Thêm 1 nhóm</button><button class="btn ghost" id="msay">🔊 Đọc</button></div>`;
+    } else {
+      const n = st.d * st.q, left = n - st.dealt, per = Math.floor(st.dealt / st.d), extra = st.dealt % st.d;
+      body = `<div class="ddbtns"><span class="numctl">Chia đều cho ${[2, 3, 4, 5].map(x => `<button class="btn ${x === st.d ? 'tv' : 'ghost'} sm" data-md="${x}">${x} bạn</button>`).join('')}</span><span class="numctl">Có tất cả <button class="btn ghost sm" data-mq="-1">−</button><b>${n}</b> ${st.e}<button class="btn ghost sm" data-mq="1">+</button></span></div>
+        <div class="pile">${left ? st.e.repeat(left) : '<span class="muted small">Đã chia hết!</span>'}</div>
+        <div class="plates">${range(0, st.d - 1).map(i => `<div class="plate"><div>${st.e.repeat(per + (i < extra ? 1 : 0)) || '&nbsp;'}</div><small>Bạn ${i + 1}</small></div>`).join('')}</div>
+        <div class="frlines">${left ? `<div>Mỗi lượt, mỗi bạn nhận 1 ${st.e}. Còn lại <b>${left}</b>.</div>` : `<div>${n} ${st.e} chia đều cho ${st.d} bạn, mỗi bạn được <b>${st.q}</b>.</div><div><span class="mx">${n} : ${st.d} = ${st.q}</span></div><div class="small muted">${n} là <b>số bị chia</b>, ${st.d} là <b>số chia</b>, ${st.q} là <b>thương</b>. Thử lại: ${st.q} × ${st.d} = ${n} ✓</div>`}</div>
+        <div class="ddbtns"><button class="btn tv" id="mdeal" ${left ? '' : 'disabled'}>🤲 Chia 1 lượt</button><button class="btn tv" id="mall" ${left ? '' : 'disabled'}>⏩ Chia hết</button><button class="btn ghost" id="mrs">↺ Gom lại</button><button class="btn ghost" id="msay">🔊 Đọc</button></div>`;
+    }
+    box.innerHTML = `<div class="row" style="margin-bottom:8px"><button class="chip ${st.mode === 'nhan' ? 'on' : ''}" data-mm="nhan">✖️ Phép nhân (xếp nhóm)</button><button class="chip ${st.mode === 'chia' ? 'on' : ''}" data-mm="chia">➗ Phép chia (chia đều)</button></div>${body}`;
+    $$('[data-mm]').forEach(b => b.onclick = () => { ddClear(); st.busy = false; st.mode = b.dataset.mm; st.dealt = 0; render(); });
+    $$('[data-ma]').forEach(b => b.onclick = () => { st.a = +b.dataset.ma; render(); });
+    $$('[data-mb]').forEach(b => b.onclick = () => { st.b = Math.max(1, Math.min(10, st.b + +b.dataset.mb)); render(); });
+    $$('[data-md]').forEach(b => b.onclick = () => { ddClear(); st.busy = false; st.d = +b.dataset.md; st.dealt = 0; render(); });
+    $$('[data-mq]').forEach(b => b.onclick = () => { ddClear(); st.busy = false; st.q = Math.max(1, Math.min(10, st.q + +b.dataset.mq)); st.dealt = 0; render(); });
+    if ($('#memo')) $('#memo').onclick = () => { st.e = MUL_EMO[(MUL_EMO.indexOf(st.e) + 1) % MUL_EMO.length]; render(); };
+    if ($('#mplus')) $('#mplus').onclick = () => { st.b++; render(); ddSay(`${st.a} được lấy ${st.b} lần. ${st.a} nhân ${st.b} bằng ${st.a * st.b}`); };
+    if ($('#mdeal')) $('#mdeal').onclick = () => { if (st.busy) return; st.dealt = Math.min(st.d * st.q, st.dealt + st.d); render(); };
+    if ($('#mall')) $('#mall').onclick = () => { if (st.busy) return; st.busy = true; const step = () => { if (st.dealt < st.d * st.q) { st.dealt++; render(); ddLater(step, 220); } else { st.busy = false; render(); $('#msay').click(); } }; step(); };
+    if ($('#mrs')) $('#mrs').onclick = () => { ddClear(); st.busy = false; st.dealt = 0; render(); };
+    $('#msay').onclick = () => ddSay(st.mode === 'nhan' ? `${st.a} được lấy ${st.b} lần. ${st.a} nhân ${st.b} bằng ${st.a * st.b}` : `${st.d * st.q} chia đều cho ${st.d} bạn, mỗi bạn được ${st.q}. ${st.d * st.q} chia ${st.d} bằng ${st.q}`);
+  };
+  render();
+};
+
+/* =================== 7. THƯỚC ĐO =================== */
+const RU_OBJ = [['✏️', 'Bút chì', 8, 15, '#facc15'], ['🖍️', 'Bút sáp', 5, 9, '#f472b6'], ['🔑', 'Chìa khoá', 4, 7, '#a3a3a3'], ['🥄', 'Cái thìa', 10, 16, '#cbd5e1'], ['🪥', 'Bàn chải', 13, 18, '#60a5fa'], ['📎', 'Cái kẹp', 3, 5, '#94a3b8'], ['🥕', 'Củ cà rốt', 9, 17, '#fb923c'], ['🍃', 'Chiếc lá', 5, 12, '#4ade80'], ['🪱', 'Con giun', 6, 14, '#f9a8d4'], ['🥢', 'Đôi đũa', 18, 20, '#d6a26a']];
+DD.ruler = box => {
+  const st = UI.ru || (UI.ru = {o: 0, len: 12, x: 3, dm: false});
+  const C = 45, X0 = 50;
+  const newObj = () => { st.o = R(0, RU_OBJ.length - 1); const o = RU_OBJ[st.o]; st.len = R(o[2], o[3]); st.x = R(1, Math.max(1, 20 - st.len)); };
+  const render = () => {
+    const o = RU_OBJ[st.o], sm = box.clientWidth < 620; let tk = '';
+    if (st.dm) tk += `<rect x="${X0}" y="140" width="${10 * C}" height="60" fill="#fde68a"/><rect x="${X0 + 10 * C}" y="140" width="${10 * C}" height="60" fill="#bbf7d0"/><text x="${X0 + 5 * C}" y="194" text-anchor="middle" font-size="18" font-weight="900" fill="#92400e">1 dm = 10 cm</text><text x="${X0 + 15 * C}" y="194" text-anchor="middle" font-size="18" font-weight="900" fill="#166534">1 dm = 10 cm</text>`;
+    for (let i = 0; i <= 40; i++) { const x = X0 + i * C / 2, big = i % 2 === 0, ten = i % 20 === 0; tk += `<line x1="${x}" y1="140" x2="${x}" y2="${ten ? 172 : big ? 164 : 154}" stroke="#1f2a44" stroke-width="${ten ? 3 : big ? 2 : 1}"/>`; if (big) tk += `<text x="${x}" y="${sm ? 196 : ten ? 190 : 184}" text-anchor="middle" font-size="${sm ? (ten ? 32 : 28) : ten ? 21 : 17}" font-weight="${ten ? 900 : 700}" fill="${ten ? '#c2410c' : '#1f2a44'}" font-family="Nunito,Arial">${i / 2}</text>`; }
+    const ow = st.len * C;
+    box.innerHTML = `<div><svg id="rus" viewBox="0 0 1000 215" class="ddsvg rusvg">
+      <rect x="${X0 - 25}" y="140" width="${20 * C + 50}" height="62" rx="6" fill="${st.dm ? 'none' : '#fff3c4'}" stroke="#b45309" stroke-width="2"/>${tk}
+      <text x="${X0 + 20 * C + 14}" y="160" font-size="16" font-weight="800" fill="#b45309">cm</text>
+      <g id="robj" class="drag" transform="translate(${st.x * C},0)"><line x1="${X0}" y1="104" x2="${X0}" y2="140" stroke="#e8572f" stroke-dasharray="4 3" stroke-width="2"/><line x1="${X0 + ow}" y1="104" x2="${X0 + ow}" y2="140" stroke="#e8572f" stroke-dasharray="4 3" stroke-width="2"/>
+         <rect x="${X0}" y="${sm ? 40 : 62}" width="${ow}" height="${sm ? 64 : 42}" rx="12" fill="${o[4]}" stroke="#1f2a44" stroke-width="2"/><text x="${X0 + 8}" y="${sm ? 98 : 93}" font-size="${sm ? 36 : 26}">${o[0]}</text><text x="${X0 + ow / 2 + 18}" y="${sm ? 94 : 90}" text-anchor="middle" font-size="${sm ? 26 : 17}" font-weight="800" fill="#1f2a44">${st.len >= (sm ? 8 : 6) ? esc(o[1]) : ''}</text><text x="${X0 + ow / 2}" y="${sm ? 30 : 40}" text-anchor="middle" font-size="${sm ? 28 : 15}" fill="#64708a">⟷ kéo để di chuyển</text></g></svg></div>
+      <div class="ddbtns"><span class="numctl"><b>${esc(o[1])}</b> dài <input type="number" class="blank" id="rua" min="0" max="20" inputmode="numeric"> cm</span><button class="btn ok" id="ruok">✅ Kiểm tra</button><button class="btn sun" id="runew">🎲 Đồ vật khác</button><button class="btn ghost" id="ru0">⇤ Đặt về vạch 0</button><button class="btn ghost" id="rudm">${st.dm ? '☑' : '☐'} Hiện đề-xi-mét</button></div>
+      <div class="ddch" id="ddch"></div>
+      <div class="note small">📌 Đặt <b>một đầu đồ vật trùng vạch 0</b> của thước, đầu kia chỉ vào vạch nào thì đồ vật dài bấy nhiêu xăng-ti-mét. Nếu đầu bên trái không ở vạch 0: lấy <b>số lớn trừ số bé</b>. <b>1 dm = 10 cm</b> · <b>1 m = 10 dm = 100 cm</b> · <b>1 km = 1000 m</b>.</div>`;
+    const svg = $('#rus'), g = $('#robj'); let off = null;
+    const place = () => g.setAttribute('transform', `translate(${st.x * C},0)`);
+    dragOn(g, (e, first) => { const p = svgPt(svg, e); if (first) { off = p.x - (X0 + st.x * C); return; } const nx = Math.max(0, Math.min(20 - st.len, Math.round((p.x - off - X0) / C))); if (nx !== st.x) { st.x = nx; place(); } });
+    $('#ruok').onclick = () => {
+      const v = +$('#rua').value; if (!$('#rua').value) return toast('Con nhập số xăng-ti-mét nhé');
+      if (v === st.len) { ddCh(`✅ Đúng! ${esc(o[1])} dài <b>${st.len} cm</b>${st.x ? ` (${st.x + st.len} − ${st.x} = ${st.len})` : ''}.`); ddWin(`Đúng rồi! ${o[1]} dài ${st.len} xăng-ti-mét`); }
+      else ddCh(st.x ? `❌ Chưa đúng. Đầu trái ở vạch <b>${st.x}</b>, đầu phải ở vạch <b>${st.x + st.len}</b>. Con kéo đồ vật về vạch 0 rồi đo lại, hoặc lấy ${st.x + st.len} − ${st.x} nhé!` : `❌ Chưa đúng. Nhìn xem đầu bên phải chỉ vào vạch số mấy nhé!`, 'Chưa đúng, con đo lại nhé');
+    };
+    $('#runew').onclick = () => { newObj(); render(); ddSay('Con đo xem ' + RU_OBJ[st.o][1].toLowerCase() + ' dài bao nhiêu xăng-ti-mét'); };
+    $('#ru0').onclick = () => { st.x = 0; render(); };
+    $('#rudm').onclick = () => { st.dm = !st.dm; render(); };
+  };
+  if (!UI.ru.init) { newObj(); UI.ru.init = true; }
+  render();
+};
+
+/* =================== 8. CÂN =================== */
+const SC_ITEM = [['🍉', 'Quả dưa hấu', 3, 6], ['🎃', 'Quả bí ngô', 2, 5], ['🥔', 'Túi khoai tây', 1, 4], ['🍍', 'Quả dứa', 1, 2], ['📦', 'Thùng hàng', 4, 9], ['🐟', 'Con cá', 1, 3], ['🍚', 'Túi gạo', 2, 5], ['🍈', 'Quả bưởi', 1, 2]];
+DD.scale = box => {
+  const st = UI.sc || (UI.sc = {i: 0, w: 3, right: [], won: false, dial: null});
+  const newItem = i => { st.i = i; st.w = R(SC_ITEM[i][2], SC_ITEM[i][3]); st.right = []; st.won = false; };
+  const render = () => {
+    const it = SC_ITEM[st.i], rs = sum(st.right), diff = st.w - rs, th = Math.max(-3, Math.min(3, diff)) * 4.5, rad = th * Math.PI / 180;
+    const dyL = 130 * Math.sin(rad), dyR = -dyL;
+    const wts = st.right.map((w, k) => { const col = k % 4, row = Math.floor(k / 4); return `<g class="wt" data-wr="${k}" transform="translate(${-48 + col * 26},${-30 - row * 26})"><rect width="24" height="24" rx="5" fill="${w === 5 ? '#334155' : w === 2 ? '#64748b' : '#94a3b8'}"/><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">${w}kg</text></g>`; }).join('');
+    const msg = rs === 0 ? `Đặt <b>${it[1].toLowerCase()}</b> ở đĩa trái. Bấm các quả cân bên dưới để đặt lên đĩa phải.` : diff > 0 ? '⬅️ Đĩa trái nặng hơn → <b>thêm</b> quả cân.' : diff < 0 ? '➡️ Đĩa phải nặng hơn → <b>bớt</b> quả cân (bấm vào quả cân trên đĩa để bỏ ra).' : `⚖️ <b>Cân thăng bằng!</b> ${it[1]} nặng <b>${st.w} kg</b> (${st.right.join(' kg + ')} kg = ${st.w} kg).`;
+    box.innerHTML = `<div class="row" style="margin-bottom:8px">${SC_ITEM.map((x, i) => `<button class="chip ${i === st.i ? 'on' : ''}" data-sci="${i}">${x[0]} ${esc(x[1])}</button>`).join('')}</div>
+      <div class="ddgrid2"><div class="ddcol"><svg viewBox="0 0 400 270" class="ddsvg scsvg">
+        <path d="M170 250 L230 250 L215 100 L185 100Z" fill="#b45309"/><rect x="120" y="250" width="160" height="14" rx="6" fill="#92400e"/>
+        <g style="transform-origin:200px 92px;transform:rotate(${-th}deg);transition:transform .6s"><rect x="62" y="86" width="276" height="12" rx="6" fill="#1f2a44"/></g>
+        <circle cx="200" cy="92" r="10" fill="#f5b400" stroke="#1f2a44" stroke-width="3"/>
+        <g style="transform:translate(0px,${dyL}px);transition:transform .6s"><line x1="70" y1="92" x2="70" y2="170" stroke="#64708a" stroke-width="2"/><path d="M15 170 Q70 200 125 170Z" fill="#cbd5e1" stroke="#1f2a44" stroke-width="2"/><text x="70" y="166" text-anchor="middle" font-size="46">${it[0]}</text></g>
+        <g style="transform:translate(0px,${dyR}px);transition:transform .6s"><line x1="330" y1="92" x2="330" y2="170" stroke="#64708a" stroke-width="2"/><path d="M275 170 Q330 200 385 170Z" fill="#cbd5e1" stroke="#1f2a44" stroke-width="2"/><g transform="translate(330,168)">${wts}</g></g>
+      </svg></div>
+      <div class="ddcol"><div class="frlines"><div>${msg}</div></div>
+        <div class="ddbtns">${[1, 2, 5].map(w => `<button class="btn ghost wbtn" data-wa="${w}"><span class="wico w${w}">${w}kg</span> Quả cân ${w} kg</button>`).join('')}</div>
+        <div class="ddbtns"><button class="btn ghost" id="scclr">↺ Bỏ hết quả cân</button><button class="btn sun" id="scnew">🎲 Đồ vật khác</button><button class="btn toan" id="scdial">🔎 Đọc cân đồng hồ</button></div>
+        <div class="ddch" id="ddch"></div>
+        <div class="note small">📌 <b>Ki-lô-gam</b> viết tắt là <b>kg</b>. Cân thăng bằng thì hai bên nặng bằng nhau. Bên nào nặng hơn thì đĩa bên đó <b>thấp xuống</b>.</div></div></div>`;
+    $$('[data-sci]').forEach(b => b.onclick = () => { newItem(+b.dataset.sci); render(); });
+    $$('[data-wa]').forEach(b => b.onclick = () => { if (st.right.length >= 12) return toast('Đĩa đầy rồi!'); st.right.push(+b.dataset.wa); render(); });
+    $$('[data-wr]').forEach(g => g.onclick = () => { st.right.splice(+g.dataset.wr, 1); render(); });
+    $('#scclr').onclick = () => { st.right = []; render(); };
+    $('#scnew').onclick = () => { newItem(R(0, SC_ITEM.length - 1)); render(); };
+    $('#scdial').onclick = dial;
+    if (diff === 0 && rs > 0 && !st.won) { st.won = true; ddWin(`Cân thăng bằng! ${it[1]} nặng ${st.w} ki-lô-gam`); }
+  };
+  const dial = () => {
+    const it = pick(SC_ITEM), w = R(1, 9), a = w / 10 * 300 - 150;
+    let tk = ''; for (let i = 0; i <= 10; i++) { const r = (i / 10 * 300 - 150) * Math.PI / 180; tk += `<line x1="${100 + 70 * Math.sin(r)}" y1="${100 - 70 * Math.cos(r)}" x2="${100 + 82 * Math.sin(r)}" y2="${100 - 82 * Math.cos(r)}" stroke="#1f2a44" stroke-width="3"/><text x="${100 + 56 * Math.sin(r)}" y="${100 - 56 * Math.cos(r) + 5}" text-anchor="middle" font-size="13" font-weight="800">${i}</text>`; }
+    const op = opts(w, [w - 1, w + 1, w + 2, w - 2, 10 - w].filter(x => x >= 0 && x <= 10));
+    ddCh(`<div class="row" style="align-items:center"><svg viewBox="0 0 200 200" width="170" height="170"><circle cx="100" cy="100" r="92" fill="#fff" stroke="#dc2626" stroke-width="8"/>${tk}<line x1="100" y1="100" x2="${100 + 66 * Math.sin(a * Math.PI / 180)}" y2="${100 - 66 * Math.cos(a * Math.PI / 180)}" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="100" r="6" fill="#1f2a44"/><text x="100" y="150" text-anchor="middle" font-size="14" font-weight="800">kg</text><text x="100" y="40" text-anchor="middle" font-size="30">${it[0]}</text></svg>
+      <div>🎯 Cân đồng hồ chỉ ${it[1].toLowerCase()} nặng bao nhiêu ki-lô-gam?<div class="ddbtns" style="margin-top:8px">${op.map(o => `<button class="btn ghost" data-dl="${o}">${o} kg</button>`).join('')}</div></div></div>`, `Cân đồng hồ chỉ ${it[1].toLowerCase()} nặng bao nhiêu ki-lô-gam?`);
+    $$('[data-dl]').forEach(b => b.onclick = () => { if (+b.dataset.dl === w) { ddWin(`Đúng rồi! ${it[1]} nặng ${w} ki-lô-gam`); ddLater(dial, 1600); } else { toast('❌ Nhìn kim đỏ chỉ vào số nào nhé'); ddSay('Chưa đúng. Con nhìn kim đỏ chỉ vào số nào nhé'); } });
+  };
+  if (!st.init) { newItem(0); st.init = true; }
+  render();
+};
+
+/* =================== 9. CA VÀ BÌNH (LÍT) =================== */
+DD.liter = box => {
+  const st = UI.li || (UI.li = {lv: 0, log: [], ch: null});
+  const render = shake => {
+    let marks = ''; for (let i = 1; i <= 10; i++) { const y = 262 - i * 21; marks += `<line x1="150" y1="${y}" x2="${i % 5 ? 162 : 170}" y2="${y}" stroke="#1f2a44" stroke-width="${i % 5 ? 1.5 : 3}"/><text x="176" y="${y + 5}" font-size="13" font-weight="800" fill="#1f2a44">${i} l</text>`; }
+    box.innerHTML = `<div class="ddgrid2"><div class="ddcol"><svg viewBox="0 0 230 290" class="ddsvg lisvg ${shake ? 'shake' : ''}">
+      <rect x="50" y="52" width="100" height="210" fill="#4fb3ff" style="transform-box:fill-box;transform-origin:center bottom;transform:scaleY(${st.lv / 10});transition:transform .7s ease" opacity=".85"/>
+      <path d="M44 40 L50 264 Q100 276 150 264 L156 40" fill="none" stroke="#1f2a44" stroke-width="5" stroke-linejoin="round"/>${marks}
+      <text x="100" y="30" text-anchor="middle" font-size="15" font-weight="900" fill="#1f2a44">Bình 10 l</text></svg>
+      <div class="pvnum"><div class="big">${st.lv} l</div><div class="small">Trong bình có <b>${st.lv} lít</b> nước</div></div></div>
+      <div class="ddcol"><div class="ddbtns"><button class="btn toan" data-lp="1">🥛 Đổ 1 ca (1 l)</button><button class="btn toan" data-lp="2">🍶 Đổ 1 bình nhỏ (2 l)</button><button class="btn toan" data-lp="5">🛢️ Đổ 1 can (5 l)</button></div>
+        <div class="ddbtns"><button class="btn tv" data-lp="-1">🥛 Múc ra 1 ca (1 l)</button><button class="btn ghost" id="li0">🚿 Đổ hết nước</button></div>
+        <div class="frlines"><div>${st.log.length ? st.log.map(x => (x > 0 ? '+ ' : '− ') + Math.abs(x) + ' l').join(' ').replace(/^\+ /, '') + ` = <b>${st.lv} l</b>` : 'Bình đang trống. Bấm để đổ nước vào!'}</div></div>
+        <div class="ddbtns"><button class="btn sun" id="lich">🎯 Thử thách</button>${st.ch !== null ? '<button class="btn ok" id="liok">✅ Kiểm tra</button>' : ''}</div><div class="ddch" id="ddch"></div>
+        <div class="note small">📌 <b>Lít</b> viết tắt là <b>l</b>. Ca 1 l đổ đầy 1 lần được 1 lít nước. Bình này chứa được nhiều nhất 10 l — đổ quá sẽ <b>tràn</b>!</div></div></div>`;
+    $$('[data-lp]').forEach(b => b.onclick = () => { const k = +b.dataset.lp; if (st.lv + k > 10) { toast('💦 Tràn mất rồi! Bình chỉ chứa được 10 l'); ddSay('Tràn mất rồi'); render(true); return; } if (st.lv + k < 0) return toast('Bình hết nước rồi'); st.lv += k; st.log.push(k); render(); ddSay(`Trong bình có ${st.lv} lít nước`); });
+    $('#li0').onclick = () => { st.lv = 0; st.log = []; render(); };
+    $('#lich').onclick = () => { st.ch = R(3, 10); st.lv = 0; st.log = []; render(); ddCh(`🎯 Hãy đổ nước để trong bình có đúng <b>${st.ch} l</b>. Thử dùng <b>ít lần đổ nhất</b>!`, `Hãy đổ nước để trong bình có đúng ${st.ch} lít`); };
+    if ($('#liok')) $('#liok').onclick = () => {
+      if (st.lv !== st.ch) return ddCh(`❌ Bình đang có <b>${st.lv} l</b>, cần <b>${st.ch} l</b>. ${st.lv < st.ch ? 'Đổ thêm' : 'Múc bớt'} nhé!`, 'Chưa đúng, con thử lại nhé');
+      const best = Math.floor(st.ch / 5) + Math.floor(st.ch % 5 / 2) + st.ch % 5 % 2, n = st.log.length, c = st.ch; st.ch = null; render();
+      ddWin(`Đúng rồi! Trong bình có ${c} lít`); ddCh(`✅ Đúng ${c} l sau <b>${n}</b> lần đổ.${n > best ? ` Có thể chỉ cần <b>${best}</b> lần thôi đấy — thử lại xem!` : ' Ít lần nhất rồi, giỏi quá! 🏆'}`);
+    };
+    if (st.ch !== null && !$('#ddch').innerHTML) ddCh(`🎯 Hãy đổ nước để trong bình có đúng <b>${st.ch} l</b>.`);
+  };
+  render();
+};
+
+/* =================== 10. TIỀN VIỆT NAM =================== */
+const MN_SHOP = [['✏️', 'cây bút chì', 300], ['📒', 'quyển vở', 700], ['🧽', 'cục tẩy', 200], ['🖍️', 'hộp bút màu', 900], ['📏', 'cái thước', 400], ['🍭', 'que kẹo', 100], ['🎈', 'quả bóng bay', 500], ['🧃', 'hộp sữa', 600], ['🍞', 'cái bánh mì', 800], ['🏷️', 'tập nhãn vở', 200]];
+DD.money = box => {
+  const st = UI.mn || (UI.mn = {w: [], ch: null});
+  const render = () => {
+    const tot = sum(st.w), ws = [...st.w].sort((a, b) => b - a);
+    box.innerHTML = `<div class="frlines" style="margin-top:0"><div>👇 Bấm vào tờ tiền để lấy bỏ vào ví:</div></div>
+      <div class="ddbtns mnpick">${[100, 200, 500, 1000].map(v => `<button class="mnb" data-mv="${v}">${noteVND(v)}</button>`).join('')}</div>
+      <div class="wallet"><div class="small muted">👛 Trong ví (bấm vào tờ tiền để lấy ra):</div><div class="mnw">${ws.length ? ws.map(v => `<button class="mnb" data-mr="${v}">${noteVND(v)}</button>`).join('') : '<span class="muted">Ví đang trống</span>'}</div></div>
+      <div class="pvnum"><div class="big">${tot} đồng</div><div>${tot ? `Đọc là: <b>${docSo(tot)} đồng</b> ${speakBtn(docSo(tot) + ' đồng')}` : ''}</div>${ws.length > 1 ? `<div class="small">${ws.join(' + ')} = ${tot}</div>` : ''}</div>
+      <div class="ddbtns"><button class="btn ghost" id="mndoi" ${ws.some(v => v > 100) ? '' : 'disabled'}>🔁 Đổi tờ lớn thành tờ nhỏ</button><button class="btn ghost" id="mn0">↺ Lấy hết ra</button><button class="btn sun" id="mnch">🛒 Đi chợ (thử thách)</button>${st.ch ? '<button class="btn ok" id="mnok">✅ Trả tiền</button>' : ''}</div>
+      <div class="ddch" id="ddch"></div>
+      <div class="note small">📌 Lớp 2 làm quen các tờ tiền <b>100 đồng, 200 đồng, 500 đồng, 1000 đồng</b>. 1000 đồng = 500 + 500 = 200 + 200 + 200 + 200 + 200 = mười tờ 100 đồng.</div>`;
+    bindSay(box);
+    $$('[data-mv]').forEach(b => b.onclick = () => { if (tot + +b.dataset.mv > 5000) return toast('Ví đầy rồi!'); st.w.push(+b.dataset.mv); render(); });
+    $$('[data-mr]').forEach(b => b.onclick = () => { st.w.splice(st.w.indexOf(+b.dataset.mr), 1); render(); });
+    $('#mn0').onclick = () => { st.w = []; render(); };
+    $('#mndoi').onclick = () => { const big = Math.max(...st.w), sp = {1000: [500, 500], 500: [200, 200, 100], 200: [100, 100]}[big]; st.w.splice(st.w.indexOf(big), 1, ...sp); render(); ddSay(`1 tờ ${big} đồng đổi được ${sp.join(' cộng ')} đồng`); };
+    $('#mnch').onclick = () => {
+      const it = pick(MN_SHOP); st.w = [];
+      st.ch = Math.random() < .6 ? {k: 'mua', it, a: it[2], q: `Con mua <b>${it[0]} ${it[1]}</b> giá <b>${it[2]} đồng</b>. Hãy lấy <b>đúng ${it[2]} đồng</b> bỏ vào ví rồi bấm <b>✅ Trả tiền</b>.`} : {k: 'thoi', it, a: 1000 - it[2], q: `Bạn Lan mua <b>${it[0]} ${it[1]}</b> giá <b>${it[2]} đồng</b>, đưa cô bán hàng <b>1000 đồng</b>. Con là cô bán hàng: hãy lấy <b>tiền trả lại</b> cho Lan rồi bấm <b>✅ Trả tiền</b>.`};
+      render(); ddCh('🛒 ' + st.ch.q, strip(st.ch.q).replace('✅ ', ''));
+    };
+    if ($('#mnok')) $('#mnok').onclick = () => {
+      const c = st.ch; if (tot === c.a) { st.ch = null; render(); ddWin(c.k === 'mua' ? `Đúng rồi! ${c.it[1]} giá ${docSo(c.a)} đồng` : `Đúng rồi! 1000 trừ ${c.it[2]} bằng ${c.a}, trả lại ${docSo(c.a)} đồng`); ddCh(c.k === 'thoi' ? `✅ 1000 − ${c.it[2]} = <b>${c.a}</b> đồng.` : `✅ Đã trả đủ <b>${c.a} đồng</b>.`); }
+      else ddCh(`❌ Trong ví có <b>${tot} đồng</b>, cần <b>${c.a} đồng</b>. ${tot < c.a ? 'Lấy thêm' : 'Bớt ra'} nhé! ${c.k === 'thoi' ? `(Gợi ý: 1000 − ${c.it[2]} = ?)` : ''}<br>🛒 ${c.q}`, 'Chưa đúng, con thử lại nhé');
+    };
+    if (st.ch && !$('#ddch').innerHTML) ddCh('🛒 ' + st.ch.q);
+  };
+  render();
+};
+
+/* =================== 11. HÌNH KHỐI =================== */
+const SOLIDS = {
+  lp: {n: 'Khối lập phương', f: '6 mặt phẳng, mỗi mặt là một hình vuông. Các mặt bằng nhau.', roll: false, ex: '🎲 xúc xắc · 🧊 viên đá · 🧸 hộp quà vuông', w: 130, h: 130, d: 130, c: '#3b82f6', l1: true},
+  hop: {n: 'Khối hộp chữ nhật', f: '6 mặt phẳng, các mặt là hình chữ nhật.', roll: false, ex: '📦 thùng hàng · 🧱 viên gạch · 🧃 hộp sữa', w: 190, h: 110, d: 80, c: '#f59e0b', l1: true},
+  tru: {n: 'Khối trụ', f: '2 mặt đáy phẳng là hình tròn và 1 mặt cong bao quanh. Đặt nằm thì lăn được.', roll: true, ex: '🥫 lon nước · 🥁 cái trống · 🕯️ cây nến · 🪵 khúc gỗ'},
+  cau: {n: 'Khối cầu', f: 'Chỉ có 1 mặt cong, không có mặt phẳng nào. Lăn được theo mọi hướng.', roll: true, ex: '⚽ quả bóng · 🍊 quả cam · 🌍 quả địa cầu'}
+};
+const SOL_GAME = [['🥫', 'Lon nước ngọt', 'tru'], ['⚽', 'Quả bóng', 'cau'], ['🎲', 'Con xúc xắc', 'lp'], ['📦', 'Thùng hàng', 'hop'], ['🍊', 'Quả cam', 'cau'], ['🥁', 'Cái trống', 'tru'], ['🧊', 'Viên đá lạnh', 'lp'], ['🧱', 'Viên gạch', 'hop'], ['🌍', 'Quả địa cầu', 'cau'], ['🕯️', 'Cây nến', 'tru'], ['🧃', 'Hộp sữa', 'hop'], ['🏀', 'Quả bóng rổ', 'cau'], ['🪵', 'Khúc gỗ tròn', 'tru']];
+function solidHTML(k, st) {
+  const s = SOLIDS[k];
+  if (s.w) {
+    const {w, h, d, c} = s, f = (cls, W, H, L, T, tf, sh) => `<div class="f3" style="width:${W}px;height:${H}px;left:${L}px;top:${T}px;transform:${tf};background:${c};filter:brightness(${sh})"></div>`;
+    return `<div class="stage3d" id="stg"><div class="obj3d" id="o3" style="width:${w}px;height:${h}px;transform:rotateX(${st.rx}deg) rotateY(${st.ry}deg)">
+      ${f('', w, h, 0, 0, `translateZ(${d / 2}px)`, 1)}${f('', w, h, 0, 0, `rotateY(180deg) translateZ(${d / 2}px)`, .8)}${f('', d, h, (w - d) / 2, 0, `rotateY(90deg) translateZ(${w / 2}px)`, .9)}${f('', d, h, (w - d) / 2, 0, `rotateY(-90deg) translateZ(${w / 2}px)`, .85)}${f('', w, d, 0, (h - d) / 2, `rotateX(90deg) translateZ(${h / 2}px)`, 1.15)}${f('', w, d, 0, (h - d) / 2, `rotateX(-90deg) translateZ(${h / 2}px)`, .7)}</div></div>`;
+  }
+  if (k === 'tru') { const ry = Math.max(4, Math.abs(Math.sin(st.rx * Math.PI / 180)) * 34); return `<div class="stage3d" id="stg"><svg viewBox="0 0 220 220" width="220" height="220"><defs><linearGradient id="cyg" x1="0" x2="1"><stop offset="0" stop-color="#16a34a"/><stop offset=".45" stop-color="#86efac"/><stop offset="1" stop-color="#14532d"/></linearGradient></defs><path d="M50 ${60} L50 ${170} A60 ${ry} 0 0 0 170 ${170} L170 ${60}Z" fill="url(#cyg)"/><ellipse cx="110" cy="60" rx="60" ry="${ry}" fill="#bbf7d0" stroke="#14532d" stroke-width="2"/><path d="M50 170 A60 ${ry} 0 0 0 170 170" fill="none" stroke="#14532d" stroke-width="2"/><path d="M50 60 V170 M170 60 V170" stroke="#14532d" stroke-width="2"/></svg></div>`; }
+  const hx = 110 - Math.sin(st.ry * Math.PI / 180) * 30, hy = 110 - Math.sin(-st.rx * Math.PI / 180) * 30 - 25;
+  return `<div class="stage3d" id="stg"><svg viewBox="0 0 220 220" width="220" height="220"><defs><radialGradient id="sph" cx="${hx / 220}" cy="${hy / 220}" r=".75"><stop offset="0" stop-color="#fecaca"/><stop offset=".5" stop-color="#ef4444"/><stop offset="1" stop-color="#7f1d1d"/></radialGradient></defs><circle cx="110" cy="110" r="80" fill="url(#sph)"/></svg></div>`;
+}
+DD.solid = box => {
+  const st = UI.so || (UI.so = {k: 'tru', rx: -22, ry: 32, g: null});
+  const render = () => {
+    const s = SOLIDS[st.k];
+    box.innerHTML = `<div class="row" style="margin-bottom:8px">${Object.entries(SOLIDS).map(([k, v]) => `<button class="chip ${k === st.k ? 'on' : ''}" data-sk="${k}">${esc(v.n)}${v.l1 ? ' (lớp 1)' : ''}</button>`).join('')}</div>
+      <div class="ddgrid2"><div class="ddcol">${solidHTML(st.k, st)}<div class="small muted" style="text-align:center">👆 Kéo để xoay khối</div>
+        <div class="ramp"><div class="rampslope"></div><div class="roller" id="roll">${st.k === 'cau' ? '🔴' : st.k === 'tru' ? '<i class="rcyl"></i>' : st.k === 'lp' ? '<i class="rcube"></i>' : '<i class="rbox"></i>'}</div></div>
+        <div class="ddbtns" style="justify-content:center"><button class="btn toan" id="rollb">🛝 Lăn thử trên dốc</button></div></div>
+      <div class="ddcol"><h3 style="margin:0">${esc(s.n)} ${speakBtn(s.n + '. ' + s.f)}</h3><div class="frlines"><div>${esc(s.f)}</div></div><div><b>Đồ vật có dạng ${s.n.toLowerCase()}:</b> ${s.ex}</div>
+        ${s.l1 ? '<div class="small muted">(Khối lập phương, khối hộp chữ nhật đã làm quen ở lớp 1; lớp 2 học thêm khối trụ, khối cầu.)</div>' : ''}
+        <div class="ddbtns"><button class="btn sun" id="sog">🎯 Đồ vật này có dạng khối gì?</button></div><div class="ddch" id="ddch"></div></div></div>`;
+    bindSay(box);
+    $$('[data-sk]').forEach(b => b.onclick = () => { st.k = b.dataset.sk; render(); ddSay(SOLIDS[st.k].n); });
+    let last = null;
+    dragOn($('#stg'), (e, first) => { if (first) { last = [e.clientX, e.clientY]; return; } st.ry += (e.clientX - last[0]) * .6; st.rx = Math.max(-80, Math.min(80, st.rx - (e.clientY - last[1]) * .6)); last = [e.clientX, e.clientY]; const o = $('#o3'); if (o) o.style.transform = `rotateX(${st.rx}deg) rotateY(${st.ry}deg)`; else { const tmp = document.createElement('div'); tmp.innerHTML = solidHTML(st.k, st); $('#stg').innerHTML = tmp.firstChild.innerHTML; } });
+    $('#rollb').onclick = () => {
+      const r = $('#roll'); r.className = 'roller'; void r.offsetWidth; r.classList.add(s.roll ? 'go' : 'stop');
+      const m = s.roll ? `${s.n} lăn xuống dốc vì có mặt cong` : `${s.n} không lăn được vì các mặt đều phẳng, chỉ trượt một chút rồi dừng lại`;
+      ddLater(() => { toast((s.roll ? '🛝 ' : '✋ ') + m); ddSay(m); }, 900);
+    };
+    $('#sog').onclick = game;
+  };
+  const game = () => {
+    const it = pick(SOL_GAME);
+    ddCh(`<div style="font-size:3rem;text-align:center">${it[0]}</div><div style="text-align:center"><b>${it[1]}</b> có dạng khối gì?</div><div class="ddbtns" style="margin-top:8px;justify-content:center">${Object.entries(SOLIDS).map(([k, v]) => `<button class="btn ghost sm" data-sg="${k}">${esc(v.n)}</button>`).join('')}</div>`, `${it[1]} có dạng khối gì?`);
+    $$('[data-sg]').forEach(b => b.onclick = () => { if (b.dataset.sg === it[2]) { ddWin(`Đúng rồi! ${it[1]} có dạng ${SOLIDS[it[2]].n.toLowerCase()}`); ddLater(game, 1700); } else { toast('❌ Chưa đúng, thử lại nhé'); ddSay('Chưa đúng, con thử lại nhé'); } });
+  };
+  render();
+};
 
 /* ---------- khởi động app ---------- */
 init(); paintHeader(); ensureDay();
