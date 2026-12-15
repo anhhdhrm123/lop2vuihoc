@@ -404,7 +404,7 @@ footer.foot .wrap{display:block}
 #print .pvis .emo,#print .pvis [style*="font-size"]{font-size:24pt!important;line-height:1.1}
 #print .pvis svg{max-height:38mm;width:auto}
 /* ---------- in dồn trang: 2 cột, khoảng cách gọn ---------- */
-.pcols{columns:2;column-gap:7mm;column-rule:1px dotted #bbb;column-fill:auto}
+.pcols{columns:2;column-gap:7mm;column-rule:1px dotted #bbb;column-fill:balance}
 .pcols .pq{margin:0 0 7px}
 .pcols .pq.cmp{display:block;width:auto;margin-right:0}
 .pcols .popts{gap:3px 16px;margin-left:14px}
@@ -542,6 +542,32 @@ i.dot.x{background:#fecaca;position:relative}i.dot.x::after{content:'✕';positi
 .ddlink{margin-top:10px;background:#e0f7fa;border-radius:12px;padding:8px 10px;gap:8px}
 .ddlink .ddgo{background:#0891b2}
 @media print{.ddbox,.ddpick{display:none}}
+
+/* ---------- dạng bài: gạch chân từ, đặt dấu phẩy, chọn vần ---------- */
+.twrap{font-size:1.35rem;line-height:2.4;margin:10px 0;padding:10px 14px;background:#f8fafc;border-radius:14px;border:1px solid var(--line)}
+.twi{white-space:nowrap}
+.tw{font:inherit;border:0;background:none;padding:0 3px;border-radius:6px;cursor:pointer;color:var(--ink);border-bottom:3px solid transparent}
+.tw:hover{background:#eef2ff}
+.tw.on{border-bottom:3px solid #2563eb;background:#dbeafe}
+.tw.right{border-bottom:3px solid #16a34a;background:#dcfce7}
+.tw.miss{border-bottom:3px dashed #f59e0b;background:#fef3c7}
+.tw.wrong{text-decoration:line-through;text-decoration-color:#dc2626;background:#fee2e2;border-bottom-color:#dc2626}
+.twrap.cm .twi{white-space:nowrap}
+.gap{display:inline-block;width:20px;height:30px;vertical-align:middle;margin:0 1px 0 2px;border:2px dashed #cbd5e1;border-radius:6px;background:#fff;cursor:pointer;font:900 1.4rem/1 inherit;color:#2563eb;padding:0}
+.gap:hover{border-color:#2563eb}
+.gap.on{border-style:solid;border-color:#2563eb;background:#dbeafe}
+.gap.right{border-color:#16a34a;background:#dcfce7;color:#16a34a}
+.gap.miss{border-color:#f59e0b;background:#fef3c7}
+.gap.miss::after{content:',';color:#b45309}
+.gap.wrong{border-color:#dc2626;background:#fee2e2;color:#dc2626}
+.pkw{line-height:2.8}
+.pk{display:inline-flex;gap:2px;vertical-align:middle;background:#fff;border:2px dashed #cbd5e1;border-radius:10px;padding:2px;margin:0 2px}
+.pko{font:inherit;font-size:1.1rem;border:0;border-radius:7px;padding:2px 8px;background:#f1f5f9;cursor:pointer;color:var(--ink);font-weight:800}
+.pko.on{background:#2563eb;color:#fff}
+.pk.right{border:2px solid #16a34a;background:#dcfce7}
+.pk.wrong{border:2px solid #dc2626;background:#fee2e2}
+.psent{margin:4px 0 4px 22px;line-height:1.9}
+.pdot{letter-spacing:1px}
 </style>
 </head>
 <body>
@@ -708,6 +734,18 @@ function toChoice(q) {
   return q;
 }
 
+
+/* ---------- dạng bài mới: gạch chân từ (tapw), đặt dấu phẩy (comma), chọn vần/âm điền chỗ trống (pick) ---------- */
+// tapw: 'Mái_tóc của bà *bạc_trắng, lưng *còng.'  (_ nối từ nhiều tiếng, * đánh dấu đáp án)
+function parseTap(src) { return src.trim().split(/\s+/).map(tok => { if (tok === '¶') return {br: 1, w: '', p: ''}; if (tok[0] === '#') return {lab: 1, w: tok.slice(1), p: ''}; const a = tok[0] === '*'; if (a) tok = tok.slice(1); const m = tok.match(/^(.*?)([.,!?;:…]*)$/); return {w: m[1].replace(/_/g, ' '), p: m[2], a}; }); }
+// comma: 'Mẹ nấu cơm| quét nhà| tưới cây.'  (| = chỗ cần đặt dấu phẩy)
+function parseComma(src) { return src.trim().split(/\s+/).map(tok => { if (tok === '¶') return {br: 1, w: '', end: true}; if (tok[0] === '#') return {w: tok.slice(1), end: true}; const need = tok.endsWith('|'); if (need) tok = tok.slice(0, -1); return {w: tok, need, end: /[.,!?;:]$/.test(tok)}; }); }
+const commaFull = q => parseComma(q.src).map(t => t.br ? '/' : t.w + (t.need ? ',' : '')).join(' ');
+const commaBare = q => parseComma(q.src).map(t => t.br ? '<br>' : esc(t.w)).join(' ');
+// pick: 'buồn ph{*iền|yền} · chim {iến|*yến}'
+function parsePick(src) { const parts = [], re = /\{([^}]+)\}/g; let m, last = 0; while ((m = re.exec(src))) { parts.push({t: src.slice(last, m.index)}); const o = m[1].split('|'); parts.push({o: o.map(x => x.replace('*', '')), a: o.findIndex(x => x[0] === '*')}); last = re.lastIndex; } parts.push({t: src.slice(last)}); return parts; }
+const pickFull = q => parsePick(q.src).map(p => p.o ? p.o[p.a] : p.t).join('');
+
 /* ---------- bộ chạy luyện tập ---------- */
 let QZ = null;
 function norm(s) { return String(s).normalize('NFC').toLowerCase().replace(/[.,!?;:"“”']/g, '').replace(/\s+/g, ' ').trim(); }
@@ -727,6 +765,9 @@ function renderQ(q) {
     q._tiles = tiles;
     h += `<div class="answerline" id="ansl"></div><div class="tiles">${tiles.map((t, i) => `<button class="tile" data-i="${i}">${esc(t)}</button>`).join('')}</div>`;
   }
+  if (q.type === 'tapw') { q._toks = parseTap(q.src); h += `<div class="twrap">${q._toks.map((t, i) => t.br ? '<br>' : t.lab ? `<b>${esc(t.w)}</b>` : `<span class="twi"><button class="tw" data-i="${i}">${esc(t.w)}</button>${esc(t.p)}</span>`).join(' ')}</div><div class="small muted">👆 Bấm vào từ để gạch chân, bấm lần nữa để bỏ.</div>`; }
+  if (q.type === 'comma') { q._toks = parseComma(q.src); h += `<div class="twrap cm">${q._toks.map((t, i) => t.br ? '<br>' : `<span class="twi">${esc(t.w)}${i < q._toks.length - 1 && !t.end ? `<button class="gap" data-g="${i}" aria-label="đặt dấu phẩy"></button>` : ''}</span>`).join(' ')}</div><div class="small muted">👆 Bấm vào khe nhỏ giữa hai từ để đặt dấu phẩy, bấm lần nữa để bỏ.</div>`; }
+  if (q.type === 'pick') { q._pk = parsePick(q.src); let k = 0; h += `<div class="twrap pkw">${q._pk.map(p => p.o ? `<span class="pk" data-k="${k++}">${p.o.map((o, j) => `<button class="pko" data-j="${j}">${esc(o)}</button>`).join('')}</span>` : esc(p.t)).join('')}</div>`; }
   if (q.type === 'write') h += `<div class="note small">✍️ Bài này em viết vào vở hoặc vào phiếu in. Viết xong, nhờ bố mẹ xem giúp nhé!</div>`;
   return h;
 }
@@ -739,6 +780,9 @@ function bindQ(q, root) {
       $$('.tile', line).forEach(t => t.onclick = () => { if (q._locked) return; q._picked.splice(+t.dataset.k, 1); draw(); }); };
     $$('.tiles .tile', root).forEach(t => t.onclick = () => { if (q._locked) return; const i = +t.dataset.i; if (!q._picked.includes(i)) { q._picked.push(i); draw(); } });
   }
+  if (q.type === 'tapw') { q._set = new Set(); $$('.tw', root).forEach(b => b.onclick = () => { if (q._locked) return; const i = +b.dataset.i; q._set.has(i) ? q._set.delete(i) : q._set.add(i); b.classList.toggle('on', q._set.has(i)); }); }
+  if (q.type === 'comma') { q._set = new Set(); $$('.gap', root).forEach(b => b.onclick = () => { if (q._locked) return; const i = +b.dataset.g; q._set.has(i) ? q._set.delete(i) : q._set.add(i); b.classList.toggle('on', q._set.has(i)); b.textContent = q._set.has(i) ? ',' : ''; }); }
+  if (q.type === 'pick') { q._ch = []; $$('.pk', root).forEach(g => $$('.pko', g).forEach(b => b.onclick = () => { if (q._locked) return; q._ch[+g.dataset.k] = +b.dataset.j; $$('.pko', g).forEach(x => x.classList.toggle('on', x === b)); })); }
   const first = $('input.blank', root); if (first) setTimeout(() => first.focus(), 60);
   $$('input.blank', root).forEach(inp => inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#qcheck')?.click(); } }));
 }
@@ -754,11 +798,17 @@ function checkQ(q, root) {
   }
   if (q.type === 'choice') { const ok = q._sel !== undefined && String(q._sel) === String(q.ans); $$('.opt', root).forEach(b => { if (b.dataset.v === String(q.ans)) b.classList.add('right'); else if (b.classList.contains('sel')) b.classList.add('wrong'); }); return ok; }
   if (q.type === 'order') { const got = (q._picked || []).map(i => q._tiles[i]).join(' '); return norm(got) === norm(q.ans); }
+  if (q.type === 'tapw') { let ok = true; $$('.tw', root).forEach(b => { const i = +b.dataset.i, a = q._toks[i].a, on = q._set.has(i); b.classList.toggle('right', a && on); b.classList.toggle('miss', a && !on); b.classList.toggle('wrong', !a && on); if (a !== on) ok = false; }); return ok; }
+  if (q.type === 'comma') { let ok = true; $$('.gap', root).forEach(b => { const i = +b.dataset.g, a = q._toks[i].need, on = q._set.has(i); b.classList.toggle('right', a && on); b.classList.toggle('miss', a && !on); b.classList.toggle('wrong', !a && on); if (a !== on) ok = false; }); return ok; }
+  if (q.type === 'pick') { let ok = true, k = 0; q._pk.forEach(p => { if (!p.o) return; const g = $(`.pk[data-k="${k}"]`, root), good = q._ch[k] === p.a; g.classList.toggle('right', good); g.classList.toggle('wrong', !good); if (!good) ok = false; k++; }); return ok; }
   if (q.type === 'write') return true;
   return false;
 }
 function ansText(q) {
   if (q.type === 'choice') return strip(q.optHTML && !/^[\w\s]+$/.test(q.ans) ? q.ans : q.ans);
+  if (q.type === 'tapw') return parseTap(q.src).filter(t => t.a).map(t => t.w).join(', ');
+  if (q.type === 'comma') return commaFull(q);
+  if (q.type === 'pick') return pickFull(q);
   if (Array.isArray(q.ans)) return q.ans.join(' ; ');
   if (q.type === 'text') return String(q.ans).split('|')[0];
   return String(q.ans);
@@ -766,6 +816,8 @@ function ansText(q) {
 function hasInput(q, root) {
   if (q.type === 'choice') return q._sel !== undefined;
   if (q.type === 'order') return (q._picked || []).length > 0;
+  if (q.type === 'tapw' || q.type === 'comma') return q._set && q._set.size > 0;
+  if (q.type === 'pick') return $$('.pk', root).every(g => q._ch[+g.dataset.k] !== undefined);
   if (q.type === 'write') return true;
   return $$('input.blank', root).every(i => i.value.trim() !== '');
 }
@@ -865,6 +917,9 @@ function qPrintHTML(q, n) {
   if (visH && optH && !q.optHTML && !q.pcompact) h += `<div class="hvrow">${visH}${optH.replace('class="popts"', 'class="popts vcol"')}</div>`;
   else h += visH + optH;
   if (q.type === 'order') h += `<div class="popts">${(q.tiles || shuffle(q.ans.split(' '))).map(t => `<span style="border:1px solid #000;border-radius:4px;padding:0 6px">${esc(t)}</span>`).join('')}</div>${oliSVG(2)}`;
+  if (q.type === 'tapw') h += `<div class="psent">${parseTap(q.src).map(t => t.br ? '<br>' : esc(t.w + t.p)).join(' ')}</div>`;
+  if (q.type === 'comma') h += `<div class="psent">${commaBare(q)}</div>`;
+  if (q.type === 'pick') h += `<div class="psent">${parsePick(q.src).map(p => p.o ? '<span class="pdot">……</span>' : esc(p.t)).join('')}</div>`;
   if (q.type === 'write') h += oliSVG(q.lines || 6, q.traceTexts || []);
   if (q.work) h += `<div style="margin-left:22px"><i>Bài giải</i></div><div class="plines">${'<div></div>'.repeat(q.work)}</div>`;
   return h + '</div>';
@@ -3182,6 +3237,166 @@ function makeLTVCSet(n = 10) {
 }
 
 /* =====================================================================
+   ÔN THI CUỐI KÌ I – TIẾNG VIỆT: BỔ SUNG THEO DẠNG PHIẾU CUỐI TUẦN CỦA LỚP
+   (đọc hiểu có câu hỏi ý nghĩa · nhóm từ · kiểu câu · dòng toàn từ chỉ hoạt động
+    · điền vần/âm · đặt dấu phẩy · gạch chân từ · đặt câu)
+   Bài đọc do app tự biên soạn theo cùng dạng, cùng độ khó.
+   ===================================================================== */
+READS_CK1.push(
+  {t: 'Sóc nâu và Thỏ trắng', ico: '🐿️',
+    text: 'Mùa thu đến, rừng cây thay áo vàng. Sóc nâu là cậu bé chăm chỉ nhất khu rừng. Bộ lông của Sóc nâu mượt mà và óng ánh. Ngày nào, Sóc cũng trèo lên cây cao để hái hạt dẻ, rồi cất vào hốc cây. Thỏ trắng thấy vậy liền rủ: “Sóc ơi, ra bãi cỏ chơi với tớ đi!” Sóc lắc đầu: “Tớ phải để dành thức ăn cho mùa đông.” Thỏ cười, rồi chạy nhảy suốt ngày. Mùa đông tới, gió bấc thổi lạnh buốt, cỏ cây khô héo. Thỏ không còn gì để ăn, bụng đói meo. Sóc nâu mang một túi hạt dẻ sang nhà Thỏ. Thỏ cảm động nói: “Cảm ơn cậu. Từ nay tớ sẽ chăm chỉ như cậu.”',
+    qs: [['Mùa thu, Sóc nâu đã làm gì?', 'Hái hạt dẻ, cất vào hốc cây', ['Ra bãi cỏ chơi với Thỏ', 'Nằm ngủ suốt ngày']],
+      ['Vì sao Sóc không ra bãi cỏ chơi với Thỏ?', 'Vì Sóc phải để dành thức ăn cho mùa đông', ['Vì Sóc không thích chơi với Thỏ', 'Vì bãi cỏ ở quá xa']],
+      ['Chi tiết nào cho thấy mùa đông trong rừng rất khắc nghiệt?', 'Gió bấc thổi lạnh buốt, cỏ cây khô héo', ['Rừng cây thay áo vàng', 'Thỏ chạy nhảy suốt ngày']],
+      ['Vì sao mùa đông đến, Thỏ lại bị đói?', 'Vì mùa thu Thỏ chỉ mải chơi, không để dành thức ăn', ['Vì Sóc lấy hết thức ăn của Thỏ', 'Vì Thỏ bị lạc đường trong rừng']],
+      ['Khi thấy Thỏ bị đói, Sóc nâu đã làm gì?', 'Mang một túi hạt dẻ sang cho Thỏ', ['Cười chê Thỏ lười biếng', 'Đóng cửa không cho Thỏ vào']],
+      ['Câu chuyện khuyên em điều gì?', 'Phải chăm chỉ, biết lo xa và biết giúp đỡ bạn', ['Nên chơi thật nhiều khi còn nhỏ', 'Không nên chơi với bạn lười']]],
+    sv: ['hạt dẻ', 'hốc cây', 'bãi cỏ', 'gió bấc', 'túi'], hd: ['trèo', 'hái', 'cất', 'chạy nhảy', 'mang'], dd: ['chăm chỉ', 'mượt mà', 'lạnh buốt', 'khô héo', 'đói meo'],
+    cau: [['Sóc nâu là cậu bé chăm chỉ nhất khu rừng.', 'gt'], ['Sóc nâu mang một túi hạt dẻ sang nhà Thỏ.', 'hd'], ['Bộ lông của Sóc nâu mượt mà và óng ánh.', 'dd']],
+    dat: ['Đặt một câu nêu hoạt động của một con vật sống trong rừng.', 'Chú khỉ chuyền cành rất nhanh.']},
+  {t: 'Gà mẹ và đàn con', ico: '🐔',
+    text: 'Gà Mơ là con gà mái mẹ của nhà em. Đàn con của Gà Mơ có mười chú gà con lông vàng như tơ. Sáng nào, gà mẹ cũng dẫn đàn con ra vườn bới đất tìm giun. Thấy con mồi nào ngon, gà mẹ lại “cục cục” gọi các con đến ăn, còn mình thì đứng canh. Một buổi trưa, bầu trời bỗng tối sầm, mưa rào kéo đến. Gà mẹ vội xoè rộng đôi cánh. Đàn gà con chạy ùa vào nấp dưới cánh mẹ. Mưa mỗi lúc một to. Lưng gà mẹ ướt sũng nhưng đàn con vẫn khô ráo, ấm áp. Tạnh mưa, gà mẹ rũ lông, lại dẫn các con đi kiếm mồi.',
+    qs: [['Đàn gà con của Gà Mơ có lông màu gì?', 'Vàng như tơ', ['Trắng như bông', 'Đen nhánh']],
+      ['Khi thấy con mồi ngon, gà mẹ đã làm gì?', 'Gọi các con đến ăn, còn mình đứng canh', ['Ăn hết một mình', 'Mang về tổ cất đi']],
+      ['Chi tiết nào cho thấy trời sắp mưa?', 'Bầu trời bỗng tối sầm', ['Gà mẹ dẫn con ra vườn', 'Gà mẹ rũ lông']],
+      ['Gà mẹ xoè rộng đôi cánh để làm gì?', 'Để che mưa cho đàn con', ['Để bay lên cây cao', 'Để phơi khô bộ lông']],
+      ['Vì sao lưng gà mẹ ướt sũng mà đàn con vẫn khô ráo?', 'Vì gà mẹ đã xoè cánh che cho các con', ['Vì đàn con đứng ở trong nhà', 'Vì mưa không rơi vào chỗ đàn con']],
+      ['Qua bài đọc, tác giả muốn ca ngợi điều gì?', 'Tình yêu thương của mẹ dành cho con', ['Tình bạn giữa các con vật', 'Vẻ đẹp của khu vườn sau mưa']]],
+    sv: ['gà mẹ', 'đôi cánh', 'vườn', 'giun', 'con mồi'], hd: ['dẫn', 'bới', 'gọi', 'xoè', 'nấp'], dd: ['vàng', 'tối sầm', 'ướt sũng', 'khô ráo', 'ấm áp'],
+    cau: [['Gà Mơ là con gà mái mẹ của nhà em.', 'gt'], ['Gà mẹ vội xoè rộng đôi cánh.', 'hd'], ['Lưng gà mẹ ướt sũng nhưng đàn con vẫn khô ráo, ấm áp.', 'dd']],
+    dat: ['Đặt một câu nêu đặc điểm của mẹ em.', 'Mẹ em rất hiền và chăm chỉ.']},
+  {t: 'Chiếc bút của chị', ico: '✏️',
+    text: 'Hà là học sinh lớp 2. Chị Mai của Hà học lớp 5. Một hôm, chiếc bút máy của Hà bị gãy ngòi. Hà buồn lắm vì ngày mai lớp có bài viết. Tối hôm ấy, chị Mai lặng lẽ mở con lợn đất, lấy số tiền chị để dành. Sáng hôm sau, trên bàn học của Hà có một chiếc bút mới màu xanh biếc, kèm một mẩu giấy nhỏ: “Em viết thật đẹp nhé!” Nét chữ của chị Mai tròn trịa và đều tăm tắp. Hà ôm chầm lấy chị. Chị Mai cười hiền: “Chị em mình phải biết thương nhau chứ!” Từ hôm đó, Hà giữ gìn chiếc bút rất cẩn thận và viết bài ngày càng đẹp.',
+    qs: [['Vì sao Hà buồn?', 'Vì bút máy bị gãy ngòi mà ngày mai có bài viết', ['Vì Hà bị điểm kém', 'Vì chị Mai không chơi với Hà']],
+      ['Chị Mai lấy tiền ở đâu để mua bút cho Hà?', 'Tiền chị để dành trong con lợn đất', ['Tiền mẹ cho chị', 'Tiền bà mừng tuổi cho Hà']],
+      ['Chiếc bút mới có màu gì?', 'Xanh biếc', ['Đỏ thắm', 'Vàng tươi']],
+      ['Chi tiết nào cho thấy Hà rất cảm động?', 'Hà ôm chầm lấy chị', ['Hà buồn lắm', 'Hà học lớp 2']],
+      ['Từ hôm đó, Hà đã thay đổi thế nào?', 'Giữ gìn bút cẩn thận, viết bài ngày càng đẹp', ['Đòi chị mua thêm bút', 'Không thích viết bài nữa']],
+      ['Câu chuyện muốn nói với em điều gì?', 'Anh chị em trong nhà phải biết yêu thương nhau', ['Phải biết tiết kiệm tiền', 'Nên mua thật nhiều bút đẹp']]],
+    sv: ['bút máy', 'ngòi', 'con lợn đất', 'bàn học', 'mẩu giấy'], hd: ['mở', 'lấy', 'viết', 'ôm', 'giữ gìn'], dd: ['buồn', 'xanh biếc', 'tròn trịa', 'đều tăm tắp', 'cẩn thận'],
+    cau: [['Hà là học sinh lớp 2.', 'gt'], ['Hà ôm chầm lấy chị.', 'hd'], ['Nét chữ của chị Mai tròn trịa và đều tăm tắp.', 'dd']],
+    dat: ['Đặt một câu nêu hoạt động em làm để giúp đỡ anh (chị, em) của mình.', 'Em giúp em gái xếp sách vở vào cặp.']},
+  {t: 'Hạt đậu kiên trì', ico: '🌱',
+    text: 'Bé Na là cô bé rất thích trồng cây. Bé gieo một hạt đậu xuống chậu đất nhỏ. Ngày nào bé cũng tưới nước cho hạt đậu. Hạt đậu nằm dưới lớp đất tối om, cứng và nặng. Nó cố gắng nhú một cái rễ trắng muốt bám vào đất. Rồi nó gồng mình đội lớp đất lên. Một lần, hai lần, lớp đất vẫn nặng trĩu. Hạt đậu không nản lòng. Sáng thứ năm, hai chiếc lá mầm xanh non đã nhô lên khỏi mặt đất. Lá mầm mỏng manh và xanh mướt. Bé Na reo lên: “Mẹ ơi, hạt đậu nảy mầm rồi!” Mẹ xoa đầu bé: “Hạt đậu kiên trì lắm, con ạ. Con học bài cũng cần kiên trì như thế.”',
+    qs: [['Bé Na gieo hạt gì?', 'Hạt đậu', ['Hạt bí', 'Hạt lúa']],
+      ['Lớp đất phủ trên hạt đậu thế nào?', 'Tối om, cứng và nặng', ['Tơi xốp, nhẹ tênh', 'Ẩm ướt, mềm mại']],
+      ['Chi tiết nào cho thấy hạt đậu không bỏ cuộc?', 'Lớp đất vẫn nặng trĩu nhưng hạt đậu không nản lòng', ['Ngày nào bé cũng tưới nước', 'Bé Na reo lên vui sướng']],
+      ['Đến sáng thứ mấy thì hạt đậu nảy mầm?', 'Thứ năm', ['Thứ hai', 'Chủ nhật']],
+      ['Mẹ khuyên bé Na điều gì?', 'Học bài cũng cần kiên trì như hạt đậu', ['Phải tưới cây nhiều hơn', 'Nên trồng thêm nhiều hạt']],
+      ['Bài đọc giúp em hiểu điều gì?', 'Kiên trì, cố gắng thì sẽ làm được việc khó', ['Trồng cây là việc rất dễ', 'Hạt đậu rất thích uống nước']]],
+    sv: ['hạt đậu', 'chậu đất', 'rễ', 'lá mầm', 'mặt đất'], hd: ['gieo', 'tưới', 'bám', 'đội', 'reo'], dd: ['tối om', 'cứng', 'trắng muốt', 'xanh non', 'mỏng manh'],
+    cau: [['Bé Na là cô bé rất thích trồng cây.', 'gt'], ['Ngày nào bé cũng tưới nước cho hạt đậu.', 'hd'], ['Lá mầm mỏng manh và xanh mướt.', 'dd']],
+    dat: ['Đặt một câu nêu đặc điểm của một loài cây em biết.', 'Cây phượng ở sân trường em rất cao.']},
+  {t: 'Cô lao công', ico: '🧹',
+    text: 'Cô Hoa là cô lao công của trường em. Mỗi sáng, khi trời còn mờ sương, cô đã có mặt ở sân trường. Cô cầm chiếc chổi dài quét sạch những chiếc lá bàng rụng. Cô nhặt từng vỏ hộp sữa, từng mẩu giấy vụn các bạn vứt bừa. Chiếc áo xanh của cô ướt đẫm mồ hôi. Nhờ có cô, sân trường lúc nào cũng sạch sẽ, thoáng mát. Hôm qua, cô giáo kể cho lớp em nghe về công việc vất vả của cô Hoa. Cả lớp im lặng lắng nghe. Từ hôm ấy, các bạn không còn vứt rác bừa bãi nữa. Gặp cô Hoa, chúng em đều lễ phép chào cô.',
+    qs: [['Cô Hoa làm công việc gì?', 'Lao công ở trường', ['Dạy học', 'Bảo vệ trường']],
+      ['Cô Hoa có mặt ở trường từ khi nào?', 'Khi trời còn mờ sương', ['Khi tan học', 'Vào buổi trưa']],
+      ['Chi tiết nào cho thấy công việc của cô Hoa rất vất vả?', 'Chiếc áo xanh của cô ướt đẫm mồ hôi', ['Cô cầm chiếc chổi dài', 'Sân trường thoáng mát']],
+      ['Nhờ có cô Hoa, sân trường thế nào?', 'Lúc nào cũng sạch sẽ, thoáng mát', ['Đầy lá bàng rụng', 'Có thêm nhiều cây xanh']],
+      ['Sau khi nghe cô giáo kể, các bạn đã thay đổi thế nào?', 'Không vứt rác bừa bãi, lễ phép chào cô Hoa', ['Đến trường sớm hơn', 'Không ra sân chơi nữa']],
+      ['Bài đọc muốn nhắc em điều gì?', 'Biết ơn người lao động, giữ gìn trường lớp sạch đẹp', ['Phải đến trường thật sớm', 'Chỉ cô lao công mới phải giữ vệ sinh']]],
+    sv: ['chổi', 'lá bàng', 'vỏ hộp sữa', 'giấy vụn', 'sân trường'], hd: ['quét', 'nhặt', 'vứt', 'kể', 'chào'], dd: ['dài', 'ướt đẫm', 'sạch sẽ', 'thoáng mát', 'vất vả'],
+    cau: [['Cô Hoa là cô lao công của trường em.', 'gt'], ['Cô cầm chiếc chổi dài quét sạch những chiếc lá bàng rụng.', 'hd'], ['Chiếc áo xanh của cô ướt đẫm mồ hôi.', 'dd']],
+    dat: ['Đặt một câu nêu hoạt động của một người lao động mà em biết.', 'Bác nông dân đang cày ruộng.']},
+  {t: 'Đàn ong chăm chỉ', ico: '🐝',
+    text: 'Ong mật là loài vật rất chăm làm. Mùa xuân, vườn cải nở hoa vàng rực. Từng đàn ong bay ra vườn, chăm chỉ hút mật. Có chú ong đi tìm hoa, có chú ong xây tổ, có chú ong canh giữ cửa tổ. Mỗi chú một việc, không ai chịu ngồi yên. Một hôm, gió lớn làm tổ ong bị rách một mảng. Cả đàn ong cùng nhau sửa lại tổ. Chẳng bao lâu, tổ ong lại chắc chắn như cũ. Những giọt mật trong tổ sóng sánh, thơm lừng. Nhờ biết đoàn kết, đàn ong làm ra thật nhiều mật ngọt.',
+    qs: [['Mùa xuân, vườn cải thế nào?', 'Nở hoa vàng rực', ['Xanh mướt lá', 'Trụi hết lá']],
+      ['Trong đàn ong, các chú ong làm việc ra sao?', 'Mỗi chú một việc: tìm hoa, xây tổ, canh cửa tổ', ['Tất cả cùng ngủ trong tổ', 'Chỉ có một chú ong làm việc']],
+      ['Chuyện gì xảy ra khi có gió lớn?', 'Tổ ong bị rách một mảng', ['Vườn cải bị đổ rạp', 'Đàn ong bay đi mất']],
+      ['Đàn ong đã làm gì khi tổ bị rách?', 'Cả đàn cùng nhau sửa lại tổ', ['Bỏ tổ đi nơi khác', 'Chờ người đến sửa giúp']],
+      ['Những giọt mật trong tổ được tả thế nào?', 'Sóng sánh, thơm lừng', ['Đặc quánh, đắng ngắt', 'Trong veo, nhạt nhẽo']],
+      ['Bài đọc khuyên em điều gì?', 'Biết đoàn kết, chăm chỉ thì làm được nhiều việc tốt', ['Không nên lại gần tổ ong', 'Mỗi người chỉ cần lo việc của mình']]],
+    sv: ['ong mật', 'vườn cải', 'tổ', 'cửa tổ', 'giọt mật'], hd: ['bay', 'hút', 'xây', 'canh giữ', 'sửa'], dd: ['vàng rực', 'chăm chỉ', 'chắc chắn', 'sóng sánh', 'thơm lừng'],
+    cau: [['Ong mật là loài vật rất chăm làm.', 'gt'], ['Cả đàn ong cùng nhau sửa lại tổ.', 'hd'], ['Những giọt mật trong tổ sóng sánh, thơm lừng.', 'dd']],
+    dat: ['Đặt một câu nêu đặc điểm của một loài hoa.', 'Hoa cúc có màu vàng tươi.']}
+);
+
+/* ---------- Câu hỏi “dòng nào toàn là từ chỉ …” (khó hơn: có từ lẫn) ---------- */
+function dongTuQ(p, k) {
+  k = k || pick(['hd', 'dd', 'sv']); const o = ['sv', 'hd', 'dd'].filter(x => x !== k);
+  const right = sample(p[k], 4), mk = (n, from) => shuffle([...sample(p[k], 4 - n), ...sample(p[from], n)]).join(', ');
+  const wrong = [mk(1, o[0]), mk(1, o[1]), mk(2, pick(o))];
+  const ans = right.join(', ');
+  return Q({sk: 'tuloai', lv: 2, type: 'choice', q: `Khoanh vào dòng <b>chỉ toàn</b> các từ ngữ chỉ <b>${LOAITU[k]}</b>:`, opts: shuffle([...new Set([ans, ...wrong])]), ans, explain: `Dòng “${ans}” gồm toàn từ chỉ ${LOAITU[k]}. Các dòng khác đều lẫn từ chỉ ${o.map(x => LOAITU[x]).join(' hoặc ')}.`, hint: 'Kiểm tra từng từ trong dòng: từ nào lạc nhóm là loại dòng đó.'});
+}
+const _ltvcFromRead = ltvcFromRead;
+ltvcFromRead = function (p) { const qs = _ltvcFromRead(p); qs.splice(2, 0, dongTuQ(p)); return qs; };
+
+/* ---------- Bài 1: chọn vần / âm điền vào chỗ trống ---------- */
+const VAN_BANK = [
+  {k: 'iên hay yên?', rule: '“yên” đứng một mình hoặc đứng sau âm đệm u (yên, khuyên, chuyện); “iên” đứng sau phụ âm đầu (tiên, kiến, viên).',
+    w: ['buồn ph{*iền|yền}', 'con k{*iến|yến}', 'chim {iến|*yến}', 'bình {iên|*yên}', 'cô t{*iên|yên}', 'lời khu{iên|*yên}', 'v{*iên|yên} phấn', 'câu chu{iện|*yện}']},
+  {k: 'ai hay ay?', rule: 'Đọc to từ để nghe rõ vần: ai (tai, bài) – ay (tay, máy).',
+    w: ['máy b{ai|*ay}', 'sợ h{*ãi|ãy}', '{*bài|bày} tập', 'nóng n{ải|*ảy}', 'cái t{*ai|ay}', 'bàn t{ai|*ay}', 'ngày m{*ai|ay}', 'nh{ải|*ảy} dây']},
+  {k: 'ao hay au?', rule: 'Đọc to để phân biệt: ao (sao, chào) – au (rau, cau).',
+    w: ['ngôi s{*ao|au}', 'r{ao|*au} muống', 'ch{*ào|àu} hỏi', 'con s{*áo|áu}', 'cây c{ao|*au}', 'quả đ{*ào|àu}', 'đ{ao|*au} bụng', 'ch{áo|*áu} ngoan']},
+  {k: 's hay x?', rule: 'Đọc to và nhớ nghĩa của từ: sạch sẽ, dòng sông – xe đạp, màu xanh.',
+    w: ['hoa {*s|x}en', 'quả {s|*x}oài', '{*s|x}ân trường', '{s|*x}e đạp', 'dòng {*s|x}ông', '{s|*x}inh đẹp', 'màu {s|*x}anh', '{*s|x}ạch sẽ']},
+  {k: 'ch hay tr?', rule: 'Đọc to và nhớ nghĩa của từ: chăm chỉ, quả chanh – cây tre, mặt trời.',
+    w: ['{*ch|tr}ăm chỉ', 'cây {ch|*tr}e', 'mặt {ch|*tr}ời', '{*ch|tr}ú chim', 'quả {*ch|tr}anh', 'con {ch|*tr}âu', 'nhà {ch|*tr}ường', 'bánh {*ch|tr}ưng']},
+  {k: 'ng hay ngh?', rule: 'Viết “ngh” trước các vần bắt đầu bằng i, e, ê; viết “ng” trước các vần còn lại.',
+    w: ['{*ng|ngh}ôi nhà', '{ng|*ngh}ỉ ngơi', 'củ {ng|*ngh}ệ', 'bé {*ng|ngh}oan', '{ng|*ngh}e nhạc', '{*ng|ngh}ày mai', '{*ng|ngh}ọn cờ', 'suy {ng|*ngh}ĩ']},
+  {k: 'c hay k?', rule: 'Viết “k” trước i, e, ê; viết “c” trước các âm còn lại.',
+    w: ['con {c|*k}iến', 'cái {*c|k}ặp', '{c|*k}ể chuyện', 'quả {*c|k}am', 'thước {c|*k}ẻ', '{*c|k}ô giáo', '{c|*k}ính mắt', '{*c|k}on cò']},
+  {k: 'l hay n?', rule: 'Đọc to, chú ý uốn lưỡi để nghe rõ “l” và “n”; nhớ nghĩa của từ.',
+    w: ['lo {*l|n}ắng', 'quả {l|*n}a', 'con {l|*n}ai', '{*l|n}àn mây', '{l|*n}ắng vàng', '{l|*n}ấu cơm', '{*l|n}ong lanh', 'cây {*l|n}úa']}
+];
+function vanQ(i, n = 4) {
+  const g = i !== undefined ? VAN_BANK[i] : pick(VAN_BANK);
+  return Q({sk: 'ct_phanbiet', type: 'pick', q: `Điền vào chỗ chấm: <b>${esc(g.k)}</b>`, src: sample(g.w, n).join(' · '), explain: '📌 ' + esc(g.rule), hint: g.rule, speak: 'Điền vào chỗ chấm: ' + g.k});
+}
+
+/* ---------- Bài 2: đặt dấu phẩy ---------- */
+const COMMA_BANK = [
+  'Mẹ nấu cơm| quét nhà| tưới cây trước khi đi làm.', 'Trong vườn nhà bà có cây cam| cây bưởi| cây nhãn và cây hồng xiêm.',
+  'Bạn Lan rất chăm chỉ| ngoan ngoãn và lễ phép.', 'Em mang theo bút chì| thước kẻ| tẩy và hộp màu đến lớp.',
+  'Đàn gà con lông vàng óng| chạy lon ton| kêu chiếp chiếp theo mẹ.', 'Ông em trồng rau| nuôi cá và chăm sóc vườn hoa.',
+  'Sân trường em có cây bàng| cây phượng và cây bằng lăng.', 'Các bạn hát| múa| đọc thơ chào mừng ngày Nhà giáo Việt Nam.',
+  'Bố dạy em đọc sách| làm toán và đá bóng.', 'Khi em bị ốm, bà nấu cháo| pha nước cam| kể chuyện cho em nghe.',
+  'Mùa hè, em được đi tắm biển| xây lâu đài cát và thả diều.', 'Chú mèo Mun có bộ lông mượt| đôi mắt tròn xoe và cái đuôi dài.'
+];
+const commaQ = src => Q({sk: 'daucau', type: 'comma', q: 'Đặt <b>dấu phẩy</b> vào chỗ thích hợp trong câu sau:', src: src || pick(COMMA_BANK), explain: '📌 Dấu phẩy dùng để ngăn cách các từ ngữ cùng loại đứng liền nhau (cùng chỉ sự vật, hoạt động hoặc đặc điểm). Trước chữ “và” thì không đặt dấu phẩy.', hint: 'Tìm các từ ngữ cùng loại đứng liền nhau. Giữa chúng là dấu phẩy; trước chữ “và” không có dấu phẩy.', speak: 'Đặt dấu phẩy vào chỗ thích hợp trong câu sau'});
+
+/* ---------- Bài 3: gạch chân từ ngữ ---------- */
+const GACH_BANK = {
+  dd: ['Chiếc_cặp của em *mới_tinh.', 'Bầu_trời *trong_xanh, những đám_mây *trắng *bồng_bềnh.', 'Ông em tuy đã *già nhưng vẫn rất *khoẻ_mạnh.', 'Em_bé có đôi má *phúng_phính và mái_tóc *đen_nhánh.',
+    'Cô giáo em rất *hiền và *dịu_dàng.', 'Bông hoa_hồng *đỏ_thắm và *thơm_ngát.', 'Chú chó Lu *nhanh_nhẹn và rất *trung_thành.', 'Dòng sông quê em *hiền_hoà, nước sông *trong_vắt.',
+    'Mái_tóc của bà *bạc_trắng, lưng *còng.', 'Bố em rất *nghiêm_khắc.', 'Chiếc váy của em rất *đẹp.'],
+  hd: ['Các bạn *chạy, *nhảy và *reo_hò trên sân trường.', 'Bà *kể chuyện cổ_tích cho em *nghe.', 'Chú gà_trống *gáy ò ó o để *đánh_thức cả xóm.', 'Em *tưới cây và *nhổ cỏ trong vườn.', 'Mẹ *nấu cơm, bố *rửa bát.'],
+  sv: ['Trên *bàn_học có *quyển_vở, *bút_chì và *thước_kẻ.', '*Mẹ mua cho em một *chiếc_áo và một *đôi_giày.']
+};
+function gachQ(k, src) {
+  k = k || (Math.random() < .7 ? 'dd' : pick(['hd', 'sv']));
+  return Q({sk: 'tuloai', type: 'tapw', q: `Gạch chân dưới các <b>từ ngữ chỉ ${LOAITU[k]}</b> trong câu:`, src: src || pick(GACH_BANK[k]), explain: {dd: '📌 Từ chỉ đặc điểm cho biết người, vật <b>thế nào</b>: màu sắc, hình dáng, tính nết…', hd: '📌 Từ chỉ hoạt động cho biết người, con vật <b>làm gì</b>.', sv: '📌 Từ chỉ sự vật gọi tên người, con vật, đồ vật, cây cối…'}[k], hint: {dd: 'Hỏi: … thế nào?', hd: 'Hỏi: … làm gì?', sv: 'Hỏi: … là ai, là cái gì, con gì?'}[k], speak: `Gạch chân dưới các từ ngữ chỉ ${LOAITU[k]} trong câu`});
+}
+
+/* ---------- Bài 4: đặt câu ---------- */
+const DATCAU_BANK = [['Đặt 1 câu nêu đặc điểm để nói về một người thân trong gia đình em.', 'Bà em có mái tóc bạc trắng.'], ['Đặt 1 câu nêu hoạt động của em vào ngày nghỉ.', 'Chủ nhật, em giúp mẹ nhặt rau.'],
+  ['Đặt 1 câu giới thiệu về một người bạn của em.', 'Bạn Minh là bạn thân nhất của em.'], ['Đặt 1 câu nêu đặc điểm của một đồ dùng học tập.', 'Chiếc bút chì của em dài và nhọn.'],
+  ['Đặt 1 câu có dấu phẩy để kể tên ba loại quả em thích.', 'Em thích ăn cam, xoài và dưa hấu.'], ['Đặt 1 câu nêu hoạt động của một con vật nuôi trong nhà.', 'Chú chó Vàng vẫy đuôi mừng em đi học về.']];
+const datCauQ = d => { d = d || pick(DATCAU_BANK); return Q({type: 'write', q: esc(d[0]), lines: 2, keyText: 'Ví dụ: ' + d[1]}); };
+
+/* ---------- Phiếu cuối tuần (giống cấu trúc phiếu của lớp) ---------- */
+function makeTVPhieuTuan(p) {
+  p = p || pick(READS_CK1);
+  const L = ltvcFromRead(p), kc = L.find(q => q.sk === 'kieucau'), dong = dongTuQ(p, 'hd');
+  const nhom = (() => { const k = pick(['sv', 'hd', 'dd']), ws = sample(p[k], 4); return Q({sk: 'tuloai', type: 'choice', q: `Các từ: <i>${ws.join(', ')}</i> thuộc nhóm từ ngữ nào?`, opts: ['Từ ngữ chỉ sự vật', 'Từ ngữ chỉ hoạt động', 'Từ ngữ chỉ đặc điểm'], ans: `Từ ngữ chỉ ${LOAITU[k]}`, explain: 'Sự vật: tên gọi · Hoạt động: làm gì · Đặc điểm: thế nào.'}); })();
+  const vi = sample(range(0, VAN_BANK.length - 1), 2), cm = sample(COMMA_BANK, 2);
+  const ab = arr => arr.map((x, i) => `#${'abc'[i]}) ${x}`).join(' ¶ ');
+  const ex = [vanQ(vi[0]), vanQ(vi[1]), commaQ(ab(cm)), gachQ('dd', ab(sample(GACH_BANK.dd, 3))), datCauQ()];
+  ex.forEach(q => q._p = 1);
+  return {title: 'Phiếu ôn tập cuối học kì I – Tiếng Việt', headSub: 'Phiếu cuối tuần', subject: 'tv', passage: p,
+    sections: [
+      {h: 'I. Đọc thầm văn bản sau', html: passageBox(p)},
+      {h: '* Dựa vào bài đọc, em hãy chọn đáp án đúng nhất hoặc làm theo yêu cầu', qs: [...readQs(p), dong, kc, nhom], passage: p},
+      {h: 'II. Bài tập', qs: ex}]};
+}
+// Bộ luyện riêng từng dạng
+const makeVanSet = (n = 8) => sample(range(0, VAN_BANK.length - 1), Math.min(n, VAN_BANK.length)).map(i => vanQ(i));
+const makeCommaSet = (n = 6) => sample(COMMA_BANK, n).map(commaQ);
+const makeGachSet = (n = 8) => [...sample(GACH_BANK.dd, n - 3).map(s => gachQ('dd', s)), ...sample(GACH_BANK.hd, 2).map(s => gachQ('hd', s)), gachQ('sv')];
+
+/* =====================================================================
    GIAO DIỆN: ÔN THI CUỐI HỌC KÌ I
    ===================================================================== */
 const ON_PLAN = [
@@ -3336,6 +3551,32 @@ VIEWS.home = arg => {
     <div style="margin-top:8px"><button class="btn ghost sm" id="hpall">Xem toàn bộ mục ôn thi →</button></div></div>`);
   $$('[data-hp]').forEach(b => b.onclick = () => runPlanItem(ON_PLAN[cur][+b.dataset.hp], `${cur}-${b.dataset.hp}`));
   $('#hpall').onclick = () => go('onthi');
+};
+/* ---- Ôn thi: phiếu cuối tuần + luyện riêng các dạng bài của phiếu ---- */
+function runPhieuTuan(p) {
+  const E = makeTVPhieuTuan(p);
+  runQuiz(attachPassage(E), {title: `Phiếu cuối tuần: ${E.passage.t}`, subject: 'tv', back: otBack, backLabel: 'Ôn thi', again: () => runPhieuTuan(),
+    onDone: pct => { const o = OT(); o.best.phieu = Math.max(o.best.phieu || 0, pct); save(); }});
+}
+const OT_DANG = [['van', '🔤 Điền vần, âm (iên/yên, ai/ay, ng/ngh, c/k, s/x, ch/tr, l/n…)', () => makeVanSet(8)],
+  ['comma', '✒️ Đặt dấu phẩy vào câu', () => makeCommaSet(6)], ['gach', '✏️ Gạch chân từ chỉ đặc điểm, hoạt động, sự vật', () => makeGachSet(8)]];
+const _onthiP = VIEWS.onthi;
+VIEWS.onthi = arg => {
+  _onthiP(arg);
+  const o = OT(), anchor = [...$$('#view h2')].find(h => h.textContent.includes('luyện theo từng phần')); if (!anchor) return;
+  anchor.insertAdjacentHTML('beforebegin', `<h2>📋 Tiếng Việt – phiếu cuối tuần (theo dạng phiếu của lớp)</h2>
+   <div class="grid g2 sec">
+    <div class="card"><h3>📋 Phiếu cuối tuần – Tiếng Việt</h3><p class="small muted">Giống phiếu cô giao: đọc thầm văn bản, 6 câu đọc hiểu (có câu hỏi ý nghĩa bài), dòng toàn từ chỉ hoạt động, kiểu câu, nhóm từ; bài tập điền vần/âm, đặt dấu phẩy, gạch chân từ chỉ đặc điểm, đặt câu. Mỗi lần là một phiếu mới.</p>
+     ${o.best.phieu !== undefined ? `<div class="small">Kết quả tốt nhất: <b>${o.best.phieu}%</b></div>` : ''}
+     <div class="row" style="margin-top:8px"><button class="btn tv" id="ptw">💻 Làm trên máy</button><button class="btn ghost" id="ptp">🖨️ In phiếu</button></div></div>
+    <div class="card"><h3>🧩 Luyện riêng từng dạng bài tập</h3><div class="btngrid">${OT_DANG.map(d => `<button class="btn ghost" data-dg="${d[0]}">${d[1]}</button>`).join('')}</div>
+     <div class="row" style="margin-top:8px"><button class="btn ghost sm" id="dgp">🖨️ In phiếu tổng hợp 3 dạng</button></div></div>
+   </div>`);
+  $('#ptw').onclick = () => runPhieuTuan();
+  $('#ptp').onclick = () => printDoc(Object.assign(makeTVPhieuTuan(), {key: true}));
+  $$('[data-dg]').forEach(b => b.onclick = () => { const d = OT_DANG.find(x => x[0] === b.dataset.dg); runQuiz(d[2](), {title: d[1].replace(/\s*\(.*\)/, ''), subject: 'tv', back: otBack, backLabel: 'Ôn thi', again: () => b.click()}); });
+  $('#dgp').onclick = () => printDoc({title: 'Phiếu luyện chính tả và dấu câu – ôn thi cuối kì I', subject: 'tv', key: true,
+    sections: [{h: 'Bài 1. Điền vào chỗ chấm', qs: makeVanSet(4)}, {h: 'Bài 2. Đặt dấu phẩy vào chỗ thích hợp', qs: makeCommaSet(3)}, {h: 'Bài 3. Gạch chân từ ngữ theo yêu cầu', qs: makeGachSet(5)}, {h: 'Bài 4. Đặt câu', qs: sample(DATCAU_BANK, 2).map(datCauQ)}]});
 };
 
 /* =====================================================================
