@@ -558,7 +558,7 @@ i.dot.x{background:#fecaca;position:relative}i.dot.x::after{content:'✕';positi
 .gap.on{border-style:solid;border-color:#2563eb;background:#dbeafe}
 .gap.right{border-color:#16a34a;background:#dcfce7;color:#16a34a}
 .gap.miss{border-color:#f59e0b;background:#fef3c7}
-.gap.miss::after{content:',';color:#b45309}
+.gap.miss::after{content:attr(data-m);color:#b45309}
 .gap.wrong{border-color:#dc2626;background:#fee2e2;color:#dc2626}
 .pkw{line-height:2.8}
 .pk{display:inline-flex;gap:2px;vertical-align:middle;background:#fff;border:2px dashed #cbd5e1;border-radius:10px;padding:2px;margin:0 2px}
@@ -568,6 +568,23 @@ i.dot.x{background:#fecaca;position:relative}i.dot.x::after{content:'✕';positi
 .pk.wrong{border:2px solid #dc2626;background:#fee2e2}
 .psent{margin:4px 0 4px 22px;line-height:1.9}
 .pdot{letter-spacing:1px}
+
+/* ---------- dạng xếp nhóm (sort) ---------- */
+.sortw{display:grid;gap:8px;margin:10px 0}
+.srow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.srow .sw{font-weight:800;font-size:1.12rem;min-width:min(100%,220px);flex:1 1 220px}
+.srow .pk{flex-wrap:wrap}
+.srow .pko{font-size:.95rem}
+.kt-table{width:100%;border-collapse:collapse;font-size:.95rem}
+.kt-table th,.kt-table td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.kt-table th{background:#f3f6fb}
+.psort{width:100%;border-collapse:collapse;margin:4px 0 4px 22px;width:calc(100% - 22px);font-size:10pt}
+.psort th,.psort td{border:1px solid #888;padding:3px 6px;text-align:center}
+.pmark{display:inline-block;width:12px;height:12px;border:1px solid #000;vertical-align:middle;margin:0 2px}
+.dcg{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:640px){.dcg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1120px){.dcg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.dcg .card .row .btn{flex:1 1 auto}
 </style>
 </head>
 <body>
@@ -740,11 +757,12 @@ function toChoice(q) {
 function parseTap(src) { return src.trim().split(/\s+/).map(tok => { if (tok === '¶') return {br: 1, w: '', p: ''}; if (tok[0] === '#') return {lab: 1, w: tok.slice(1), p: ''}; const a = tok[0] === '*'; if (a) tok = tok.slice(1); const m = tok.match(/^(.*?)([.,!?;:…]*)$/); return {w: m[1].replace(/_/g, ' '), p: m[2], a}; }); }
 // comma: 'Mẹ nấu cơm| quét nhà| tưới cây.'  (| = chỗ cần đặt dấu phẩy)
 function parseComma(src) { return src.trim().split(/\s+/).map(tok => { if (tok === '¶') return {br: 1, w: '', end: true}; if (tok[0] === '#') return {w: tok.slice(1), end: true}; const need = tok.endsWith('|'); if (need) tok = tok.slice(0, -1); return {w: tok, need, end: /[.,!?;:]$/.test(tok)}; }); }
-const commaFull = q => parseComma(q.src).map(t => t.br ? '/' : t.w + (t.need ? ',' : '')).join(' ');
+const commaFull = q => parseComma(q.src).map(t => t.br ? '/' : t.w + (t.need ? (q.mark || ',') : '')).join(' ');
 const commaBare = q => parseComma(q.src).map(t => t.br ? '<br>' : esc(t.w)).join(' ');
 // pick: 'buồn ph{*iền|yền} · chim {iến|*yến}'
 function parsePick(src) { const parts = [], re = /\{([^}]+)\}/g; let m, last = 0; while ((m = re.exec(src))) { parts.push({t: src.slice(last, m.index)}); const o = m[1].split('|'); parts.push({o: o.map(x => x.replace('*', '')), a: o.findIndex(x => x[0] === '*')}); last = re.lastIndex; } parts.push({t: src.slice(last)}); return parts; }
-const pickFull = q => parsePick(q.src).map(p => p.o ? p.o[p.a] : p.t).join('');
+const pickFull = q => parsePick(q.src).map(p => p.o ? p.o[p.a] : p.t.replace(/¶/g, ' / ')).join('').replace(/ ([.,!?])(?=\s|$)/g, '$1');
+const sortFull = q => q.cats.map((c, j) => `${c}: ${q.items.filter(it => it[1] === j).map(it => it[0].replace(/\.$/, '')).join(q.items.some(it => /\s.*\s/.test(it[0])) ? ' | ' : ', ') || '—'}`).join(' · ');
 
 /* ---------- bộ chạy luyện tập ---------- */
 let QZ = null;
@@ -766,8 +784,9 @@ function renderQ(q) {
     h += `<div class="answerline" id="ansl"></div><div class="tiles">${tiles.map((t, i) => `<button class="tile" data-i="${i}">${esc(t)}</button>`).join('')}</div>`;
   }
   if (q.type === 'tapw') { q._toks = parseTap(q.src); h += `<div class="twrap">${q._toks.map((t, i) => t.br ? '<br>' : t.lab ? `<b>${esc(t.w)}</b>` : `<span class="twi"><button class="tw" data-i="${i}">${esc(t.w)}</button>${esc(t.p)}</span>`).join(' ')}</div><div class="small muted">👆 Bấm vào từ để gạch chân, bấm lần nữa để bỏ.</div>`; }
-  if (q.type === 'comma') { q._toks = parseComma(q.src); h += `<div class="twrap cm">${q._toks.map((t, i) => t.br ? '<br>' : `<span class="twi">${esc(t.w)}${i < q._toks.length - 1 && !t.end ? `<button class="gap" data-g="${i}" aria-label="đặt dấu phẩy"></button>` : ''}</span>`).join(' ')}</div><div class="small muted">👆 Bấm vào khe nhỏ giữa hai từ để đặt dấu phẩy, bấm lần nữa để bỏ.</div>`; }
-  if (q.type === 'pick') { q._pk = parsePick(q.src); let k = 0; h += `<div class="twrap pkw">${q._pk.map(p => p.o ? `<span class="pk" data-k="${k++}">${p.o.map((o, j) => `<button class="pko" data-j="${j}">${esc(o)}</button>`).join('')}</span>` : esc(p.t)).join('')}</div>`; }
+  if (q.type === 'comma') { q._toks = parseComma(q.src); h += `<div class="twrap cm">${q._toks.map((t, i) => t.br ? '<br>' : `<span class="twi">${esc(t.w)}${i < q._toks.length - 1 && !t.end ? `<button class="gap" data-g="${i}" data-m="${q.mark || ','}" aria-label="đặt dấu câu"></button>` : ''}</span>`).join(' ')}</div><div class="small muted">👆 Bấm vào khe nhỏ giữa hai từ để đặt dấu phẩy, bấm lần nữa để bỏ.</div>`; }
+  if (q.type === 'pick') { q._pk = parsePick(q.src); let k = 0; h += `<div class="twrap pkw">${q._pk.map(p => p.o ? `<span class="pk" data-k="${k++}">${p.o.map((o, j) => `<button class="pko" data-j="${j}">${esc(o)}</button>`).join('')}</span>` : esc(p.t).replace(/¶/g, '<br>')).join('')}</div>`; }
+  if (q.type === 'sort') h += `<div class="sortw">${q.items.map((it, k) => `<div class="srow"><span class="sw">${esc(it[0])}</span><span class="pk" data-k="${k}">${q.cats.map((c, j) => `<button class="pko" data-j="${j}">${esc(q.short ? q.short[j] : c)}</button>`).join('')}</span></div>`).join('')}</div>`;
   if (q.type === 'write') h += `<div class="note small">✍️ Bài này em viết vào vở hoặc vào phiếu in. Viết xong, nhờ bố mẹ xem giúp nhé!</div>`;
   return h;
 }
@@ -781,8 +800,8 @@ function bindQ(q, root) {
     $$('.tiles .tile', root).forEach(t => t.onclick = () => { if (q._locked) return; const i = +t.dataset.i; if (!q._picked.includes(i)) { q._picked.push(i); draw(); } });
   }
   if (q.type === 'tapw') { q._set = new Set(); $$('.tw', root).forEach(b => b.onclick = () => { if (q._locked) return; const i = +b.dataset.i; q._set.has(i) ? q._set.delete(i) : q._set.add(i); b.classList.toggle('on', q._set.has(i)); }); }
-  if (q.type === 'comma') { q._set = new Set(); $$('.gap', root).forEach(b => b.onclick = () => { if (q._locked) return; const i = +b.dataset.g; q._set.has(i) ? q._set.delete(i) : q._set.add(i); b.classList.toggle('on', q._set.has(i)); b.textContent = q._set.has(i) ? ',' : ''; }); }
-  if (q.type === 'pick') { q._ch = []; $$('.pk', root).forEach(g => $$('.pko', g).forEach(b => b.onclick = () => { if (q._locked) return; q._ch[+g.dataset.k] = +b.dataset.j; $$('.pko', g).forEach(x => x.classList.toggle('on', x === b)); })); }
+  if (q.type === 'comma') { q._set = new Set(); $$('.gap', root).forEach(b => b.onclick = () => { if (q._locked) return; const i = +b.dataset.g; q._set.has(i) ? q._set.delete(i) : q._set.add(i); b.classList.toggle('on', q._set.has(i)); b.textContent = q._set.has(i) ? (q.mark || ',') : ''; }); }
+  if (q.type === 'pick' || q.type === 'sort') { q._ch = []; $$('.pk', root).forEach(g => $$('.pko', g).forEach(b => b.onclick = () => { if (q._locked) return; q._ch[+g.dataset.k] = +b.dataset.j; $$('.pko', g).forEach(x => x.classList.toggle('on', x === b)); })); }
   const first = $('input.blank', root); if (first) setTimeout(() => first.focus(), 60);
   $$('input.blank', root).forEach(inp => inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#qcheck')?.click(); } }));
 }
@@ -801,6 +820,7 @@ function checkQ(q, root) {
   if (q.type === 'tapw') { let ok = true; $$('.tw', root).forEach(b => { const i = +b.dataset.i, a = q._toks[i].a, on = q._set.has(i); b.classList.toggle('right', a && on); b.classList.toggle('miss', a && !on); b.classList.toggle('wrong', !a && on); if (a !== on) ok = false; }); return ok; }
   if (q.type === 'comma') { let ok = true; $$('.gap', root).forEach(b => { const i = +b.dataset.g, a = q._toks[i].need, on = q._set.has(i); b.classList.toggle('right', a && on); b.classList.toggle('miss', a && !on); b.classList.toggle('wrong', !a && on); if (a !== on) ok = false; }); return ok; }
   if (q.type === 'pick') { let ok = true, k = 0; q._pk.forEach(p => { if (!p.o) return; const g = $(`.pk[data-k="${k}"]`, root), good = q._ch[k] === p.a; g.classList.toggle('right', good); g.classList.toggle('wrong', !good); if (!good) ok = false; k++; }); return ok; }
+  if (q.type === 'sort') { let ok = true; q.items.forEach((it, k) => { const g = $(`.pk[data-k="${k}"]`, root), good = q._ch[k] === it[1]; g.classList.toggle('right', good); g.classList.toggle('wrong', !good); if (!good) ok = false; }); return ok; }
   if (q.type === 'write') return true;
   return false;
 }
@@ -809,6 +829,7 @@ function ansText(q) {
   if (q.type === 'tapw') return parseTap(q.src).filter(t => t.a).map(t => t.w).join(', ');
   if (q.type === 'comma') return commaFull(q);
   if (q.type === 'pick') return pickFull(q);
+  if (q.type === 'sort') return sortFull(q);
   if (Array.isArray(q.ans)) return q.ans.join(' ; ');
   if (q.type === 'text') return String(q.ans).split('|')[0];
   return String(q.ans);
@@ -817,7 +838,7 @@ function hasInput(q, root) {
   if (q.type === 'choice') return q._sel !== undefined;
   if (q.type === 'order') return (q._picked || []).length > 0;
   if (q.type === 'tapw' || q.type === 'comma') return q._set && q._set.size > 0;
-  if (q.type === 'pick') return $$('.pk', root).every(g => q._ch[+g.dataset.k] !== undefined);
+  if (q.type === 'pick' || q.type === 'sort') return $$('.pk', root).every(g => q._ch[+g.dataset.k] !== undefined);
   if (q.type === 'write') return true;
   return $$('input.blank', root).every(i => i.value.trim() !== '');
 }
@@ -906,7 +927,7 @@ function oliSVG(rows, texts = [], o = {}) {
 
 /* ---------- IN PHIẾU ---------- */
 function qPrintHTML(q, n) {
-  let body = q.q;
+  let body = q.q.replace(/\s*\((?:bấm|Bấm)[^)]*\)/g, '').replace(/Khoanh vào \(bấm chọn\)/g, 'Khoanh vào');
   if (q.type === 'num' || q.type === 'multi' || q.type === 'text') {
     if (!/\{\d\}/.test(body)) body += ' {0}';
     body = body.replace(/\{\d\}/g, '<span class="pb">&nbsp;</span>');
@@ -919,7 +940,8 @@ function qPrintHTML(q, n) {
   if (q.type === 'order') h += `<div class="popts">${(q.tiles || shuffle(q.ans.split(' '))).map(t => `<span style="border:1px solid #000;border-radius:4px;padding:0 6px">${esc(t)}</span>`).join('')}</div>${oliSVG(2)}`;
   if (q.type === 'tapw') h += `<div class="psent">${parseTap(q.src).map(t => t.br ? '<br>' : esc(t.w + t.p)).join(' ')}</div>`;
   if (q.type === 'comma') h += `<div class="psent">${commaBare(q)}</div>`;
-  if (q.type === 'pick') h += `<div class="psent">${parsePick(q.src).map(p => p.o ? '<span class="pdot">……</span>' : esc(p.t)).join('')}</div>`;
+  if (q.type === 'pick') h += `<div class="psent">${parsePick(q.src).map(p => p.o ? (q.box ? '<span class="pmark"></span>' : '<span class="pdot">……</span>') : esc(p.t).replace(/¶/g, '<br>')).join('')}</div>`;
+  if (q.type === 'sort') { const n = Math.max(2, Math.ceil(q.items.length / q.cats.length) + (q.items.length % q.cats.length ? 0 : 0)); h += `<div class="psent">(${q.items.map(it => esc(it[0])).join('; ')})</div><table class="psort"><tr>${q.cats.map(c => `<th>${esc(c)}</th>`).join('')}</tr>${range(1, Math.min(n, 4)).map(() => `<tr>${q.cats.map(() => '<td>……………………</td>').join('')}</tr>`).join('')}</table>`; }
   if (q.type === 'write') h += oliSVG(q.lines || 6, q.traceTexts || []);
   if (q.work) h += `<div style="margin-left:22px"><i>Bài giải</i></div><div class="plines">${'<div></div>'.repeat(q.work)}</div>`;
   return h + '</div>';
@@ -3397,6 +3419,156 @@ const makeCommaSet = (n = 6) => sample(COMMA_BANK, n).map(commaQ);
 const makeGachSet = (n = 8) => [...sample(GACH_BANK.dd, n - 3).map(s => gachQ('dd', s)), ...sample(GACH_BANK.hd, 2).map(s => gachQ('hd', s)), gachQ('sv')];
 
 /* =====================================================================
+   ĐỀ CƯƠNG TIẾNG VIỆT CUỐI KÌ I – ôn trọng tâm theo đề cương của lớp
+   4 chuyên đề: (1) Từ chỉ sự vật – hoạt động – đặc điểm  (2) Mẫu câu
+   (3) Dấu câu  (4) Mở rộng vốn từ: đồ dùng học tập, gia đình, bạn bè
+   + Đề ôn theo cấu trúc đề cương (10 câu – 10 điểm). Nội dung do app biên soạn.
+   ===================================================================== */
+const DC_KT = {
+  tuloai: {t: 'Từ ngữ chỉ sự vật – hoạt động – đặc điểm', rows: [
+    ['Từ chỉ <b>sự vật</b>', 'Gọi tên <b>người, con vật, đồ vật, cây cối</b> và bộ phận của chúng; cả <b>hiện tượng tự nhiên, thời tiết, thời gian</b>. Hỏi: <i>Ai? Cái gì? Con gì?</i>', 'bác sĩ, mái tóc, con hổ, rễ cây, cái nồi, dòng sông, cơn gió, mùa thu'],
+    ['Từ chỉ <b>hoạt động</b>', 'Chỉ <b>cử động, việc làm</b> của người, con vật. Hỏi: <i>… làm gì?</i>', 'ăn, chạy, nhảy, bơi, hát, quét nhà, tưới cây'],
+    ['Từ chỉ <b>đặc điểm</b>', 'Chỉ nét riêng về <b>hình dáng, màu sắc, tính nết, mùi vị</b>… Hỏi: <i>… thế nào?</i>', 'to, nhỏ, xanh biếc, ngoan ngoãn, chua, ngọt, non, già']]},
+  maucau: {t: 'Các mẫu câu', rows: [
+    ['Câu <b>giới thiệu</b>', 'Giới thiệu một người, con vật, đồ vật… Thường có từ <b>“là”</b> (Ai/Cái gì <b>là gì</b>?).', 'Bạn Hà là học sinh lớp 2.'],
+    ['Câu <b>nêu hoạt động</b>', 'Kể về việc làm, hoạt động của người, con vật (Ai <b>làm gì</b>?).', 'Mẹ em đang nấu cơm.'],
+    ['Câu <b>nêu đặc điểm</b>', 'Tả đặc điểm của người, vật (Ai/Cái gì <b>thế nào</b>?).', 'Con mèo rất dễ thương.']]},
+  daucau: {t: 'Dấu chấm, dấu phẩy, dấu chấm hỏi, dấu chấm than', rows: [
+    ['Dấu chấm <b>(.)</b>', 'Đặt ở cuối câu kể. Chữ đầu câu sau dấu chấm phải <b>viết hoa</b>.', 'Em là học sinh lớp 2.'],
+    ['Dấu phẩy <b>(,)</b>', 'Ngăn cách các từ ngữ <b>cùng loại</b> đứng liền nhau. Trước chữ <b>“và”</b> không đặt dấu phẩy.', 'Thước kẻ, bút chì, bút mực là đồ dùng học tập của em.'],
+    ['Dấu chấm than <b>(!)</b>', 'Cuối câu <b>bộc lộ cảm xúc</b> (vui, ngạc nhiên, khen…). Hay có: <i>ôi, chao ôi, trời ơi, quá, lắm</i>.', 'Hôm nay, mình vui quá!'],
+    ['Dấu chấm hỏi <b>(?)</b>', 'Cuối <b>câu hỏi</b>. Hay có: <i>ai, cái gì, vì sao, ở đâu, khi nào, chưa, không</i>.', 'Cậu đi học lúc mấy giờ?']]},
+  vontu: {t: 'Mở rộng vốn từ: đồ dùng học tập, tình cảm gia đình, tình cảm bạn bè', rows: [
+    ['Đồ dùng học tập', 'Đồ để <b>viết, vẽ</b> (bút mực, bút chì, bút màu) · để <b>đọc, ghi chép</b> (sách, vở) · để <b>đựng</b> (cặp sách, hộp bút) · để <b>đo, kẻ, xoá</b> (thước kẻ, cục tẩy).', 'Thước kẻ dùng để kẻ đoạn thẳng, đo độ dài.'],
+    ['Tình cảm gia đình', 'yêu thương, chăm sóc, quan tâm, giúp đỡ, kính trọng, hiếu thảo, đùm bọc, nhường nhịn, hoà thuận…', 'Anh chị em trong nhà luôn hoà thuận.'],
+    ['Tình cảm bạn bè', 'thân thiết, đoàn kết, yêu quý, chia sẻ, giúp đỡ, thân thiện, hoà đồng… (trái nghĩa: ích kỉ, đố kị, xa lạ)', 'Chúng em luôn giúp đỡ nhau trong học tập.']]}
+};
+function ktHTML(k) { const K = DC_KT[k]; return `<h3 style="margin-top:0">📖 Kiến thức cần nhớ: ${esc(K.t)}</h3><table class="kt-table"><tr><th>Nội dung</th><th>Ghi nhớ</th><th>Ví dụ</th></tr>${K.rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td><i>${esc(r[2])}</i></td></tr>`).join('')}</table>`; }
+
+/* ---------- 1. TỪ CHỈ SỰ VẬT – HOẠT ĐỘNG – ĐẶC ĐIỂM ---------- */
+const DC_W = {
+  sv: ['bác sĩ', 'công nhân', 'mái tóc', 'đôi tai', 'con hổ', 'móng vuốt', 'cây na', 'rễ cây', 'cái nồi', 'quần áo', 'dòng sông', 'ngọn núi', 'mùa thu', 'cơn gió', 'hạt mưa', 'bàn là', 'bãi cỏ', 'cành cây', 'hộp bánh', 'bức tranh', 'cánh tủ', 'ghế đá', 'tàu thủy', 'bánh bao', 'mặt trời', 'anh trai', 'bông hồng', 'lớp trưởng', 'quyển vở', 'sân trường', 'chiếc lá', 'cây cau'],
+  hd: ['ăn', 'chạy', 'nhảy', 'bơi', 'hát', 'đạp xe', 'may vá', 'nhổ cỏ', 'ngắm nhìn', 'quét dọn', 'sửa chữa', 'múa hát', 'làm bài', 'dỗ dành', 'đọc sách', 'tưới cây', 'nấu cơm', 'gấp quần áo', 'vẽ tranh', 'đá bóng', 'nhảy dây', 'lắng nghe', 'reo hò', 'trồng cây', 'rửa bát', 'viết bài'],
+  dd: ['xanh biếc', 'đỏ thắm', 'ngoan ngoãn', 'hiền lành', 'chua', 'ngọt', 'cay', 'mặn', 'non', 'già', 'vui vẻ', 'chăm chỉ', 'mát mẻ', 'chậm chạp', 'mũm mĩm', 'nhanh nhẹn', 'xanh thẳm', 'mượt mà', 'tươi tắn', 'thơm ngát', 'trắng muốt', 'ấm áp', 'cao vút', 'dịu dàng', 'lạnh buốt', 'rực rỡ']
+};
+const CAT3 = ['Từ ngữ chỉ sự vật', 'Từ ngữ chỉ hoạt động', 'Từ ngữ chỉ đặc điểm'], CAT3S = ['Sự vật', 'Hoạt động', 'Đặc điểm'], K3 = ['sv', 'hd', 'dd'];
+const _ = s => s.replace(/ /g, '_');
+function dcKhoanhQ(k) {
+  k = k || pick(K3); const o = K3.filter(x => x !== k), n = R(3, 4);
+  const ws = shuffle([...sample(DC_W[k], n).map(w => '*' + _(w)), ...sample(DC_W[o[0]], R(2, 3)).map(_), ...sample(DC_W[o[1]], R(2, 3)).map(_)]);
+  return Q({sk: 'tuloai', type: 'tapw', q: `Khoanh vào (bấm chọn) các <b>từ ngữ chỉ ${LOAITU[k]}</b>:`, src: ws.join(', '), explain: {sv: '📌 Từ chỉ sự vật gọi tên người, con vật, đồ vật, cây cối, hiện tượng…', hd: '📌 Từ chỉ hoạt động trả lời câu hỏi “làm gì?”.', dd: '📌 Từ chỉ đặc điểm trả lời câu hỏi “thế nào?”.'}[k]});
+}
+const DC_DOAN = {dd: ['Mùa_thu, bầu_trời *cao và *trong_xanh. Những chùm hoa_sữa *thơm_nồng. Gió thổi *mát_rượi.', 'Chú mèo Mướp có bộ_lông *mềm_mượt, đôi mắt *tròn_xoe. Mèo rất *lười nhưng bắt chuột rất *giỏi.', 'Vườn cam nhà ông *rộng. Những quả cam *chín_vàng, ăn rất *ngọt.', 'Mùa_xuân, cành cây đầy lá *non *xanh_mướt. Hoa_bưởi toả hương *thơm_ngát. Trời *ấm_áp.'],
+  hd: ['Sáng_sớm, bà *quét sân, mẹ *nấu cơm, còn em *tưới cây.', 'Trên cành, chim_sâu *nhảy_nhót, *bắt sâu cho lá.', 'Giờ ra_chơi, các bạn *đá_cầu, *nhảy_dây và *kéo_co.', 'Khi em_bé *khóc, anh *dỗ_dành. Khi em_bé *ngã, anh *nâng em dậy.']};
+const dcGachDoanQ = k => { k = k || pick(['dd', 'hd']); return gachQ(k, pick([...DC_DOAN[k], ...GACH_BANK[k]])); };
+function dcTenNhomQ() {
+  const k = pick(K3), ws = sample(DC_W[k], 5);
+  return Q({sk: 'tuloai', type: 'choice', q: `Nhóm từ: <i>${ws.join(', ')}</i> là nhóm từ ngữ chỉ gì?`, opts: ['sự vật', 'hoạt động', 'đặc điểm'], ans: LOAITU[k], explain: `Các từ này đều ${{sv: 'gọi tên người, vật, hiện tượng', hd: 'chỉ việc làm, cử động (làm gì?)', dd: 'chỉ đặc điểm (thế nào?)'}[k]}.`});
+}
+function dcSortTuQ(n = 2, src) {
+  const items = src || shuffle(K3.flatMap((k, j) => sample(DC_W[k], n).map(w => [w, j])));
+  return Q({sk: 'tuloai', type: 'sort', q: 'Xếp các từ ngữ sau vào nhóm thích hợp (bấm chọn nhóm cho từng từ):', items, cats: CAT3, short: CAT3S, explain: '📌 Sự vật: tên gọi · Hoạt động: làm gì? · Đặc điểm: thế nào?'});
+}
+const DC_LAC = [['hoạt động học tập', ['học bài', 'nghe giảng', 'giải bài tập', 'đọc bài', 'viết bài'], ['kéo co', 'nhảy dây', 'đá cầu']],
+  ['hoạt động vui chơi', ['đá cầu', 'nhảy dây', 'kéo co', 'đá bóng', 'trốn tìm'], ['viết bài', 'giải toán', 'nghe giảng']],
+  ['từ chỉ màu sắc', ['xanh lá', 'đỏ thắm', 'vàng tươi', 'tím biếc', 'trắng muốt'], ['thơm ngát', 'chạy nhảy', 'cao vút']],
+  ['đồ dùng học tập', ['bút chì', 'thước kẻ', 'cục tẩy', 'quyển vở', 'hộp bút'], ['bát đũa', 'cái nồi', 'quả bóng']],
+  ['con vật nuôi trong nhà', ['con mèo', 'con chó', 'con gà', 'con lợn', 'con vịt'], ['con hổ', 'con voi', 'con sư tử']],
+  ['từ chỉ tính nết', ['ngoan ngoãn', 'chăm chỉ', 'hiền lành', 'thật thà', 'lễ phép'], ['đỏ thắm', 'cao lớn', 'ngọt lịm']],
+  ['việc nhà', ['quét nhà', 'nấu cơm', 'rửa bát', 'gấp quần áo', 'lau bàn'], ['đá bóng', 'xem hoạt hình', 'đi bơi']],
+  ['từ chỉ mùi vị', ['chua', 'cay', 'mặn', 'ngọt', 'đắng'], ['xanh lam', 'tròn xoe', 'nhanh nhẹn']]];
+function dcLacQ() {
+  const g = pick(DC_LAC), odd = pick(g[2]);
+  return Q({sk: 'tuloai', type: 'tapw', q: `Gạch chân từ ngữ <b>không cùng nhóm</b> với các từ còn lại (nhóm: ${g[0]}):`, src: shuffle([...sample(g[1], 4).map(_), '*' + _(odd)]).join(', '), explain: `“${odd}” không phải ${g[0]}.`});
+}
+const DC_DIEN = {dd: [['Nụ cười của Minh thật {0}.', 'tươi tắn', ['đá cầu', 'quét nhà']], ['Những bông hoa trong vườn nở {0}.', 'rực rỡ', ['ngoan ngoãn', 'đọc sách']], ['Chiếc ô tô của chú Ba còn {0}.', 'mới tinh', ['hiền lành', 'reo hò']], ['Bầu trời mùa thu {0}.', 'trong xanh', ['nhảy dây', 'tưới cây']], ['Quả chanh này {0} quá!', 'chua', ['chạy nhảy', 'chăm chỉ']], ['Chú voi con có thân hình {0}.', 'to lớn', ['nấu cơm', 'lễ phép']]],
+  hd: [['Minh và Phương đang {0} dưới sân trường.', 'đá cầu', ['xanh biếc', 'mũm mĩm']], ['Cô giáo đang {0} trên lớp.', 'giảng bài', ['hiền lành', 'cao vút']], ['Trong rừng, con hổ đang {0}.', 'rình mồi', ['vàng óng', 'nhỏ xíu']], ['Bà em đang {0} cho đàn gà.', 'rắc thóc', ['tươi tốt', 'ngọt lịm']], ['Các bạn nhỏ {0} quanh đống lửa trại.', 'múa hát', ['ấm áp', 'rực rỡ']]]};
+function dcDienQ(k) {
+  k = k || pick(['dd', 'hd']); const [s, a, w] = pick(DC_DIEN[k]);
+  return Q({sk: 'tuloai', type: 'choice', q: `Chọn từ ngữ chỉ <b>${LOAITU[k]}</b> thích hợp: ${s.replace('{0}', '<span class="pb">?</span>')}`, opts: shuffle([a, ...w]), ans: a, explain: s.replace('{0}', `<b>${a}</b>`)});
+}
+const makeDcTuLoai = (n = 10) => shuffle([dcKhoanhQ('sv'), dcKhoanhQ(pick(['hd', 'dd'])), dcGachDoanQ('dd'), dcGachDoanQ('hd'), dcTenNhomQ(), dcTenNhomQ(), dcSortTuQ(), dcLacQ(), dcLacQ(), dcDienQ('dd'), dcDienQ('hd')]).slice(0, n);
+
+/* ---------- 2. MẪU CÂU ---------- */
+const MC_CAT = ['Câu giới thiệu', 'Câu nêu hoạt động', 'Câu nêu đặc điểm'], MC_K = ['gt', 'hd', 'dd'];
+const MC_BANK = {
+  gt: ['Bạn Hà là học sinh lớp 2.', 'Búp bê là đồ chơi em yêu thích nhất.', 'Ô tô là phương tiện giao thông đường bộ.', 'Hà Nội là thủ đô của Việt Nam.', 'Thuyền là phương tiện giao thông đường thủy.', 'Mẹ em là cô giáo.', 'Con trâu là bạn của nhà nông.', 'Sách là người bạn tốt của em.', 'Bạn Minh là lớp trưởng lớp em.'],
+  hd: ['Mẹ em đang nấu cơm.', 'Các bạn học sinh đang chơi đá cầu ngoài sân.', 'Con cáo nấp sau lùm cây để rình mồi.', 'Cả lớp chăm chú nghe cô giáo giảng bài.', 'Bạn Hương đang giải một bài toán khó.', 'Chú chim sâu bắt sâu cho cây.', 'Ông em tưới nước cho vườn rau.', 'Cả nhà em cùng đi chơi công viên.'],
+  dd: ['Con hổ rất hung dữ.', 'Cái quạt nhà em rất mới và bền.', 'Cánh hoa giấy mỏng manh và rực rỡ.', 'Con voi có cái tai to và cái vòi dài.', 'Bầu trời hôm nay trong xanh.', 'Mái tóc của bà bạc trắng.', 'Chúng em luôn chăm chỉ trong học tập.', 'Chú mèo nhà em rất lười.']};
+function mcKieuQ() { const k = pick(MC_K), s = pick(MC_BANK[k]); return Q({sk: 'kieucau', type: 'choice', q: `Câu “<i>${esc(s)}</i>” thuộc mẫu câu nào?`, opts: MC_CAT, ans: MC_CAT[MC_K.indexOf(k)], explain: {gt: 'Câu có “là” để giới thiệu → câu giới thiệu.', hd: 'Câu kể việc làm (làm gì?) → câu nêu hoạt động.', dd: 'Câu tả đặc điểm (thế nào?) → câu nêu đặc điểm.'}[k]}); }
+function mcNoiQ(n = 1) { const items = shuffle(MC_K.flatMap((k, j) => sample(MC_BANK[k], n).map(s => [s, j]))); return Q({sk: 'kieucau', type: 'sort', q: 'Nối mỗi câu với mẫu câu phù hợp (bấm chọn mẫu câu cho từng câu):', items, cats: MC_CAT, short: ['Giới thiệu', 'Hoạt động', 'Đặc điểm'], explain: '📌 Giới thiệu: … là gì? · Hoạt động: … làm gì? · Đặc điểm: … thế nào?'}); }
+const MC_XEP = [['Bộ lông / của con mèo nhà em / mượt mà', 'Bộ lông của con mèo nhà em mượt mà.'], ['Ông nội em / có / bộ râu / bạc trắng', 'Ông nội em có bộ râu bạc trắng.'], ['Đôi mắt / của bé Na / đen láy', 'Đôi mắt của bé Na đen láy.'],
+  ['Bầu trời / mùa thu / trong xanh', 'Bầu trời mùa thu trong xanh.'], ['Chú chó Lu / rất / trung thành', 'Chú chó Lu rất trung thành.'], ['Em / là / học sinh lớp 2', 'Em là học sinh lớp 2.'], ['Bố em / đang / sửa xe đạp', 'Bố em đang sửa xe đạp.'], ['Cây cau / nhà bà / cao vút', 'Cây cau nhà bà cao vút.']];
+function mcXepQ() { const [t, s] = pick(MC_XEP), tiles = t.split(' / '); let sh; do sh = shuffle(tiles); while (sh.join() === tiles.join()); return Q({sk: 'kieucau', type: 'order', q: 'Sắp xếp các từ ngữ thành câu đúng (bấm lần lượt). Khi viết nhớ: <b>đầu câu viết hoa, cuối câu có dấu chấm</b>.', tiles: sh, ans: s, explain: `Câu đúng: <b>${esc(s)}</b>`}); }
+const MC_VT = [['Câu nêu hoạt động', 'Anh trai em', 'Anh trai em đang đọc sách.'], ['Câu giới thiệu', 'Trong gia đình, mẹ', 'Trong gia đình, mẹ là người dậy sớm nhất.'], ['Câu nêu đặc điểm', 'Chiếc bút mực', 'Chiếc bút mực của em mới và đẹp.'],
+  ['Câu nêu hoạt động', 'Con thỏ', 'Con thỏ đang gặm củ cà rốt.'], ['Câu nêu đặc điểm', 'Mẹ em', 'Mẹ em rất hiền và đảm đang.'], ['Câu giới thiệu', 'Bút mực', 'Bút mực là đồ dùng học tập của em.'], ['Câu giới thiệu', 'Bạn Lan', 'Bạn Lan là bạn thân của em.'], ['Câu nêu đặc điểm', 'Cây phượng', 'Cây phượng ở sân trường rất cao.'], ['Câu nêu hoạt động', 'Chú gà trống', 'Chú gà trống gáy vang mỗi sáng.']];
+const mcVietTiepQ = () => { const [m, d, v] = pick(MC_VT); return Q({sk: 'kieucau', type: 'write', q: `Viết tiếp để tạo thành <b>${m.toLowerCase()}</b>: ${esc(d)} ……`, lines: 1, keyText: 'Ví dụ: ' + v}); };
+const mcDatCauQ = () => { const k = pick(MC_K), v = {gt: 'Mẹ em là bác sĩ.', hd: 'Em giúp bà tưới cây.', dd: 'Chiếc cặp của em rất đẹp.'}; return Q({sk: 'kieucau', type: 'write', q: `Đặt một <b>${MC_CAT[MC_K.indexOf(k)].toLowerCase()}</b>:`, lines: 1, keyText: 'Ví dụ: ' + v[k]}); };
+const makeDcMauCau = (n = 10) => [mcKieuQ(), mcKieuQ(), mcKieuQ(), mcNoiQ(1), mcNoiQ(2), mcXepQ(), mcXepQ(), mcVietTiepQ(), mcVietTiepQ(), mcDatCauQ()].slice(0, n);
+
+/* ---------- 3. DẤU CÂU ---------- */
+const DAU_TH = [['Thể hiện sự vui mừng khi được bố tặng chiếc xe đạp mới.', 'Ôi, chiếc xe đạp đẹp quá bố ạ', '!'], ['Hỏi mẹ xem mấy giờ cả nhà về quê.', 'Mẹ ơi, mấy giờ cả nhà mình về quê ạ', '?'], ['Khen bức tranh bạn vẽ rất đẹp.', 'Bức tranh của cậu đẹp quá', '!'],
+  ['Kể cho bạn nghe việc em làm hôm qua.', 'Hôm qua, tớ giúp mẹ nhặt rau', '.'], ['Hỏi bạn đã làm xong bài tập chưa.', 'Cậu đã làm xong bài tập chưa', '?'], ['Ngạc nhiên khi thấy cầu vồng sau cơn mưa.', 'Trời ơi, cầu vồng đẹp lắm', '!']];
+function dauTHQ() {
+  const [t, s, m] = pick(DAU_TH), a = s + m, wrong = ['.', '?', '!'].filter(x => x !== m), o = shuffle([a, s + wrong[0], s + wrong[1]]);
+  return Q({sk: 'daucau', type: 'choice', q: `<i>${esc(t)}</i><br>Chọn câu đặt dấu câu phù hợp:`, opts: o, ans: a, explain: {'.': 'Câu kể bình thường → dấu chấm.', '?': 'Câu hỏi → dấu chấm hỏi.', '!': 'Câu bộc lộ cảm xúc → dấu chấm than.'}[m]});
+}
+const DAU_CUOI = [['Bạn có thích đọc truyện không', '?'], ['Trên cành cây, chim hót líu lo', '.'], ['Ôi, bông hoa này thơm quá', '!'], ['Lan là cô bé chăm chỉ', '.'], ['Khi nào lớp mình đi tham quan', '?'], ['Chao ôi, biển rộng mênh mông quá', '!'], ['Bạn nhỏ đã làm gì để giúp bà', '?'], ['Em rất yêu ông bà của mình', '.'], ['Cậu để quên mũ ở đâu thế', '?'], ['Trời ơi, chú mèo đáng yêu quá', '!'], ['Mẹ đang tưới rau ngoài vườn', '.'], ['Vì sao lá cây lại có màu xanh', '?']];
+function dauCuoiQ(n = 4) {
+  const items = sample(DAU_CUOI, n), lab = 'abcdef';
+  return Q({sk: 'daucau', type: 'pick', box: 1, q: 'Chọn <b>dấu chấm (.)</b>, <b>dấu chấm hỏi (?)</b> hoặc <b>dấu chấm than (!)</b> cho cuối mỗi câu:', src: items.map(([s, m], i) => `${lab[i]}) ${s} {${['.', '?', '!'].map(x => (x === m ? '*' : '') + x).join('|')}}`).join(' ¶ '), explain: '📌 Câu hỏi → ? · Câu bộc lộ cảm xúc (ôi, quá, lắm…) → ! · Câu kể → .'});
+}
+const DAU_DOAN = ['Chú chim sáo đậu trên cành cây {*.|,} Nó có bộ lông đen nhánh {.|*,} cái mỏ vàng tươi {.|*,} đôi chân nhỏ xíu {*.|,} Sáng nào, sáo cũng hót vang cả khu vườn.',
+  'Mùa xuân đã về {*.|,} Cây đào trước ngõ nở hoa hồng thắm {.|*,} cây mai bên hiên nở hoa vàng rực {*.|,} Từng đàn chim én bay lượn trên bầu trời.',
+  'Bé Lan có một con búp bê {*.|,} Búp bê có mái tóc vàng óng {.|*,} đôi mắt xanh biếc {.|*,} chiếc váy hồng xinh xắn {*.|,} Lan rất quý búp bê của mình.',
+  'Chiều nay, bố đưa em ra bờ sông {*.|,} Mặt nước lấp lánh {.|*,} trong veo {*.|,} Những chiếc thuyền nhỏ đang trôi chầm chậm.'];
+const dauDoanQ = () => Q({sk: 'daucau', type: 'pick', box: 1, q: 'Điền <b>dấu chấm</b> hoặc <b>dấu phẩy</b> vào ô trống thích hợp:', src: pick(DAU_DOAN), explain: '📌 Hết một câu → dấu chấm (chữ sau viết hoa). Các từ ngữ cùng loại đứng liền nhau → dấu phẩy.'});
+const DAU_CHIA = ['em rất thích chú chó Vàng nhà ông nội| bộ lông của nó vàng óng như tơ| mỗi lần em về, nó lại vẫy đuôi mừng rỡ.', 'sân trường em rất rộng| giữa sân có cây bàng cổ thụ| giờ ra chơi, chúng em thường ngồi dưới gốc bàng đọc truyện.', 'mùa hè đã đến| hoa phượng nở đỏ rực trên cành| tiếng ve kêu râm ran suốt buổi trưa.', 'nhà bà ngoại có một khu vườn nhỏ| trong vườn có rất nhiều cây ăn quả| mùa hè, em được ăn những quả xoài chín vàng.'];
+const dauChiaQ = () => { const s = pick(DAU_CHIA), src = s.replace(/^./, c => c.toUpperCase()); return Q({sk: 'daucau', type: 'comma', mark: '.', q: 'Điền <b>dấu chấm</b> vào chỗ thích hợp để chia đoạn văn thành <b>ba câu</b> (khi chép lại nhớ viết hoa chữ đầu câu):', src, explain: '📌 Mỗi câu nói trọn một ý. Hết ý thì đặt dấu chấm.'}); };
+const DAU_PHAY2 = ['Voi| hươu| khỉ và ngựa vằn sống trong vườn thú.', 'Minh rất thích chơi cờ vua| đá bóng| bơi lội.', 'Ở trường, em được học vẽ| hát| múa và đọc thơ.', 'Chim sẻ| chim sâu hót vang cả khu vườn.', 'Tết đến, mẹ mua bánh chưng| giò lụa| mứt sen biếu ông bà.', 'Bạn Hà học giỏi| hát hay nên được cả lớp quý mến.'];
+const dauPhayQ = () => commaQ(sample([...DAU_PHAY2, ...COMMA_BANK], 2).map((x, i) => `#${'ab'[i]}) ${x}`).join(' ¶ '));
+const dauDatCauQ = () => { const k = pick(['?', '!']); return Q({sk: 'daucau', type: 'write', q: `Đặt một câu có sử dụng <b>${k === '?' ? 'dấu chấm hỏi' : 'dấu chấm than'}</b>:`, lines: 1, keyText: 'Ví dụ: ' + (k === '?' ? 'Bạn đã ăn sáng chưa?' : 'Ôi, bông hoa đẹp quá!')}); };
+const makeDcDauCau = (n = 10) => [dauTHQ(), dauTHQ(), dauCuoiQ(4), dauCuoiQ(3), dauDoanQ(), dauChiaQ(), dauPhayQ(), dauPhayQ(), dauDatCauQ(), dauTHQ()].slice(0, n);
+
+/* ---------- 4. MỞ RỘNG VỐN TỪ ---------- */
+const DDHT = ['bút chì', 'thước kẻ', 'cục tẩy', 'cặp sách', 'quyển vở', 'hộp bút màu', 'bút mực', 'hộp bút'];
+const DO_DO = [['Tôi dài thẳng tắp, có vạch có số, giúp bạn kẻ và đo.', 'thước kẻ'], ['Tôi bé xíu, mềm mềm; chữ chì viết sai, tôi xoá đi ngay.', 'cục tẩy'], ['Ngày ngày đeo trên vai bạn, bụng chứa đầy sách vở, bút thước.', 'cặp sách'],
+  ['Ruột tôi đen, thân bằng gỗ; viết càng nhiều, tôi càng ngắn đi.', 'bút chì'], ['Tôi có nhiều trang giấy kẻ ô li để bạn viết bài mỗi ngày.', 'quyển vở'], ['Hộp nhỏ xinh có nhiều bạn màu sắc, giúp bé tô tranh.', 'hộp bút màu'], ['Ruột tôi chứa mực, nét chữ đều đẹp nhờ ngòi của tôi.', 'bút mực'], ['Tôi là ngôi nhà nhỏ của bút chì, bút mực và thước kẻ.', 'hộp bút']];
+function vtDoQ() { const [d, a] = pick(DO_DO); return Q({sk: 'vontu', type: 'choice', q: `🧩 Đố em: <i>${esc(d)}</i> Là cái gì?`, opts: shuffle([a, ...sample(DDHT.filter(x => x !== a), 2)]), ans: a, explain: `Đó là <b>${a}</b>.`}); }
+const VT_DOAN = 'Năm_học mới, bố mua cho em một *chiếc_cặp màu xanh, năm *quyển_vở và một *hộp_bút. Trong *hộp_bút có *bút_mực, *bút_chì, *thước_kẻ và *cục_tẩy. Em rất quý những đồ_dùng ấy.';
+const vtGachDDQ = () => Q({sk: 'vontu', type: 'tapw', q: 'Gạch chân các <b>từ chỉ đồ dùng học tập</b> trong đoạn văn:', src: VT_DOAN, explain: '📌 Đồ dùng học tập: cặp, vở, bút, thước, tẩy, hộp bút…'});
+const vtSortDDQ = () => Q({sk: 'vontu', type: 'sort', q: 'Xếp các đồ dùng học tập vào đúng nhóm:', items: shuffle([['bút mực', 0], ['bút chì', 0], ['bút màu', 0], ['quyển vở', 1], ['sách giáo khoa', 1], ['cặp sách', 2], ['hộp bút', 2]]), cats: ['Để viết, vẽ', 'Để đọc, ghi chép', 'Để đựng'], explain: 'Bút để viết, vẽ · sách vở để đọc, ghi chép · cặp, hộp bút để đựng.'});
+const VT_CD = [['Bút mực', 'viết bài'], ['Thước kẻ', 'kẻ đoạn thẳng, đo độ dài'], ['Cục tẩy', 'xoá nét chì viết sai'], ['Cặp sách', 'đựng sách vở, đồ dùng học tập'], ['Bút màu', 'tô màu tranh'], ['Quyển vở', 'ghi chép, viết bài']];
+function vtCongDungQ() { const [d, a] = pick(VT_CD); return Q({sk: 'vontu', type: 'choice', q: `<b>${d}</b> dùng để làm gì?`, opts: shuffle([a, ...sample(VT_CD.filter(x => x[0] !== d).map(x => x[1]), 2)]), ans: a, explain: `${d} dùng để ${a}.`}); }
+const VT_GD = {good: ['yêu thương', 'chăm sóc', 'giúp đỡ', 'kính yêu', 'quan tâm', 'hiếu thảo', 'đùm bọc', 'nhường nhịn', 'kính trọng', 'hoà thuận'], bad: ['bàn ghế', 'ông bà', 'cặp sách', 'đá bóng', 'học tập', 'vui chơi', 'ti vi', 'chạy nhảy']};
+const VT_BB = {good: ['thân thiết', 'đoàn kết', 'yêu quý', 'chia sẻ', 'giúp đỡ', 'thân thiện', 'hoà đồng', 'nhường nhịn', 'quý mến'], bad: ['xa lạ', 'ích kỉ', 'đố kị', 'ganh tị', 'cãi nhau', 'bắt nạt']};
+function vtChonQ(kind) {
+  kind = kind || pick(['gd', 'bb']); const B = kind === 'gd' ? VT_GD : VT_BB;
+  return Q({sk: 'vontu', type: 'tapw', q: kind === 'gd' ? 'Gạch chân các từ ngữ <b>thể hiện tình cảm gia đình</b>:' : 'Gạch chân các từ ngữ <b>thể hiện tình cảm tốt đẹp bạn bè dành cho nhau</b>:', src: shuffle([...sample(B.good, R(4, 5)).map(w => '*' + _(w)), ...sample(B.bad, R(3, 4)).map(_)]).join(', '), explain: kind === 'gd' ? '📌 Tình cảm gia đình: yêu thương, chăm sóc, kính trọng, hiếu thảo…' : '📌 Bạn tốt: thân thiết, đoàn kết, chia sẻ, giúp đỡ… (ích kỉ, đố kị là tính xấu).'});
+}
+const VT_DIEN = [['Mẹ thức suốt đêm để {0} em khi em bị ốm.', 'chăm sóc', ['hoà thuận', 'lễ phép']], ['Anh chị em trong nhà sống {0}, không cãi nhau.', 'hoà thuận', ['chăm sóc', 'giúp đỡ']], ['Em {0} mẹ quét nhà, gấp quần áo.', 'giúp đỡ', ['hoà thuận', 'lễ phép']],
+  ['Gặp người lớn tuổi, em luôn {0} chào hỏi.', 'lễ phép', ['hoà thuận', 'chăm sóc']], ['Ông bà luôn {0}, chiều chuộng các cháu.', 'yêu thương', ['lễ phép', 'hoà thuận']],
+  ['Thấy bạn chưa hiểu bài, em giảng lại để {0} bạn.', 'giúp đỡ', ['đoàn kết', 'nhường nhịn']], ['Bạn bè cùng {0} đồ chơi và sách truyện với nhau.', 'chia sẻ', ['đoàn kết', 'giúp đỡ']], ['Cả lớp {0} một lòng nên đã thắng giải kéo co.', 'đoàn kết', ['chia sẻ', 'nhường nhịn']], ['Khi chơi cùng em nhỏ, em biết {0} em.', 'nhường nhịn', ['đoàn kết', 'chia sẻ']]];
+function vtDienQ() { const [s, a, w] = pick(VT_DIEN); return Q({sk: 'vontu', type: 'choice', q: `Chọn từ thích hợp điền vào chỗ trống: ${esc(s).replace('{0}', '<span class="pb">?</span>')}`, opts: shuffle([a, ...w]), ans: a, explain: esc(s).replace('{0}', `<b>${a}</b>`)}); }
+const vtTimQ = () => { const [t, m] = pick([['Tìm thêm 2–3 từ ngữ chỉ tình cảm bạn bè (như: yêu quý, …):', 'thân thiết, quý mến, gắn bó'], ['Tìm thêm 2–3 từ ngữ chỉ việc làm tốt với bạn (như: giúp đỡ, …):', 'chia sẻ, nhường nhịn, an ủi'], ['Tìm thêm 2–3 từ ngữ chỉ đặc điểm của người bạn tốt (như: thân thiện, …):', 'tốt bụng, hoà đồng, vui vẻ'], ['Tìm 3 từ ngữ nêu hoạt động ở trường mà em yêu thích:', 'đọc sách, vẽ tranh, đá cầu']]); return Q({sk: 'vontu', type: 'write', q: t, lines: 1, keyText: 'Ví dụ: ' + m}); };
+const makeDcVonTu = (n = 10) => [vtDoQ(), vtDoQ(), vtGachDDQ(), vtSortDDQ(), vtCongDungQ(), vtChonQ('gd'), vtChonQ('bb'), vtDienQ(), vtDienQ(), vtTimQ()].slice(0, n);
+
+/* ---------- ĐỀ ÔN THEO CẤU TRÚC ĐỀ CƯƠNG (10 điểm) ---------- */
+function makeTVDeCuong(p) {
+  p = p || pick(READS_CK1);
+  const rq = readQs(p), main = [...rq.slice(0, 2), rq[rq.length - 1]];
+  const kc = ltvcFromRead(p).find(q => q.sk === 'kieucau') || mcKieuQ();
+  const viet = Q({sk: 'dochieu', type: 'write', q: `Viết một câu nói về nhân vật (hoặc sự vật) em thích trong bài “${esc(p.t)}”:`, lines: 1, keyText: 'Ví dụ: ' + p.cau[2][0]});
+  const sortP = dcSortTuQ(2, shuffle(K3.flatMap((k, j) => sample(p[k], 2).map(w => [w, j]))));
+  const c7 = Math.random() < .5 ? vanQ() : mcXepQ();
+  const c10 = pick([() => vtChonQ(), dcLacQ, () => dcGachDoanQ('dd')])();
+  const P = [[main[0], 1], [main[1], 1], [main[2], 1], [kc, 1], [viet, .5], [sortP, 1.5], [c7, 1], [dauCuoiQ(3), 1], [dauPhayQ(), 1], [c10, 1]];
+  const qs = P.map(([q, pt]) => withPts(q, pt));
+  return {title: 'Đề ôn tập cuối học kì I – Tiếng Việt', headSub: 'Theo cấu trúc đề cương của lớp · thang điểm 10', subject: 'tv', passage: p,
+    sections: [{h: 'ĐỌC – HIỂU: Đọc thầm văn bản sau', html: passageBox(p)}, {h: '* Dựa vào bài đọc, khoanh vào đáp án đúng nhất hoặc làm theo yêu cầu', qs, passage: p}]};
+}
+
+/* =====================================================================
    GIAO DIỆN: ÔN THI CUỐI HỌC KÌ I
    ===================================================================== */
 const ON_PLAN = [
@@ -3578,6 +3750,32 @@ VIEWS.onthi = arg => {
   $('#dgp').onclick = () => printDoc({title: 'Phiếu luyện chính tả và dấu câu – ôn thi cuối kì I', subject: 'tv', key: true,
     sections: [{h: 'Bài 1. Điền vào chỗ chấm', qs: makeVanSet(4)}, {h: 'Bài 2. Đặt dấu phẩy vào chỗ thích hợp', qs: makeCommaSet(3)}, {h: 'Bài 3. Gạch chân từ ngữ theo yêu cầu', qs: makeGachSet(5)}, {h: 'Bài 4. Đặt câu', qs: sample(DATCAU_BANK, 2).map(datCauQ)}]});
 };
+/* ---- Ôn thi: Đề cương Tiếng Việt cuối kì I (4 chuyên đề + đề 10 điểm) ---- */
+const DC_CD = [['tuloai', '🔤', 'Từ chỉ sự vật – hoạt động – đặc điểm', 'Khoanh từ, gạch chân trong đoạn, xếp nhóm, từ lạc nhóm, chọn từ điền', () => makeDcTuLoai(10)],
+  ['maucau', '🗣️', 'Mẫu câu', 'Câu giới thiệu – nêu hoạt động – nêu đặc điểm: nhận biết, nối, sắp xếp thành câu, viết tiếp', () => makeDcMauCau(10)],
+  ['daucau', '✒️', 'Dấu câu (. , ? !)', 'Chọn câu theo tình huống, điền dấu cuối câu, dấu chấm/phẩy trong đoạn, chia đoạn thành câu', () => makeDcDauCau(10)],
+  ['vontu', '📚', 'Mở rộng vốn từ', 'Đồ dùng học tập (câu đố, công dụng), tình cảm gia đình, tình cảm bạn bè', () => makeDcVonTu(10)]];
+function runDcCD(k) { const c = DC_CD.find(x => x[0] === k); runQuiz(c[4](), {title: `Đề cương HK1 – ${c[2]}`, subject: 'tv', back: otBack, backLabel: 'Ôn thi', again: () => runDcCD(k), onDone: pct => { const o = OT(); o.best['dc_' + k] = Math.max(o.best['dc_' + k] || 0, pct); save(); }}); }
+function runDeCuong() {
+  const E = makeTVDeCuong(); const qs = attachPassage(E);
+  runQuiz(qs, {title: `Đề ôn theo đề cương: ${E.passage.t}`, subject: 'tv', points: true, back: otBack, backLabel: 'Ôn thi', again: runDeCuong, onDone: (pct, pts) => { const o = OT(); o.best.decuong = Math.max(o.best.decuong || 0, pts || 0); save(); }});
+}
+function printDcCD(k) { const c = DC_CD.find(x => x[0] === k); printDoc({title: `Ôn tập cuối học kì I – Tiếng Việt`, headSub: c[2], subject: 'tv', key: true, sections: [{h: 'I. KIẾN THỨC CẦN NHỚ', html: ktHTML(k).replace(/<h3[^>]*>.*?<\/h3>/, '')}, {h: 'II. BÀI TẬP', qs: c[4](), cols: 1}]}); }
+const _onthiDC = VIEWS.onthi;
+VIEWS.onthi = arg => {
+  _onthiDC(arg);
+  const o = OT(), anchor = [...$$('#view h2')].find(h => h.textContent.includes('phiếu cuối tuần')) || [...$$('#view h2')].find(h => h.textContent.includes('luyện theo từng phần')); if (!anchor) return;
+  anchor.insertAdjacentHTML('beforebegin', `<h2>📘 Đề cương Tiếng Việt cuối kì I – ôn trọng tâm</h2>
+   <div class="card sec dcde"><div class="row" style="align-items:center;gap:14px"><div style="font-size:2.4rem">📝</div><div style="flex:1;min-width:220px"><h3 style="margin:0">Đề ôn theo cấu trúc đề cương (10 câu – 10 điểm)</h3><div class="small muted">Đọc hiểu 3 câu · mẫu câu · viết câu về bài · xếp từ vào nhóm · chính tả/sắp xếp câu · dấu cuối câu · dấu phẩy · gạch chân từ. Mỗi lần một đề mới, chấm theo điểm như đề của lớp.</div>${o.best.decuong !== undefined ? `<div class="small">Điểm cao nhất: <b>${String(o.best.decuong).replace('.', ',')}/10</b></div>` : ''}</div>
+     <div class="row"><button class="btn tv" id="dcw">💻 Làm đề</button><button class="btn ghost" id="dcp">🖨️ In đề</button></div></div></div>
+   <div class="dcg sec">${DC_CD.map(c => `<div class="card"><h3>${c[1]} ${esc(c[2])}</h3><p class="small muted">${esc(c[3])}</p>${o.best['dc_' + c[0]] !== undefined ? `<div class="small">Kết quả tốt nhất: <b>${o.best['dc_' + c[0]]}%</b></div>` : ''}
+     <div class="row" style="margin-top:8px"><button class="btn ghost sm" data-dckt="${c[0]}">📖 Kiến thức cần nhớ</button><button class="btn tv sm" data-dcl="${c[0]}">💻 Luyện 10 câu</button><button class="btn ghost sm" data-dcpr="${c[0]}">🖨️ In phiếu</button></div></div>`).join('')}</div>`);
+  $('#dcw').onclick = runDeCuong;
+  $('#dcp').onclick = () => printDoc(Object.assign(makeTVDeCuong(), {key: true}));
+  $$('[data-dckt]').forEach(b => b.onclick = () => showModal(`<div style="text-align:left;max-height:70vh;overflow:auto">${ktHTML(b.dataset.dckt)}</div>`, 'Đã hiểu 👍'));
+  $$('[data-dcl]').forEach(b => b.onclick = () => runDcCD(b.dataset.dcl));
+  $$('[data-dcpr]').forEach(b => b.onclick = () => printDcCD(b.dataset.dcpr));
+};
 
 /* =====================================================================
    BÁO CÁO HỌC TẬP CHO BỐ MẸ – theo buổi học (ngày), tuần, tháng
@@ -3595,7 +3793,7 @@ const DOMAIN = {
     nca: ['Toán nâng cao, tư duy', ['nc_thuantien', 'nc_chuso', 'nc_tronchuc', 'nc_thanhphan', 'nc_thaydoi', 'nc_suyluan', 'nc_chuoi']],
     tk: ['Thống kê, xác suất', ['kiemdem', 'bieudo', 'khanang']]},
   tv: {dh: ['Đọc hiểu', ['dochieu']], ct: ['Chính tả, chữ cái, viết hoa', ['ct_quytac', 'ct_phanbiet', 'abc', 'viethoa']],
-    ltvc: ['Luyện từ và câu, dấu câu', ['tuloai', 'kieucau', 'daucau', 'trainghia', 'tungu']], nn: ['Nói và nghe', ['loinoi', 'nghechon']]},
+    ltvc: ['Luyện từ và câu, dấu câu', ['tuloai', 'kieucau', 'daucau', 'trainghia', 'tungu', 'vontu']], nn: ['Nói và nghe', ['loinoi', 'nghechon']]},
   ta: {nghe: ['Nghe', ['ta_listen', 'ta_listenSent']], tu: ['Từ vựng', ['ta_look', 'ta_meaning']], chu: ['Chữ cái, chính tả', ['ta_letter']], cau: ['Câu', ['ta_sentence']]}
 };
 const BOTRO = {
