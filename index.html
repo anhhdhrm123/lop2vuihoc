@@ -630,6 +630,68 @@ line.lndraw[stroke-dasharray="7 6"]{animation:none}
 .netstage .nf > span{pointer-events:none}
 @media(max-width:700px){.ddpick.mini{grid-template-columns:repeat(2,minmax(0,1fr))}.ddpick.mini .ddt{font-size:.8rem;padding:6px 8px}}
 .cutsvg{max-width:440px;margin:0 auto;background:#fbfcff;border:1px solid var(--line);border-radius:14px}
+
+/* 📦 gấp hình 3D */
+.fdstage{height:340px;display:flex;align-items:center;justify-content:center;perspective:1100px;overflow:hidden;background:linear-gradient(#eef6ff,#fff);border-radius:14px;border:1px solid var(--line);touch-action:none;cursor:grab}
+.fdscene{position:relative;transform-style:preserve-3d}
+.fdf,.fds{position:absolute;transform-style:preserve-3d;box-sizing:border-box}
+.fdf{border:2px solid #1f2a44;display:flex;align-items:center;justify-content:center}
+.fdbase{left:0;top:0}
+.fdt{border:none}.fdt svg{position:absolute;left:0;top:0;overflow:visible}
+.fds{border-top:2px solid #1f2a44;border-bottom:2px solid #1f2a44}.fds0{border-left:2px solid #1f2a44}
+.fdcap{border-radius:50%}
+.fdl{position:relative;color:#fff;font-weight:900;font-size:.85rem;text-shadow:0 1px 2px #0009;pointer-events:none;transition:opacity .3s;opacity:0;white-space:nowrap}
+.fdscene.flat .fdl{opacity:1}
+.fdctl{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.9rem}.fdctl input{flex:1;accent-color:#0891b2;height:30px}
+/* ✖️➗ nhân chia */
+.mstage{position:relative;width:100%;container-type:inline-size;background:linear-gradient(#fffdf5,#fff);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.mi{position:absolute;transform:translate(-50%,-50%);line-height:1;transition:left .55s cubic-bezier(.3,.8,.4,1),top .55s cubic-bezier(.3,.8,.4,1),opacity .35s,font-size .4s;pointer-events:none;z-index:3}
+.mplate{position:absolute;border-radius:50%;background:radial-gradient(#fff 55%,#e2e8f0);border:3px solid #cbd5e1;box-sizing:border-box}
+.mplate small,.mbag small{position:absolute;left:50%;bottom:-2px;transform:translate(-50%,100%);font-weight:800;color:#475569;font-size:max(10px,1.6cqw);white-space:nowrap}
+.mrow,.mcol{position:absolute;border-radius:12px;background:#f1f5f9;border:2px dashed #cbd5e1;box-sizing:border-box}
+.mrow small{position:absolute;left:-4px;top:50%;transform:translate(-100%,-50%);font-weight:800;color:#64748b;font-size:max(10px,1.6cqw)}
+.mcol small{position:absolute;top:-2px;left:50%;transform:translate(-50%,-100%);font-weight:800;color:#64748b;font-size:max(10px,1.6cqw)}
+.mrow.hl:nth-child(odd),.mcol.hl:nth-child(odd){background:#dbeafe;border-color:#60a5fa}.mrow.hl:nth-child(even),.mcol.hl:nth-child(even){background:#fef3c7;border-color:#f59e0b}
+.mbasket{position:absolute;font-size:6cqw;transform:translateX(-50%);opacity:.9}
+.mpile{position:absolute;border-radius:18px;background:#fef9c3;border:2px dashed #facc15}
+.mkid{position:absolute;transform:translate(-50%,-50%);text-align:center;line-height:1;transition:transform .2s;z-index:2}.mkid small{display:block;font-size:max(10px,1.5cqw);font-weight:800;color:#475569;margin-top:2px}
+.mkid.pop{transform:translate(-50%,-50%) scale(1.25)}
+.mbag{position:absolute;border-radius:14px 14px 28px 28px;background:#ede9fe;border:3px solid #c4b5fd;box-sizing:border-box;transition:background .3s}.mbag.on{background:#ddd6fe;border-color:#7c3aed}
+.ncsvg{width:100%;height:100%;display:block}
+.ncrow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;margin-top:10px}
+@media(max-width:700px){.ncrow{grid-template-columns:minmax(0,1fr)}}
+.ncsum{font-size:1.25rem;font-weight:800;display:flex;flex-wrap:wrap;gap:4px;align-items:center}.ncsum span{color:#cbd5e1;transition:color .3s}.ncsum span.on{color:#c2410c}.ncsum i{font-style:normal;color:#64748b}
+.nctab{display:grid;gap:3px;background:#f8fafc;border-radius:12px;padding:8px}.nctab-h{font-weight:900}
+.nctr{display:flex;justify-content:space-between;border:1px solid var(--line);background:#fff;border-radius:8px;padding:3px 10px;font:inherit;font-weight:700;color:#94a3b8;cursor:pointer}
+.nctr.past{color:var(--ink)}.nctr.cur{background:#fff3c4;border-color:#f59e0b;color:#7c2d12;font-size:1.08rem}
+/* 🧮 đặt tính */
+.dtwrap{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:760px){.dtwrap{grid-template-columns:minmax(0,1fr)}}
+.dtcol{display:flex;flex-direction:column;gap:8px}
+.dtstage{position:relative;width:100%;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.dthd{position:absolute;text-align:center;font-weight:900;color:#475569;font-size:.85rem}
+.dtvl{position:absolute;top:5%;bottom:2%;border-left:2px dashed #cbd5e1}
+.dtrow{position:absolute;left:0;right:0;border-top:1px solid #eef2f7}.dtrow span{position:absolute;left:6px;top:3px;font-size:.72rem;font-weight:800;color:#94a3b8}
+.dtrow.R{background:#f0fdf4}.dtrow.B span{color:#94a3b8}
+.bk{position:absolute;box-sizing:border-box;transition:left .6s ease,top .6s ease,opacity .5s,box-shadow .3s;z-index:2}
+.bk.u{background:#fbbf24;border:1.5px solid #92400e;border-radius:3px}
+.bk.r{background:repeating-linear-gradient(180deg,#60a5fa 0 8.5%,#1e3a8a 8.5% 10%);border:1.5px solid #1e3a8a;border-radius:3px}
+.bk.f{background:repeating-linear-gradient(180deg,transparent 0 9%,#065f46 9% 10%),repeating-linear-gradient(90deg,#34d399 0 9%,#065f46 9% 10%);border:1.5px solid #065f46;border-radius:3px}
+.bk.glow{box-shadow:0 0 0 3px #f43f5e,0 0 12px #f43f5e}.bk.gone{opacity:.28}
+.dtt{border-collapse:collapse;font-size:2.1rem;font-weight:900;font-family:ui-monospace,Menlo,Consolas,monospace;margin:0 auto}
+.dtt td{width:1.3em;height:1.25em;text-align:center;padding:0;border-radius:8px;transition:background .3s}
+.dtt td.cur{background:#fff3c4}.dtt .dtop{color:#64748b;width:.9em}
+.dtt .dtcar td{font-size:1rem;color:#e11d48;height:1em;vertical-align:bottom}
+.dtt .dtline td{height:4px;padding:0}.dtt .dtline td:not(:first-child){border-top:3px solid var(--ink)}
+.dtt .dtres td{color:#15803d}
+.dtw{background:#f8fafc;border-radius:14px;padding:8px 10px}.dtfin{text-align:center;font-size:1.2rem;margin-top:4px}
+.dtsel{font-size:1.2rem;font-weight:800;border-radius:8px;padding:4px}
+.dtsay{min-height:56px}
+/* 🎱 khả năng */
+.knsvg{max-width:420px;margin:0 auto}
+.kndot{display:inline-block;width:18px;height:18px;border-radius:50%;border:2px solid #1f2a44;vertical-align:middle}
+.kntally{display:flex;flex-wrap:wrap;gap:6px;min-height:24px}.kntally .kndot{width:24px;height:24px;animation:cntpop .4s}
+.btn.bad{background:var(--bad);color:#fff}
 </style>
 </head>
 <body>
@@ -4899,6 +4961,445 @@ DD.cut = box => {
 DD_TOOLS.splice(DD_TOOLS.findIndex(x => x[0] === 'solid'), 0, ['cut', '✂️', 'Cắt – ghép hình', 'Cắt hình vuông thành 2 hình tam giác, ghép thành hình mới']);
 const _toanDD3 = VIEWS.toan;
 VIEWS.toan = arg => { _toanDD3(arg); const L = TOAN_LESSON[UI.toanL]; if (!L || !/ghép|Ôn tập hình/.test(L.t)) return; const row = $('#view .ddlink'); if (row && !row.querySelector('[data-ddg="cut"]')) { row.insertAdjacentHTML('beforeend', `<button class="btn sm ddgo" data-ddg="cut">✂️ Cắt – ghép hình</button>`); row.querySelector('[data-ddg="cut"]').onclick = () => go('dodung', 'cut'); } };
+
+/* =====================================================================
+   📦 GẤP HÌNH 3D – hình trải phẳng ↔ khối (như sách gấp hình)
+   Lập phương · Hộp chữ nhật · Khối trụ (cuộn) · Hình chóp (mở rộng)
+   ===================================================================== */
+const FD = {
+  lp: {n: 'Khối lập phương', c: '#3b82f6', ext: false, info: 'Trải phẳng ra là <b>6 hình vuông</b> bằng nhau. Gấp lại: 4 hình vuông quây xung quanh, 1 hình làm đáy, 1 hình làm nắp.', say: 'Khối lập phương gấp từ 6 hình vuông bằng nhau'},
+  hop: {n: 'Khối hộp chữ nhật', c: '#f59e0b', ext: false, info: 'Trải phẳng ra là <b>6 hình chữ nhật</b>. Hai mặt đối diện thì bằng nhau.', say: 'Khối hộp chữ nhật gấp từ 6 hình chữ nhật'},
+  tru: {n: 'Khối trụ', c: '#22c55e', ext: false, info: 'Trải phẳng ra là <b>1 hình chữ nhật</b> và <b>2 hình tròn</b>. Cuộn hình chữ nhật lại thành <b>mặt cong</b>, 2 hình tròn đậy hai đầu làm <b>2 mặt đáy</b>.', say: 'Khối trụ gồm một hình chữ nhật cuộn tròn và hai hình tròn làm mặt đáy'},
+  chop: {n: 'Hình chóp (mở rộng)', c: '#a855f7', ext: true, info: 'Trải phẳng ra là <b>1 hình vuông</b> ở giữa và <b>4 hình tam giác</b>. Gấp 4 tam giác lên, các đỉnh <b>chụm lại ở một điểm</b> gọi là đỉnh chóp. <span class="muted">(Biết thêm – lớp 2 chưa học.)</span>', say: 'Hình chóp gồm một mặt đáy hình vuông và bốn mặt tam giác chụm lại ở đỉnh'}
+};
+const fdShade = (c, sh) => `background:linear-gradient(${sh < 1 ? `rgba(0,0,0,${(1 - sh).toFixed(2)})` : `rgba(255,255,255,${(sh - 1).toFixed(2)})`} 0 0),${c}`;
+function fdBuild(k) {
+  const c = FD[k].c, hinge = (ax, sg, mx, p0, p1) => `data-ax="${ax}" data-sg="${sg}" data-mx="${mx}" data-p0="${p0}" data-p1="${p1}"`;
+  const lab = t => `<span class="fdl">${t}</span>`;
+  if (k === 'lp' || k === 'hop') {
+    const [W, D, H] = k === 'lp' ? [76, 76, 76] : [116, 72, 54];
+    const face = (n, w, h, pos, org, hg, sh, inner = '') => `<div class="fdf" ${hg} style="width:${w}px;height:${h}px;${pos};transform-origin:${org};${fdShade(c, sh)}">${lab(n)}${inner}</div>`;
+    const lid = face(6, W, D, `left:0;top:${-D}px`, '50% 100%', hinge('X', -1, 90, .55, 1), 1.22);
+    return {W, D, z: H, body: `<div class="fdf fdbase" style="width:${W}px;height:${D}px;${fdShade(c, .72)}">${lab(1)}
+      ${face(2, W, H, `left:0;top:${D}px`, '50% 0', hinge('X', 1, 90, 0, .6), .95)}
+      ${face(3, W, H, `left:0;top:${-H}px`, '50% 100%', hinge('X', -1, 90, 0, .6), .84, lid)}
+      ${face(4, H, D, `left:${-H}px;top:0`, '100% 50%', hinge('Y', 1, 90, .1, .7), .9)}
+      ${face(5, H, D, `left:${W}px;top:0`, '0 50%', hinge('Y', -1, 90, .1, .7), 1.06)}</div>`, ty0: D / 2};
+  }
+  if (k === 'chop') {
+    const a = 96, s = 100, mx = (Math.acos(-a / (2 * s)) * 180 / Math.PI).toFixed(2), hz = Math.sqrt(s * s - a * a / 4);
+    const tri = (pts, w, h, pos, org, hg, sh, n) => `<div class="fdf fdt" ${hg} style="width:${w}px;height:${h}px;${pos};transform-origin:${org}"><svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><polygon points="${pts}" fill="${c}" stroke="#1f2a44" stroke-width="2.5" stroke-linejoin="round"/><polygon points="${pts}" fill="${sh < 1 ? '#000' : '#fff'}" fill-opacity="${Math.abs(1 - sh).toFixed(2)}"/></svg>${lab(n)}</div>`;
+    return {W: a, D: a, z: hz * .55, body: `<div class="fdf fdbase" style="width:${a}px;height:${a}px;${fdShade(c, .72)}">${lab(1)}
+      ${tri(`0,0 ${a},0 ${a / 2},${s}`, a, s, `left:0;top:${a}px`, '50% 0', hinge('X', 1, mx, 0, 1), .95, 2)}
+      ${tri(`${a / 2},0 ${a},${s} 0,${s}`, a, s, `left:0;top:${-s}px`, '50% 100%', hinge('X', -1, mx, 0, 1), .84, 3)}
+      ${tri(`0,${a / 2} ${s},0 ${s},${a}`, s, a, `left:${-s}px;top:0`, '100% 50%', hinge('Y', 1, mx, 0, 1), .9, 4)}
+      ${tri(`0,0 ${s},${a / 2} 0,${a}`, s, a, `left:${a}px;top:0`, '0 50%', hinge('Y', -1, mx, 0, 1), 1.12, 5)}</div>`, ty0: 0};
+  }
+  // khối trụ: thân = N dải nối nhau, mỗi dải gập một góc 360/N
+  const N = 20, r = 52, C = 2 * Math.PI * r, w = C / N, h = 132, ap = (w / 2) / Math.tan(Math.PI / N);
+  let chain = '';
+  for (let i = N - 1; i >= 1; i--) chain = `<div class="fds" ${hinge('Y', -1, (360 / N).toFixed(3), 0, .72)} style="left:${w - .4}px;top:0;width:${w + .4}px;height:${h}px;transform-origin:0 50%;${fdShade(c, .8 + .35 * Math.sin(i / N * Math.PI))}">${chain}</div>`;
+  const cap = (top, org, sg) => `<div class="fdf fdcap" ${hinge('X', sg, 90, .7, 1)} style="width:${2 * r}px;height:${2 * r}px;left:${w / 2 - r}px;top:${top}px;transform-origin:${org};${fdShade(c, sg < 0 ? 1.2 : .7)}">${lab('Đáy')}</div>`;
+  return {W: w, D: h, z: ap, cyl: C, body: `<div class="fds fds0" style="left:0;top:0;width:${w}px;height:${h}px;${fdShade(c, .8)}">${cap(-2 * r, '50% 100%', -1)}${cap(h, '50% 0', 1)}${chain}</div>`, ty0: 0};
+}
+function fdApply(box) {
+  const st = UI.fd, g = st.geo, f = st.f, sc = $('.fdscene', box); if (!sc) return;
+  $$('[data-ax]', sc).forEach(el => { const p0 = +el.dataset.p0, p1 = +el.dataset.p1, t = Math.max(0, Math.min(1, (f - p0) / (p1 - p0))), e = t * t * (3 - 2 * t);
+    el.style.transform = `rotate${el.dataset.ax}(${(+el.dataset.sg * +el.dataset.mx * e).toFixed(2)}deg)`; });
+  const zc = g.z * f / (st.k === 'tru' ? 1 : 2);
+  sc.style.transformOrigin = `${g.W / 2}px ${g.D / 2}px ${zc}px`;
+  const tx = g.cyl ? -(g.cyl / 2 - g.W / 2) * (1 - f) : 0, ty = g.ty0 * (1 - f) + (st.k === 'chop' ? -10 * f : 0);
+  sc.style.transform = st.k === 'tru'
+    ? `translate(${tx}px,${ty}px) translateZ(${-zc}px) rotateX(${st.rx - 16 * f}deg) rotateY(${st.ry + 28 * f}deg)`
+    : `translate(${tx}px,${ty}px) translateZ(${-zc}px) scale(${1 + .25 * f}) rotateX(${st.rx + 56 * f}deg) rotateZ(${st.ry - 32 * f}deg)`;
+  sc.classList.toggle('flat', f < .25);
+  const sl = $('#fdsl', box); if (sl && +sl.value !== Math.round(f * 100)) sl.value = Math.round(f * 100);
+  const pc = $('#fdpc', box); if (pc) pc.textContent = f <= .001 ? 'Đang trải phẳng' : f >= .999 ? 'Đã gấp xong' : `Đang gấp… ${Math.round(f * 100)}%`;
+}
+function fdAnim(box, to, done) {
+  const st = UI.fd; cancelAnimationFrame(st.raf); const fr = st.f, t0 = performance.now(), dur = 1800 * Math.abs(to - fr) + 200;
+  const tick = now => { if (!$('.fdscene', box)) return; const k = Math.min(1, (now - t0) / dur); st.f = fr + (to - fr) * k; fdApply(box); if (k < 1) st.raf = requestAnimationFrame(tick); else done && done(); };
+  st.raf = requestAnimationFrame(tick);
+}
+DD.fold = box => {
+  const st = UI.fd || (UI.fd = {k: 'lp', f: 0, rx: 0, ry: 0, quiz: null, raf: 0});
+  st.geo = fdBuild(st.k); const S = FD[st.k], hid = !!st.quiz;
+  box.innerHTML = `<div class="row" style="margin-bottom:8px">${Object.entries(FD).map(([k, v]) => `<button class="chip ${k === st.k && !hid ? 'on' : ''}" data-fdk="${k}">${esc(v.n)}</button>`).join('')}</div>
+    <div class="ddgrid2"><div class="ddcol"><div class="fdstage" id="fdstg"><div class="fdscene" style="width:${st.geo.W}px;height:${st.geo.D}px">${st.geo.body}</div></div>
+      <div class="fdctl"><span>📄 Trải phẳng</span><input type="range" id="fdsl" min="0" max="100" value="${Math.round(st.f * 100)}"><span>📦 Gấp xong</span></div>
+      <div class="small muted" style="text-align:center"><span id="fdpc"></span> · 👆 Kéo hình để xoay</div>
+      <div class="ddbtns" style="justify-content:center"><button class="btn toan" id="fdgo">🎬 Gấp lại</button><button class="btn ghost" id="fdopen">📄 Mở ra</button><button class="btn ghost" id="fdrv">↺ Về góc nhìn ban đầu</button></div></div>
+    <div class="ddcol">${hid ? `<div class="frlines"><div>🎯 Hình trải phẳng bên cạnh <b>gấp lên được khối gì?</b></div></div><div class="ddbtns">${Object.entries(FD).map(([k, v]) => `<button class="btn ghost" data-fdq="${k}">${esc(v.n.replace(' (mở rộng)', ''))}</button>`).join('')}</div>`
+      : `<h3 style="margin:0">${esc(S.n)} ${speakBtn(S.say)}</h3><div class="frlines"><div>${S.info}</div></div>`}
+      <div class="ddbtns"><button class="btn sun" id="fdq">🎯 Đố: gấp lên được khối gì?</button></div><div class="ddch" id="ddch"></div>
+      <div class="note small">📌 Ở nhà con có thể <b>mở một hộp giấy</b> (hộp sữa, hộp bánh) ra để thấy các mặt trải phẳng giống như trên đây, rồi gấp lại thành hộp.</div></div></div>`;
+  bindSay(box); fdApply(box);
+  $$('[data-fdk]').forEach(b => b.onclick = () => { cancelAnimationFrame(st.raf); st.k = b.dataset.fdk; st.f = 0; st.rx = 0; st.ry = 0; st.quiz = null; DD.fold(box); ddSay(FD[st.k].n); });
+  $('#fdsl').oninput = e => { cancelAnimationFrame(st.raf); st.f = e.target.value / 100; fdApply(box); };
+  $('#fdgo').onclick = () => fdAnim(box, 1, () => !hid && ddSay(FD[st.k].say));
+  $('#fdopen').onclick = () => fdAnim(box, 0);
+  $('#fdrv').onclick = () => { st.rx = 0; st.ry = 0; fdApply(box); };
+  let last = null;
+  dragOn($('#fdstg'), (e, first) => { if (first) { last = [e.clientX, e.clientY]; return; } st.ry += (e.clientX - last[0]) * .5; st.rx = Math.max(-80, Math.min(80, st.rx - (e.clientY - last[1]) * .5)); last = [e.clientX, e.clientY]; fdApply(box); });
+  $('#fdq').onclick = () => { cancelAnimationFrame(st.raf); const ks = Object.keys(FD).filter(k => k !== st.quiz); st.k = pick(ks); st.quiz = st.k; st.f = 0; st.rx = 0; st.ry = 0; DD.fold(box); ddSay('Hình trải phẳng này gấp lên được khối gì?'); };
+  $$('[data-fdq]').forEach(b => b.onclick = () => { if (b.dataset.fdq === st.quiz) { ddWin('Đúng rồi! Đó là ' + FD[st.quiz].n.replace(' (mở rộng)', '').toLowerCase()); st.quiz = null; DD.fold(box); ddLater(() => fdAnim(box, 1), 300); }
+    else { toast('❌ Chưa đúng – bấm 🎬 Gấp lại để xem thử nhé'); ddSay('Chưa đúng, con bấm gấp lại để xem thử nhé'); } });
+};
+DD_TOOLS.splice(DD_TOOLS.findIndex(x => x[0] === 'solid') + 1, 0, ['fold', '📦', 'Gấp hình 3D', 'Hình trải phẳng gấp lên thành khối lập phương, hộp, khối trụ, hình chóp']);
+
+/* =====================================================================
+   ✖️➗ NHÂN – CHIA BẰNG ĐỒ VẬT (bản hoạt hình, thay bản cũ)
+   Nhân: xếp từng nhóm · xếp thành hàng · ếch nhảy tia số · bảng nhân lớn dần
+   Chia đều (phát lần lượt) · Chia theo nhóm · Nhân ↔ chia
+   ===================================================================== */
+const NC_EMO = ['🍎', '🍬', '🌸', '⭐', '🐟', '🥕', '🍊', '🧁', '🍓', '🥚'];
+const NC_KID = ['🧒', '👧', '👦', '🧑', '👶', '🧒🏽', '👧🏻', '👦🏾', '🧑🏼', '👧🏽'];
+const NC_MODE = [['nhan', '✖️ Phép nhân'], ['chia', '➗ Chia đều'], ['nhom', '👜 Chia theo nhóm'], ['lh', '🔁 Nhân ↔ chia']];
+const ncPct = (x, y, H) => `left:${(x / 10).toFixed(2)}%;top:${(y / H * 100).toFixed(2)}%`;
+function ncGrid(n, cx, cy, w, h, maxS = 64) {      // xếp n vật quanh tâm (cx,cy) trong khung w×h
+  let best = null;
+  for (let cols = 1; cols <= n; cols++) { const rows = Math.ceil(n / cols), s = Math.min(w / cols, h / rows), sc = s * (n % cols === 0 ? 1.2 : 1); if (!best || sc > best.sc) best = {cols, rows, s, sc}; }
+  const s = Math.min(best.s, maxS), pts = [];
+  for (let i = 0; i < n; i++) { const r = Math.floor(i / best.cols), c = i % best.cols, inRow = Math.min(best.cols, n - r * best.cols);
+    pts.push([cx + (c - (inRow - 1) / 2) * s, cy + (r - (best.rows - 1) / 2) * s]); }
+  return {pts, s};
+}
+function ncCells(k, x0, y0, x1, y1, perRow = 5) {  // chia vùng thành k ô (tối đa perRow ô / hàng)
+  const cols = Math.min(k, perRow), rows = Math.ceil(k / perRow), cw = (x1 - x0) / cols, ch = (y1 - y0) / rows;
+  return range(0, k - 1).map(i => { const r = Math.floor(i / perRow), inRow = Math.min(perRow, k - r * perRow), c = i % perRow, ox = (cols - inRow) * cw / 2;
+    return {cx: x0 + ox + cw * (c + .5), cy: y0 + ch * (r + .5), w: cw, h: ch}; });
+}
+DD.mul = box => {
+  const st = UI.nc || (UI.nc = {m: 'nhan', a: 2, b: 3, v: 'nhom', e: '🍎', d: 3, q: 4, g: 2, gn: 10, r: 3, c: 4, lh: null, quiz: null, busy: false, done: true});
+  const narrow = (box.clientWidth || 800) < 640, H = !narrow ? 520 : st.m === 'nhan' ? (st.v === 'tia' ? 600 : st.v === 'hang' ? Math.min(1000, 200 + st.b * 80) : Math.min(1000, 160 + Math.ceil(st.b / 3) * 260)) : 820;
+  ddClear(); st.busy = false;
+  const ctl = {
+    nhan: `<span class="numctl">Mỗi nhóm <button class="btn ghost sm" data-nca="-1">−</button><b>${st.a}</b><button class="btn ghost sm" data-nca="1">+</button></span><span class="numctl">Số nhóm <button class="btn ghost sm" data-ncb="-1">−</button><b>${st.b}</b><button class="btn ghost sm" data-ncb="1">+</button></span>
+      <span class="numctl">${[['nhom', '🍽️ Đĩa'], ['hang', '▦ Xếp hàng'], ['tia', '🐸 Tia số']].map(([k, t]) => `<button class="btn ${st.v === k ? 'toan' : 'ghost'} sm" data-ncv="${k}">${t}</button>`).join('')}</span>`,
+    chia: `<span class="numctl">Chia cho <button class="btn ghost sm" data-ncd="-1">−</button><b>${st.d}</b> bạn<button class="btn ghost sm" data-ncd="1">+</button></span><span class="numctl">Có tất cả <button class="btn ghost sm" data-ncq="-1">−</button><b>${st.d * st.q}</b> ${st.e}<button class="btn ghost sm" data-ncq="1">+</button></span>`,
+    nhom: `<span class="numctl">Có tất cả <button class="btn ghost sm" data-ncn="-1">−</button><b>${st.gn}</b> ${st.e}<button class="btn ghost sm" data-ncn="1">+</button></span><span class="numctl">Mỗi túi <button class="btn ghost sm" data-ncg="-1">−</button><b>${st.g}</b><button class="btn ghost sm" data-ncg="1">+</button></span>`,
+    lh: `<span class="numctl">Số hàng <button class="btn ghost sm" data-ncr="-1">−</button><b>${st.r}</b><button class="btn ghost sm" data-ncr="1">+</button></span><span class="numctl">Mỗi hàng <button class="btn ghost sm" data-ncc="-1">−</button><b>${st.c}</b><button class="btn ghost sm" data-ncc="1">+</button></span>`
+  }[st.m];
+  box.innerHTML = `<div class="row" style="margin-bottom:8px">${NC_MODE.map(([k, t]) => `<button class="chip ${st.m === k ? 'on' : ''}" data-ncm="${k}">${t}</button>`).join('')}</div>
+    <div class="ddbtns" style="margin-bottom:8px">${ctl}<button class="btn ghost sm" id="ncemo">${st.e} Đổi đồ vật</button></div>
+    <div class="mstage" id="ncs" style="aspect-ratio:1000/${H}"></div>
+    <div class="ncrow"><div class="ddcol"><div class="frlines ncfr" id="ncfr"></div><div class="ddbtns" id="ncbt"></div><div class="ddch" id="ddch"></div></div><div class="ddcol" id="ncside"></div></div>`;
+  const stage = $('#ncs'), fr = $('#ncfr'), bt = $('#ncbt'), side = $('#ncside');
+  const item = (i, x, y, s, op = 1, cls = '') => `<span class="mi ${cls}" id="mi${i}" style="${ncPct(x, y, H)};font-size:${(s * .085).toFixed(2)}cqw;opacity:${op}">${st.e}</span>`;
+  const move = (i, x, y, s, op = 1) => { const el = $('#mi' + i); if (!el) return; el.style.left = (x / 10) + '%'; el.style.top = (y / H * 100) + '%'; el.style.fontSize = (s * .085).toFixed(2) + 'cqw'; el.style.opacity = op; };
+  const box2 = (x, y, w, h, cls, html = '') => `<div class="${cls}" style="${ncPct(x - w / 2, y - h / 2, H)};width:${w / 10}%;height:${h / H * 100}%">${html}</div>`;
+  const sayBtn = t => { const b = document.createElement('button'); b.className = 'btn ghost'; b.textContent = '🔊 Đọc'; b.onclick = () => ddSay(t); return b; };
+  const btn = (txt, cls, fn, id) => { const b = document.createElement('button'); b.className = 'btn ' + cls; b.textContent = txt; b.onclick = fn; if (id) b.id = id; bt.appendChild(b); return b; };
+  const quizBtns = (opts, ans, sayOk) => { ddCh(`🎯 Chọn phép tính đúng với hình:<div class="ddbtns" style="margin-top:6px">${shuffle(opts).map(o => `<button class="btn ghost" data-ncz="${esc(o)}">${o}</button>`).join('')}</div>`, 'Chọn phép tính đúng với hình');
+    $$('[data-ncz]').forEach(b => b.onclick = () => { if (b.dataset.ncz === ans) { ddWin('Đúng rồi! ' + sayOk); confetti(); st.quiz = null; ddLater(() => DD.mul(box), 1600); } else { b.disabled = true; toast('❌ Chưa đúng, nhìn kỹ hình nhé'); ddSay('Chưa đúng, con đếm lại nhé'); } }); };
+
+  /* ---------- ✖️ PHÉP NHÂN ---------- */
+  if (st.m === 'nhan') {
+    const a = st.a, b = st.b, n = a * b, hideEq = !!st.quiz;
+    const eqHTML = k => `<div class="ncsum">${range(1, b).map(i => `<span class="${i <= k ? 'on' : ''}">${a}</span>`).join('<i>+</i>')} <i>=</i> <b>${k ? a * k : '?'}</b></div>
+      <div><b>${a}</b> được lấy <b>${b}</b> lần, ta viết: <span class="mx">${a} × ${b} = ${k === b ? n : '?'}</span></div><div class="small muted">${a} và ${b} là <b>thừa số</b>, ${n} là <b>tích</b>.</div>`;
+    const table = () => `<div class="nctab"><div class="nctab-h">📋 Bảng nhân ${a}</div>${range(1, 10).map(i => `<button class="nctr ${i === b ? 'cur' : i < b ? 'past' : ''}" data-nctb="${i}"><span>${a} × ${i}</span><b>= ${a * i}</b></button>`).join('')}<div class="small muted">Bấm một dòng để xem. Mỗi dòng sau <b>hơn dòng trước ${a}</b> – đó là <b>đếm thêm ${a}</b>.</div></div>`;
+    side.innerHTML = hideEq ? '' : table();
+    $$('[data-nctb]').forEach(x => x.onclick = () => { st.b = +x.dataset.nctb; DD.mul(box); ddSay(`${a} nhân ${st.b} bằng ${a * st.b}`); });
+    if (st.v === 'tia') {
+      const max = Math.max(10, n), step = max <= 20 ? 1 : max <= 50 ? 5 : 10, X = v => 40 + v / max * 920, y0 = H * .72;
+      stage.innerHTML = `<svg viewBox="0 0 1000 ${H}" class="ncsvg"><line x1="30" y1="${y0}" x2="975" y2="${y0}" stroke="#1f2a44" stroke-width="3"/><polygon points="975,${y0 - 8} 992,${y0} 975,${y0 + 8}" fill="#1f2a44"/>
+        ${range(0, max).map(v => `<line x1="${X(v)}" y1="${y0 - (v % step ? 6 : 12)}" x2="${X(v)}" y2="${y0 + (v % step ? 6 : 12)}" stroke="#1f2a44" stroke-width="${v % a ? 1.5 : 3}"/>${v % step === 0 || v % a === 0 ? `<text x="${X(v)}" y="${y0 + 40}" text-anchor="middle" font-size="${max > 50 ? 20 : 26}" font-weight="${v % a ? 500 : 900}" fill="${v % a ? '#64748b' : '#c2410c'}">${v}</text>` : ''}`).join('')}
+        <g id="ncarcs"></g><text id="ncfrog" x="${X(0)}" y="${y0 - 10}" text-anchor="middle" font-size="54">🐸</text></svg>`;
+      const hop = k => { const arcs = $('#ncarcs'), frog = $('#ncfrog'); if (!frog) return; const x1 = X(a * (k - 1)), x2 = X(a * k), hh = Math.min(160, 40 + (x2 - x1) * .7), t0 = performance.now();
+        arcs.insertAdjacentHTML('beforeend', `<path d="M${x1} ${y0 - 6} Q${(x1 + x2) / 2} ${y0 - 6 - hh * 2} ${x2} ${y0 - 6}" fill="none" stroke="#16a34a" stroke-width="4" stroke-dasharray="8 6"/><text x="${(x1 + x2) / 2}" y="${y0 - hh - 16}" text-anchor="middle" font-size="26" font-weight="900" fill="#15803d">+${a}</text>`);
+        const mv = now => { if (!frog.isConnected) return; const p = Math.min(1, (now - t0) / 550), x = x1 + (x2 - x1) * p, y = y0 - 10 - 4 * hh * p * (1 - p); frog.setAttribute('x', x); frog.setAttribute('y', y); if (p < 1) requestAnimationFrame(mv); };
+        requestAnimationFrame(mv); };
+      fr.innerHTML = hideEq ? '<div>🐸 Ếch nhảy mấy bước, mỗi bước mấy đơn vị?</div>' : eqHTML(0);
+      const run = () => { st.busy = true; for (let k = 1; k <= b; k++) ddLater(() => { hop(k); if (!hideEq) fr.innerHTML = eqHTML(k); ddSay(String(a * k)); if (k === b) { st.busy = false; if (!hideEq) ddLater(() => ddSay(`${a} được lấy ${b} lần. ${a} nhân ${b} bằng ${n}`), 900); } }, 300 + (k - 1) * 900); };
+      btn('🎬 Ếch nhảy', 'toan', () => { if (st.busy) return; st.auto = true; DD.mul(box); }, 'ncgo');
+      if (st.auto) { st.auto = false; run(); }
+    } else {
+      const cells = ncCells(b, 20, 20, 980, H - 20, narrow ? 3 : 5);
+      let html = '', pos = [];
+      if (st.v === 'nhom') {
+        cells.forEach((c, gi) => { const pw = Math.min(c.w * .92, c.h * 1.25), ph = Math.min(c.h * .78, pw * .72); html += box2(c.cx, c.cy - c.h * .03, pw, ph, 'mplate', `<small>Nhóm ${gi + 1}</small>`); const g = ncGrid(a, c.cx, c.cy - c.h * .03, pw * .78, ph * .7, 70); g.pts.forEach(p => pos.push([...p, g.s * .9])); });
+      } else {
+        const s = Math.min(880 / a, (H - 60) / b, 80), x0 = 500 - (a - 1) * s / 2, y0 = H / 2 - (b - 1) * s / 2;
+        for (let r = 0; r < b; r++) { html += box2(500, y0 + r * s, a * s + 16, s * .96, 'mrow', `<small>${r + 1}</small>`); for (let c = 0; c < a; c++) pos.push([x0 + c * s, y0 + r * s, s * .82]); }
+      }
+      const show = st.done ? n : 0;
+      stage.innerHTML = html + `<div class="mbasket" style="${ncPct(48, 2, H)}">🧺</div>` + pos.map((p, i) => item(i, i < show ? p[0] : 48, i < show ? p[1] : 40, p[2], i < show ? 1 : 0)).join('');
+      fr.innerHTML = hideEq ? `<div>🎯 Có <b>${b}</b> ${st.v === 'nhom' ? 'nhóm' : 'hàng'}, mỗi ${st.v === 'nhom' ? 'nhóm' : 'hàng'} có <b>${a}</b> ${st.e}.</div>` : eqHTML(st.done ? b : 0);
+      const run = () => { st.busy = true; st.done = false; pos.forEach((p, i) => move(i, 48, 40, p[2], 0)); if (!hideEq) fr.innerHTML = eqHTML(0);
+        const dl = Math.max(45, Math.min(200, 900 / a)); let t = 250;
+        for (let g = 0; g < b; g++) { for (let j = 0; j < a; j++) { const i = g * a + j; ddLater(() => move(i, pos[i][0], pos[i][1], pos[i][2]), t); t += dl; }
+          ddLater(() => { if (!hideEq) fr.innerHTML = eqHTML(g + 1); ddSay(String(a * (g + 1))); }, t + 300); t += 650; }
+        ddLater(() => { st.busy = false; st.done = true; if (!hideEq) ddSay(`${a} được lấy ${b} lần. ${a} nhân ${b} bằng ${n}`); }, t + 300); };
+      btn(st.v === 'nhom' ? '🎬 Xếp từng nhóm' : '🎬 Xếp từng hàng', 'toan', () => { if (!st.busy) run(); }, 'ncgo');
+      if (st.auto) { st.auto = false; run(); }
+    }
+    if (!hideEq) { btn('➕ Thêm 1 nhóm', 'ghost', () => { if (st.b < 10) { st.b++; st.auto = true; DD.mul(box); } }); bt.appendChild(sayBtn(`${a} được lấy ${b} lần. ${a} nhân ${b} bằng ${n}`)); }
+    btn('🎯 Đố', 'sun', () => { st.a = pick([2, 2, 5, 5, 3, 4]); st.b = R(2, 6); st.v = pick(['nhom', 'hang']); st.quiz = 1; st.done = true; DD.mul(box); });
+    if (hideEq) quizBtns([`${a} × ${b} = ${n}`, `${a} + ${b} = ${a + b}`, `${a} × ${b + 1} = ${a * (b + 1)}`], `${a} × ${b} = ${n}`, `${a} nhân ${b} bằng ${n}`);
+  }
+
+  /* ---------- ➗ CHIA ĐỀU ---------- */
+  if (st.m === 'chia') {
+    const d = st.d, q = st.q, n = d * q, hideEq = !!st.quiz;
+    const pile = ncGrid(n, 500, H * .17, 900, H * .27, 56), cells = ncCells(d, 20, H * .36, 980, H - 10, narrow ? 3 : 5);
+    const tgt = []; cells.forEach(c => { const g = ncGrid(q, c.cx, c.cy + c.h * .14, c.w * .7, c.h * .5, 56); g.pts.forEach(p => tgt.push([...p, g.s * .9])); });
+    const kid = i => cells[i];
+    let html = `<div class="mpile" style="${ncPct(40, 6, H)};width:92%;height:${H * .3 / H * 100}%"></div>` + cells.map((c, i) => box2(c.cx, c.cy + c.h * .12, Math.min(c.w * .86, c.h * 1.3), Math.min(c.h * .64, c.w * .6), 'mplate') + `<div class="mkid" style="${ncPct(c.cx, c.cy - c.h * .3, H)};font-size:${Math.min(c.w, c.h) * .028}cqw">${NC_KID[i]}<small>Bạn ${i + 1}</small></div>`).join('');
+    const dealt = st.done ? n : 0, where = i => { const k = i % d, r = Math.floor(i / d); return tgt[k * q + r]; };
+    stage.innerHTML = html + range(0, n - 1).map(i => { const p = i < dealt ? where(i) : [...pile.pts[i], pile.s * .9]; return item(i, p[0], p[1], p[2]); }).join('');
+    const txt = k => { const per = Math.floor(k / d); return k < n ? `<div>Phát lần lượt: mỗi lượt, <b>mỗi bạn 1 ${st.e}</b>. Đã phát <b>${per}</b> lượt, còn lại <b>${n - k}</b>.</div>`
+      : `<div>${n} ${st.e} chia đều cho ${d} bạn, mỗi bạn được <b>${q}</b> ${st.e}.</div><div>Ta viết: <span class="mx">${n} : ${d} = ${q}</span></div><div class="small muted">${n} là <b>số bị chia</b>, ${d} là <b>số chia</b>, ${q} là <b>thương</b>. Thử lại: ${q} × ${d} = ${n} ✓</div>`; };
+    fr.innerHTML = hideEq ? `<div>🎯 ${n} ${st.e} đã chia đều cho ${d} bạn.</div>` : txt(dealt);
+    const run = () => { st.busy = true; st.done = false; range(0, n - 1).forEach(i => move(i, pile.pts[i][0], pile.pts[i][1], pile.s * .9)); if (!hideEq) fr.innerHTML = txt(0);
+      const dl = Math.max(90, Math.min(330, 5000 / n)); let t = 300;
+      for (let i = n - 1, k = 0; i >= 0; i--, k++) { const kk = k; ddLater(() => { const p = where(kk); move(i, p[0], p[1], p[2]); $$('.mkid').forEach((m, j) => m.classList.toggle('pop', j === kk % d)); if (!hideEq) fr.innerHTML = txt(kk + 1); if ((kk + 1) % d === 0) ddSay(`Lượt ${(kk + 1) / d}`); }, t); t += dl + ((k + 1) % d === 0 ? 260 : 0); }
+      // phát từ cuối đống: đổi chỗ để vật i bay tới vị trí thứ k
+      ddLater(() => { st.busy = false; st.done = true; $$('.mkid').forEach(m => m.classList.remove('pop')); if (!hideEq) ddSay(`${n} chia đều cho ${d} bạn, mỗi bạn được ${q}. ${n} chia ${d} bằng ${q}`); }, t + 300); };
+    btn('🎬 Phát lần lượt', 'tv', () => { if (!st.busy) run(); }, 'ncgo');
+    if (!hideEq) bt.appendChild(sayBtn(`${n} chia đều cho ${d} bạn, mỗi bạn được ${q}. ${n} chia ${d} bằng ${q}`));
+    btn('🎯 Đố', 'sun', () => { st.d = pick([2, 2, 5, 5, 3, 4]); st.q = R(2, 5); st.quiz = 1; st.done = true; DD.mul(box); });
+    if (hideEq) quizBtns([`${n} : ${d} = ${q}`, `${n} − ${d} = ${n - d}`, `${n} : ${d} = ${q + 1}`], `${n} : ${d} = ${q}`, `${n} chia ${d} bằng ${q}`);
+  }
+
+  /* ---------- 👜 CHIA THEO NHÓM ---------- */
+  if (st.m === 'nhom') {
+    const n = st.gn, g = st.g, k = Math.floor(n / g), rest = n % g;
+    const pile = ncGrid(n, 500, H * .16, 900, H * .26, 56), cells = ncCells(k || 1, 20, H * .34, 980, H - 10, narrow ? 3 : 5);
+    const tgt = []; cells.forEach(c => { const gg = ncGrid(g, c.cx, c.cy, c.w * .66, c.h * .56, 56); gg.pts.forEach(p => tgt.push([...p, gg.s * .9])); });
+    const done = st.done ? k * g : 0;
+    stage.innerHTML = `<div class="mpile" style="${ncPct(40, 6, H)};width:92%;height:30%"></div>` + cells.slice(0, k).map((c, i) => box2(c.cx, c.cy, c.w * .86, c.h * .84, 'mbag' + (st.done ? ' on' : ''), `<small>Túi ${i + 1}</small>`)).join('')
+      + range(0, n - 1).map(i => { const p = i < done ? tgt[i] : [...pile.pts[i], pile.s * .9]; return item(i, p[0], p[1], p[2]); }).join('');
+    const txt = m => m < k ? `<div>Mỗi lần lấy <b>${g}</b> ${st.e} cho vào 1 túi. Đã được <b>${m}</b> túi.</div>`
+      : `<div>${n} ${st.e} chia thành các túi, mỗi túi ${g} ${st.e}, được <b>${k}</b> túi${rest ? ` (còn thừa ${rest})` : ''}.</div>${rest ? '' : `<div>Ta viết: <span class="mx">${n} : ${g} = ${k}</span></div><div class="small muted">Thử lại: ${g} × ${k} = ${n} ✓</div>`}`;
+    fr.innerHTML = txt(st.done ? k : 0);
+    const run = () => { st.busy = true; st.done = false; range(0, n - 1).forEach(i => move(i, pile.pts[i][0], pile.pts[i][1], pile.s * .9)); $$('.mbag').forEach(b => b.classList.remove('on')); fr.innerHTML = txt(0); let t = 300;
+      for (let m = 0; m < k; m++) { for (let j = 0; j < g; j++) { const i = m * g + j; ddLater(() => move(i, tgt[i][0], tgt[i][1], tgt[i][2]), t); t += 110; }
+        ddLater(() => { const bg = $$('.mbag')[m]; if (bg) bg.classList.add('on'); fr.innerHTML = txt(m + 1); ddSay(`${m + 1} túi`); }, t + 250); t += 700; }
+      ddLater(() => { st.busy = false; st.done = true; ddSay(rest ? `Được ${k} túi, còn thừa ${rest}` : `${n} chia ${g} bằng ${k}`); }, t + 200); };
+    btn('🎬 Cho vào từng túi', 'tv', () => { if (!st.busy) run(); }, 'ncgo');
+    bt.appendChild(sayBtn(rest ? `Được ${k} túi, còn thừa ${rest}` : `${n} chia thành các túi, mỗi túi ${g}, được ${k} túi. ${n} chia ${g} bằng ${k}`));
+    side.innerHTML = `<div class="note small">📌 <b>Hai cách hiểu phép chia</b><br>• <b>Chia đều</b>: biết số phần → tìm mỗi phần được mấy.<br>• <b>Chia theo nhóm</b>: biết mỗi nhóm mấy → tìm được mấy nhóm.<br>Cả hai đều viết bằng phép chia <b>:</b></div>`;
+  }
+
+  /* ---------- 🔁 NHÂN ↔ CHIA ---------- */
+  if (st.m === 'lh') {
+    const r = st.r, c = st.c, n = r * c, mode = st.lh;   // r hàng, mỗi hàng c
+    const gx = mode === 'col' ? 22 : 0, gy = mode === 'row' ? 22 : 0, s = Math.min((860 - gx * (c - 1)) / c, (H - 80 - gy * (r - 1)) / r, 84);
+    const W2 = c * s + gx * (c - 1), H2 = r * s + gy * (r - 1), x0 = 500 - W2 / 2 + s / 2, y0 = H / 2 - H2 / 2 + s / 2;
+    let html = '';
+    if (mode === 'row') for (let i = 0; i < r; i++) html += box2(500, y0 + i * (s + gy), W2 + 14, s * .98, 'mrow hl', `<small>${i + 1}</small>`);
+    if (mode === 'col') for (let j = 0; j < c; j++) html += box2(x0 + j * (s + gx), H / 2, s * .98, H2 + 14, 'mcol hl', `<small>${j + 1}</small>`);
+    stage.innerHTML = html + range(0, n - 1).map(i => { const a = Math.floor(i / c), b = i % c; return item(i, x0 + b * (s + gx), y0 + a * (s + gy), s * .8); }).join('');
+    const F = [['row', `${c} × ${r} = ${n}`, `${r} hàng, mỗi hàng ${c}: ${c} được lấy ${r} lần`], ['col', `${r} × ${c} = ${n}`, `${c} cột, mỗi cột ${r}: ${r} được lấy ${c} lần`],
+      ['row', `${n} : ${r} = ${c}`, `${n} chia thành ${r} hàng, mỗi hàng ${c}`], ['col', `${n} : ${c} = ${r}`, `${n} chia thành ${c} cột, mỗi cột ${r}`]];
+    fr.innerHTML = `<div>Có tất cả <b>${n}</b> ${st.e}, xếp thành <b>${r}</b> hàng, mỗi hàng <b>${c}</b>. Bấm từng phép tính để xem trên hình:</div><div class="ddbtns">${F.map((f, i) => `<button class="btn ${st.lhi === i ? 'toan' : 'ghost'}" data-nclh="${i}">${f[1]}</button>`).join('')}</div>${st.lhi != null ? `<div class="small"><b>${F[st.lhi][1]}</b>: ${F[st.lhi][2]}.</div>` : ''}`;
+    $$('[data-nclh]').forEach(b => b.onclick = () => { const i = +b.dataset.nclh; st.lh = F[i][0]; st.lhi = i; DD.mul(box); ddSay(F[i][1].replace('×', 'nhân').replace(':', 'chia').replace('=', 'bằng')); });
+    side.innerHTML = `<div class="note small">📌 Từ một phép nhân ta viết được hai phép chia:<br><b>${c} × ${r} = ${n}</b> → <b>${n} : ${r} = ${c}</b> và <b>${n} : ${c} = ${r}</b>.<br>Lấy <b>tích chia cho thừa số này</b> thì được <b>thừa số kia</b>.</div>`;
+  }
+
+  $$('[data-ncm]').forEach(b => b.onclick = () => { st.m = b.dataset.ncm; st.quiz = null; st.done = true; st.lh = null; st.lhi = null; DD.mul(box); });
+  const lim = (k, v, lo, hi) => { st[k] = Math.max(lo, Math.min(hi, st[k] + v)); st.done = true; st.quiz = null; DD.mul(box); };
+  $$('[data-nca]').forEach(b => b.onclick = () => lim('a', +b.dataset.nca, 1, 10));
+  $$('[data-ncb]').forEach(b => b.onclick = () => lim('b', +b.dataset.ncb, 1, 10));
+  $$('[data-ncd]').forEach(b => b.onclick = () => lim('d', +b.dataset.ncd, 2, 10));
+  $$('[data-ncq]').forEach(b => b.onclick = () => lim('q', +b.dataset.ncq, 1, 10));
+  $$('[data-ncn]').forEach(b => b.onclick = () => lim('gn', +b.dataset.ncn, 2, 50));
+  $$('[data-ncg]').forEach(b => b.onclick = () => lim('g', +b.dataset.ncg, 2, 10));
+  $$('[data-ncr]').forEach(b => b.onclick = () => lim('r', +b.dataset.ncr, 1, 6));
+  $$('[data-ncc]').forEach(b => b.onclick = () => lim('c', +b.dataset.ncc, 1, 10));
+  $$('[data-ncv]').forEach(b => b.onclick = () => { st.v = b.dataset.ncv; st.done = true; DD.mul(box); });
+  $('#ncemo').onclick = () => { st.e = NC_EMO[(NC_EMO.indexOf(st.e) + 1) % NC_EMO.length]; $$('.mi', stage).forEach(m => m.textContent = st.e); };
+};
+(() => { const t = DD_TOOLS.find(x => x[0] === 'mul'); if (t) { t[2] = 'Nhân – chia bằng đồ vật'; t[3] = 'Xếp từng nhóm, ếch nhảy tia số, phát đều cho các bạn, chia vào túi'; } })();
+
+/* =====================================================================
+   🧮 ĐẶT TÍNH CÓ NHỚ – khối trăm (tấm), chục (thanh), đơn vị (khối lẻ)
+   Cộng: gộp → đủ 10 bó thành 1 chục (nhớ 1)   Trừ: không đủ → đổi 1 chục = 10 đơn vị
+   Lời đọc các bước theo cách viết của SGK Kết nối tri thức
+   ===================================================================== */
+const DT_MODE = [['c21', '➕ 2 chữ số + 1 chữ số'], ['c22', '➕ 2 chữ số + 2 chữ số'], ['t21', '➖ 2 chữ số − 1 chữ số'], ['t22', '➖ 2 chữ số − 2 chữ số'], ['c3', '➕ Trong phạm vi 1000'], ['t3', '➖ Trong phạm vi 1000']];
+const DT_H = 660, DT_COLN = ['Đơn vị', 'Chục', 'Trăm'];
+function dtGen(m) {
+  for (let g = 0; g < 500; g++) {
+    let a, b, op = m[0] === 'c' ? '+' : '-';
+    if (m === 'c21') { a = R(11, 89); b = R(2, 9); if (a % 10 + b < 10 || a + b >= 100) continue; }
+    else if (m === 'c22') { a = R(11, 79); b = R(11, 79); if (a % 10 + b % 10 < 10 || a + b >= 100) continue; }
+    else if (m === 't21') { a = R(11, 98); b = R(2, 9); if (a % 10 >= b) continue; }
+    else if (m === 't22') { a = R(21, 98); b = R(11, a - 1); if (a % 10 >= b % 10 || b < 10) continue; }
+    else if (m === 'c3') { a = R(105, 789); b = R(15, 399); const c1 = a % 10 + b % 10 >= 10, c2 = Math.floor(a / 10) % 10 + Math.floor(b / 10) % 10 + (c1 ? 1 : 0) >= 10; if (a + b >= 1000 || c1 === c2) continue; }
+    else { a = R(210, 985); b = R(15, a - 50); const br1 = a % 10 < b % 10, br2 = Math.floor(a / 10) % 10 - (br1 ? 1 : 0) < Math.floor(b / 10) % 10; if (br1 === br2 || Math.floor(a / 10) % 10 === 0) continue; }
+    return {a, b, op};
+  }
+  return {a: 38, b: 25, op: '+'};
+}
+const dtDig = (x, k) => Math.floor(x / Math.pow(10, k)) % 10;
+function dtPlan(a, b, op) {          // các bước cột theo SGK
+  const res = op === '+' ? a + b : a - b, nc = String(Math.max(a, b, res)).length, steps = []; let c = 0;
+  for (let k = 0; k < nc; k++) {
+    const x = dtDig(a, k), hasY = b >= Math.pow(10, k), y = hasY ? dtDig(b, k) : 0, top = k === nc - 1; let t, d, cOut = 0;
+    if (op === '+') { const s = x + y + c; d = s % 10; cOut = s >= 10 ? 1 : 0;
+      t = !hasY ? (c ? `${x} thêm 1 bằng ${s}` : `Hạ ${x}`) : `${x} cộng ${y} bằng ${x + y}${c ? `, thêm 1 bằng ${s}` : ''}`;
+      t += cOut ? `, viết ${d}, nhớ 1.` : `, viết ${d}.`; }
+    else { const need = y + c; let pre = hasY && c ? `${y} thêm 1 bằng ${need}; ` : '';
+      if (!hasY && !c) t = `Hạ ${x}, viết ${x}.`;
+      else if (x >= need) { d = x - need; t = pre + `${x} trừ ${need} bằng ${d}` + (top && d === 0 && k > 0 ? ' (không viết chữ số 0 ở đầu).' : `, viết ${d}.`); }
+      else { d = x + 10 - need; cOut = 1; t = pre + `${x} không trừ được ${need}, lấy ${x + 10} trừ ${need} bằng ${d}, viết ${d}, nhớ 1.`; }
+      if (d === undefined) d = x; }
+    steps.push({k, x, y, hasY, cin: c, cout: cOut, d, t}); c = cOut;
+  }
+  return {res, nc, steps};
+}
+DD.dat = box => {
+  const st = UI.dt || (UI.dt = {m: 'c22', ...dtGen('c22'), step: 0});
+  const {a, b, op} = st, P = dtPlan(a, b, op), nc = P.nc, add = op === '+';
+  ddClear(); st.busy = false;
+  // ---- vùng cột ----
+  const X0 = 20, X1 = 980, cw = (X1 - X0) / nc, colX = k => X0 + (nc - 1 - k) * cw;   // k: 0 = đơn vị
+  const ROW = {A: [44, 224], B: [234, 414], R: [452, 640]};
+  // ---- mô hình khối ----
+  let uid = 0; const blocks = [];
+  const mk = (t, row, k) => { const o = {id: 'bk' + (uid++), t, row, k}; blocks.push(o); return o; };
+  const fill = (n, row) => { for (let k = 0; k < nc; k++) for (let i = 0; i < dtDig(n, k); i++) mk(['u', 'r', 'f'][k], row, k); };
+  fill(a, 'A'); if (add) fill(b, 'B');
+  const SZ = {u: [22, 22], r: [22, 166], f: [150, 150]};
+  function layout() {
+    const groups = {};
+    blocks.forEach(o => { if (o.dead) return; const key = o.row + o.k; (groups[key] = groups[key] || []).push(o); });
+    Object.values(groups).forEach(list => { const o0 = list[0], [y0, y1] = ROW[o0.row === 'X' ? 'B' : o0.row === 'M' ? 'R' : o0.row], x0 = colX(o0.k), cy = (y0 + y1) / 2;
+      list.forEach((o, i) => { let x, y;
+        if (o.row === 'M') { x = x0 + cw / 2 - 11 + (i % 3) * 2; y = cy - 11 + (i % 2) * 2; }
+        else if (o.t === 'u') { const fr = Math.floor(i / 10), j = i % 10, per = Math.min(2, Math.ceil(list.length / 10)); x = x0 + cw / 2 - (per * 138) / 2 + fr * 138 + (j % 5) * 27; y = cy - 26 + Math.floor(j / 5) * 27; }
+        else if (o.t === 'r') { const sp = Math.min(30, (cw - 40) / Math.max(1, list.length)); x = x0 + cw / 2 - (list.length * sp) / 2 + i * sp; y = cy - 83; }
+        else { const sp = Math.min(26, (cw - 170) / Math.max(1, list.length - 1)); x = x0 + cw / 2 - (150 + (list.length - 1) * sp) / 2 + i * sp; y = cy - 75 - i * 2; }
+        o.x = x; o.y = y; }); });
+    blocks.forEach(o => { let el = document.getElementById(o.id); const [w, h] = SZ[o.t];
+      if (!el) { el = document.createElement('div'); el.id = o.id; el.className = 'bk ' + o.t; el.style.width = (w / 10) + '%'; el.style.height = (h / DT_H * 100) + '%';
+        const sx = o.sx ?? o.x, sy = o.sy ?? o.y; el.style.left = (sx / 10) + '%'; el.style.top = (sy / DT_H * 100) + '%'; $('#dts').appendChild(el); void el.offsetWidth; }
+      if (o.dead) { el.style.opacity = 0; setTimeout(() => el.remove(), 600); return; }
+      el.style.left = (o.x / 10) + '%'; el.style.top = (o.y / DT_H * 100) + '%'; el.classList.toggle('gone', o.row === 'X'); el.classList.toggle('glow', !!o.glow); });
+    for (let i = blocks.length - 1; i >= 0; i--) if (blocks[i].dead) blocks.splice(i, 1);
+  }
+  // ---- giao diện ----
+  const head = range(0, nc - 1).reverse().map(k => `<div class="dthd" style="${ncPct(colX(k), 4, DT_H)};width:${cw / 10}%">${DT_COLN[k]}</div>`).join('')
+    + range(1, nc - 1).map(k => `<div class="dtvl" style="left:${(colX(k) + cw) / 10}%"></div>`).join('')
+    + Object.entries(ROW).map(([r, [y0, y1]]) => `<div class="dtrow ${r}" style="top:${y0 / DT_H * 100}%;height:${(y1 - y0) / DT_H * 100}%"><span>${r === 'A' ? 'Số ' + a : r === 'B' ? (add ? 'Số ' + b : 'Bớt đi ' + b) : 'Kết quả'}</span></div>`).join('');
+  box.innerHTML = `<div class="row" style="margin-bottom:8px">${DT_MODE.map(([k, t]) => `<button class="chip ${st.m === k ? 'on' : ''}" data-dtm="${k}">${t}</button>`).join('')}</div>
+    <div class="dtwrap"><div class="dtcol"><div class="dtw" id="dtw"></div>
+      <div class="ddbtns"><button class="btn toan" id="dtnext">▶ Bước tiếp</button><button class="btn ghost" id="dtauto">🎬 Tự chạy hết</button></div>
+      <div class="ddbtns"><button class="btn ghost" id="dtrs">↺ Làm lại</button><button class="btn sun" id="dtnew">🎲 Phép tính khác</button></div>
+      <div class="ddbtns"><span class="numctl">Tự nhập <input type="number" class="blank" id="dta" value="${a}" style="width:76px"> <select id="dtop" class="dtsel"><option ${add ? 'selected' : ''}>+</option><option ${add ? '' : 'selected'}>−</option></select> <input type="number" class="blank" id="dtb" value="${b}" style="width:76px"></span><button class="btn ghost sm" id="dtgo">Đặt tính</button></div></div>
+    <div class="dtstage" id="dts" style="aspect-ratio:1000/${DT_H}">${head}</div></div>
+    <div class="frlines dtsay" id="dtsay"></div><div class="ddch" id="ddch"></div>
+    <div class="note small">📌 <b>Khối vàng</b> = 1 đơn vị · <b>thanh xanh</b> = 1 chục (10 đơn vị)${nc > 2 ? ' · <b>tấm xanh lá</b> = 1 trăm (10 chục)' : ''}. ${add ? 'Đủ <b>10 đơn vị</b> thì bó thành <b>1 chục</b> chuyển sang hàng chục – đó là <b>“nhớ 1”</b>.' : 'Không đủ để bớt thì <b>đổi 1 chục thành 10 đơn vị</b>. Khi viết phép tính, SGK ghi <b>“nhớ 1”</b> rồi <b>thêm 1</b> vào chữ số hàng chục của số trừ – kết quả giống hệt nhau.'}</div>`;
+  layout();
+  // ---- phép tính cột ----
+  const written = () => { const shown = st.step, cols = nc, cell = (v, cls = '') => `<td class="${cls}">${v}</td>`;
+    const dig = (n, k) => n >= Math.pow(10, k) || (k === 0) ? dtDig(n, k) : '';
+    const curK = shown < nc ? shown : -1, rowOf = (n, sign) => `<tr><td class="dtop">${sign}</td>${range(0, cols - 1).reverse().map(k => cell(dig(n, k), k === curK ? 'cur' : '')).join('')}</tr>`;
+    const carry = `<tr class="dtcar"><td></td>${range(0, cols - 1).reverse().map(k => cell(k > 0 && k <= shown && P.steps[k - 1].cout ? (add ? '1' : '1') : '', k === curK ? 'cur' : '')).join('')}</tr>`;
+    const resRow = `<tr class="dtres"><td></td>${range(0, cols - 1).reverse().map(k => { const top = P.res < Math.pow(10, k) && k > 0; return cell(k < shown && !top ? P.steps[k].d : '', k === curK ? 'cur' : ''); }).join('')}</tr>`;
+    return `<table class="dtt">${carry}${rowOf(a, '')}${rowOf(b, add ? '+' : '−')}<tr class="dtline"><td></td>${range(1, cols).map(() => '<td></td>').join('')}</tr>${resRow}</table>
+      ${shown >= nc ? `<div class="dtfin">${a} ${add ? '+' : '−'} ${b} = <b>${P.res}</b></div>` : ''}`; };
+  const sayBox = $('#dtsay');
+  const showText = (wr, kh) => { sayBox.innerHTML = `${wr ? `<div>✏️ <b>Viết:</b> ${wr}</div>` : ''}${kh ? `<div>🧱 <b>Khối:</b> ${kh}</div>` : ''}`; };
+  $('#dtw').innerHTML = written();
+  showText(st.step === 0 ? `Đặt tính: viết ${a} ở trên, ${b} ở dưới sao cho <b>các chữ số cùng hàng thẳng cột</b> với nhau. Tính <b>từ phải sang trái</b>, bắt đầu từ hàng đơn vị.` : st.step >= nc ? `Vậy <b>${a} ${add ? '+' : '−'} ${b} = ${P.res}</b>.` : '', '');
+  // dựng lại trạng thái khối cho các bước đã qua (không hoạt hình)
+  const doStep = (s, anim) => new Promise(resolve => {
+    const S = P.steps[s], k = S.k, W = anim ? ddLater : (f => f());
+    const T = anim ? [0, 700, 1400, 2100, 2800] : [0, 0, 0, 0, 0];
+    if (add) {
+      blocks.filter(o => o.k === k && (o.row === 'A' || o.row === 'B')).forEach(o => o.row = 'R');
+      if (anim) layout();
+      const inCol = () => blocks.filter(o => o.k === k && o.row === 'R');
+      if (S.cout) {
+        W(() => { inCol().slice(0, 10).forEach(o => o.glow = true); if (anim) layout(); }, T[1]);
+        W(() => { inCol().filter(o => o.glow).forEach(o => { o.row = 'M'; }); if (anim) layout(); }, T[2]);
+        W(() => { const ms = blocks.filter(o => o.row === 'M'); const mx = ms[0]?.x, my = ms[0]?.y; ms.forEach(o => o.dead = true); const nb = mk(['u', 'r', 'f'][k + 1], 'R', k + 1); nb.sx = mx; nb.sy = my - (k === 0 ? 70 : 60); nb.glow = true; layout(); W(() => { nb.glow = false; if (anim) layout(); resolve(); }, anim ? 800 : 0); if (!anim) resolve(); }, T[3]);
+      } else W(() => { if (!anim) layout(); resolve(); }, anim ? 700 : 0);
+    } else {
+      const need = S.hasY ? S.y : 0, have = () => blocks.filter(o => o.row === 'A' && o.k === k);
+      const breakFrom = (kk, after) => {   // đổi 1 khối hàng kk+1 thành 10 khối hàng kk
+        if (!blocks.some(o => o.row === 'A' && o.k === kk + 1)) { breakFrom(kk + 1, () => breakFrom(kk, after)); return; }
+        const big = blocks.filter(o => o.row === 'A' && o.k === kk + 1).pop(); big.glow = true; big.k = kk; if (anim) layout();
+        W(() => { const bx = big.x, by = big.y; big.dead = true; for (let i = 0; i < 10; i++) { const o = mk(['u', 'r', 'f'][kk], 'A', kk); o.sx = bx + (kk === 0 ? 0 : i * 6); o.sy = by + (kk === 0 ? i * 15 : 0); } layout(); W(after, anim ? 800 : 0); }, anim ? 800 : 0); };
+      const takeAway = () => { const h = have(); h.slice(h.length - need).forEach(o => o.row = 'X'); if (anim) layout();
+        W(() => { blocks.filter(o => o.row === 'A' && o.k === k).forEach(o => o.row = 'R'); layout(); W(resolve, anim ? 700 : 0); }, anim ? 900 : 0); };
+      if (have().length < need) breakFrom(k, takeAway); else takeAway();
+    }
+  });
+  for (let s = 0; s < st.step; s++) doStep(s, false);
+  layout();
+  const blockText = s => { const S = P.steps[s], k = S.k, n = DT_COLN[k].toLowerCase(), up = DT_COLN[k + 1] ? DT_COLN[k + 1].toLowerCase() : '';
+    if (add) { const tot = S.x + S.y + S.cin; return S.cout ? `gộp được ${tot} ${n} – đủ 10 ${n} thì <b>bó thành 1 ${up}</b>, chuyển sang hàng ${up}; còn lại ${S.d} ${n}.` : `gộp lại được ${tot} ${n}.`; }
+    const need = S.hasY ? S.y : 0; return S.cout ? `có ${S.x} ${n}, không đủ bớt ${need} → <b>đổi 1 ${up} thành 10 ${n}</b>, được ${S.x + 10} ${n}; bớt đi ${need}, còn ${S.d}.` : need ? `có ${S.x} ${n}, bớt đi ${need}, còn ${S.x - need}.` : `giữ nguyên ${S.x} ${n}.`; };
+  const next = async () => { if (st.busy || st.step >= nc) return false; st.busy = true; const s = st.step;
+    showText(P.steps[s].t, blockText(s)); ddSay(P.steps[s].t.replace(/<[^>]+>/g, '')); $$('#dtw td.cur').forEach(td => td.classList.remove('cur'));
+    $$('#dtw tr').forEach(tr => { const tds = tr.querySelectorAll('td'); const td = tds[nc - s]; if (td) td.classList.add('cur'); });
+    await doStep(s, true); st.step++; $('#dtw').innerHTML = written(); st.busy = false;
+    if (st.step >= nc) { ddLater(() => { showText(`Vậy <b>${a} ${add ? '+' : '−'} ${b} = ${P.res}</b>.`, ''); ddSay(`Vậy ${a} ${add ? 'cộng' : 'trừ'} ${b} bằng ${P.res}`); }, 1600); }
+    return true; };
+  $('#dtnext').onclick = next;
+  $('#dtauto').onclick = async () => { if (st.step >= nc) { st.step = 0; DD.dat(box); ddLater(() => $('#dtauto') && $('#dtauto').click(), 300); return; } const go = async () => { if (await next()) ddLater(go, 2600); }; go(); };
+  $('#dtrs').onclick = () => { st.step = 0; DD.dat(box); };
+  $('#dtnew').onclick = () => { Object.assign(st, dtGen(st.m), {step: 0}); DD.dat(box); };
+  $$('[data-dtm]').forEach(x => x.onclick = () => { st.m = x.dataset.dtm; Object.assign(st, dtGen(st.m), {step: 0}); DD.dat(box); });
+  $('#dtgo').onclick = () => { const A = parseInt($('#dta').value), B = parseInt($('#dtb').value), o = $('#dtop').value === '+' ? '+' : '-';
+    if (!(A >= 0 && B >= 0)) return toast('Con nhập đủ hai số nhé'); if (A > 999 || B > 999) return toast('Lớp 2 tính trong phạm vi 1000 thôi'); if (o === '+' && A + B > 999) return toast('Tổng phải nhỏ hơn 1000'); if (o === '-' && A < B) return toast('Số bị trừ phải lớn hơn số trừ');
+    Object.assign(st, {a: A, b: B, op: o, step: 0}); DD.dat(box); };
+};
+DD_TOOLS.splice(DD_TOOLS.findIndex(x => x[0] === 'frame') + 1, 0, ['dat', '🧮', 'Đặt tính cộng, trừ có nhớ', 'Gộp khối đơn vị, bó 10 thành 1 chục (nhớ 1), đổi 1 chục khi trừ']);
+Object.assign(DD_SK, {cong21: 'dat', cong22: 'dat', tru21: 'dat', tru22: 'dat', cong1000: 'dat', tru1000: 'dat'});
+/* =====================================================================
+   🎱 BỐC BÓNG – CHẮC CHẮN, CÓ THỂ, KHÔNG THỂ (Bài 66)
+   ===================================================================== */
+const KN_COL = {do: ['đỏ', '#ef4444'], xanh: ['xanh', '#3b82f6'], vang: ['vàng', '#facc15'], tim: ['tím', '#a855f7']};
+const KN_ANS = ['chắc chắn', 'có thể', 'không thể'];
+const knAns = (bx, c) => !bx[c] ? 'không thể' : Object.entries(bx).every(([k, v]) => !v || k === c) ? 'chắc chắn' : 'có thể';
+function knBoxSVG(bx, seed) {
+  const balls = []; Object.entries(bx).forEach(([k, v]) => { for (let i = 0; i < v; i++) balls.push(k); });
+  let s = seed; const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  const order = balls.map(b => [b, rnd()]).sort((x, y) => x[1] - y[1]).map(x => x[0]);
+  const pos = order.map((k, i) => [110 + (i % 6) * 36 + (Math.floor(i / 6) % 2) * 18, 222 - Math.floor(i / 6) * 32]);
+  return `<svg viewBox="0 0 420 300" class="ddsvg knsvg"><path d="M70 120 L95 250 L325 250 L350 120 Z" fill="#f5e1c4"/><g id="knballs">${order.map((k, i) => `<circle cx="${pos[i][0]}" cy="${pos[i][1]}" r="16" fill="${KN_COL[k][1]}" stroke="#1f2a44" stroke-width="2"/><circle cx="${pos[i][0] - 5}" cy="${pos[i][1] - 6}" r="4" fill="#fff" opacity=".6"/>`).join('')}</g>
+    <path d="M70 120 L95 250 L325 250 L350 120" fill="none" stroke="#7c4a1c" stroke-width="5" stroke-linejoin="round"/><path d="M60 120 L360 120" stroke="#7c4a1c" stroke-width="8" stroke-linecap="round"/>
+    <text x="210" y="280" text-anchor="middle" font-size="18" font-weight="800" fill="#7c4a1c">Hộp có ${balls.length} quả bóng</text>
+    <g id="kndraw" opacity="0"><text id="knhand" x="210" y="70" text-anchor="middle" font-size="52">✊</text><circle id="knb" cx="210" cy="90" r="18" stroke="#1f2a44" stroke-width="2"/></g></svg>`;
+}
+DD.kn = box => {
+  const st = UI.kn || (UI.kn = {bx: {do: 3, xanh: 2, vang: 0, tim: 0}, c: 'do', seed: 7, quiz: false, tally: null, picked: null});
+  ddClear();
+  const bx = st.bx, total = Object.values(bx).reduce((x, y) => x + y, 0), ans = knAns(bx, st.c), cname = KN_COL[st.c][0];
+  const dot = k => `<i class="kndot" style="background:${KN_COL[k][1]}"></i>`;
+  box.innerHTML = `<div class="ddgrid2"><div class="ddcol"><div id="knbox">${knBoxSVG(bx, st.seed)}</div>
+      ${st.quiz ? '' : `<div class="ddbtns" style="justify-content:center">${Object.keys(KN_COL).map(k => `<span class="numctl">${dot(k)} <button class="btn ghost sm" data-knm="${k}">−</button><b>${bx[k]}</b><button class="btn ghost sm" data-knp="${k}">+</button></span>`).join('')}</div>`}</div>
+    <div class="ddcol"><div class="frlines"><div>Bạn Mai nhắm mắt, bốc <b>1 quả bóng</b> trong hộp.</div>
+      <div>Mai <b>___</b> bốc được bóng <b>${dot(st.c)} ${cname}</b>.</div>
+      ${st.quiz ? '' : `<div class="ddbtns">Hỏi về bóng: ${Object.keys(KN_COL).map(k => `<button class="btn ${k === st.c ? 'toan' : 'ghost'} sm" data-knc="${k}">${dot(k)} ${KN_COL[k][0]}</button>`).join('')}</div>`}</div>
+      <div class="ddbtns">${KN_ANS.map(x => `<button class="btn ${st.picked === x ? (x === ans ? 'ok' : 'bad') : 'ghost'}" data-kna="${x}">${x[0].toUpperCase() + x.slice(1)}</button>`).join('')}</div>
+      <div class="ddbtns"><button class="btn toan" id="kngo" ${total ? '' : 'disabled'}>🎬 Bốc thử 10 lần</button><button class="btn sun" id="knq">🎯 Đố hộp khác</button></div>
+      <div class="kntally" id="kntally">${st.tally ? st.tally.map(k => dot(k)).join('') : ''}</div>
+      <div class="ddch" id="ddch"></div>
+      <div class="note small">📌 <b>Chắc chắn</b>: trong hộp <b>chỉ có</b> bóng màu đó. <b>Có thể</b>: trong hộp có bóng màu đó <b>và cả màu khác</b>. <b>Không thể</b>: trong hộp <b>không có</b> bóng màu đó.</div></div></div>`;
+  const why = () => ans === 'chắc chắn' ? `Trong hộp chỉ có bóng ${cname} nên Mai <b>chắc chắn</b> bốc được bóng ${cname}.` : ans === 'không thể' ? `Trong hộp không có quả bóng ${cname} nào nên Mai <b>không thể</b> bốc được bóng ${cname}.` : `Trong hộp có bóng ${cname} và cả bóng màu khác nên Mai <b>có thể</b> bốc được bóng ${cname} (cũng có thể không).`;
+  $$('[data-kna]').forEach(b => b.onclick = () => { st.picked = b.dataset.kna; if (st.picked === ans) { ddWin('Đúng rồi! ' + ans); DD.kn(box); ddCh('✅ ' + why() + ' Bấm <b>🎬 Bốc thử 10 lần</b> để kiểm chứng.'); } else { DD.kn(box); ddCh('❌ Chưa đúng. Nhìn kỹ trong hộp có những màu nào nhé.', 'Chưa đúng, con nhìn kỹ trong hộp nhé'); } });
+  $$('[data-knp]').forEach(b => b.onclick = () => { if (total >= 12) return toast('Hộp đầy rồi (tối đa 12 quả)'); bx[b.dataset.knp]++; st.picked = null; st.tally = null; DD.kn(box); });
+  $$('[data-knm]').forEach(b => b.onclick = () => { if (bx[b.dataset.knm] > 0) bx[b.dataset.knm]--; st.picked = null; st.tally = null; DD.kn(box); });
+  $$('[data-knc]').forEach(b => b.onclick = () => { st.c = b.dataset.knc; st.picked = null; st.tally = null; DD.kn(box); });
+  $('#knq').onclick = () => { const ks = Object.keys(KN_COL), kind = pick(['cc', 'ct', 'kt']), c = pick(ks), nb = {do: 0, xanh: 0, vang: 0, tim: 0};
+    if (kind === 'cc') nb[c] = R(3, 6); else { const o = pick(ks.filter(k => k !== c)); nb[o] = R(2, 4); if (kind === 'ct') nb[c] = R(1, 4); else { const o2 = pick(ks.filter(k => k !== c && k !== o)); nb[o2] = R(0, 3); } }
+    Object.assign(st, {bx: nb, c, seed: R(1, 9999), quiz: true, picked: null, tally: null}); DD.kn(box); ddSay(`Mai bốc một quả bóng. Mai chắc chắn, có thể hay không thể bốc được bóng ${KN_COL[c][0]}?`); };
+  $('#kngo').onclick = () => { const bag = []; Object.entries(bx).forEach(([k, v]) => { for (let i = 0; i < v; i++) bag.push(k); }); st.tally = []; $('#kntally').innerHTML = ''; $('#kngo').disabled = true;
+    const g = $('#kndraw'), ball = $('#knb'), hand = $('#knhand');
+    for (let i = 0; i < 10; i++) ddLater(() => { const k = pick(bag); ball.setAttribute('fill', KN_COL[k][1]); g.setAttribute('opacity', 1); g.style.transition = 'none'; g.style.transform = 'translateY(120px)'; void g.getBoundingClientRect(); g.style.transition = 'transform .45s ease-out'; g.style.transform = 'translateY(0)';
+      ddLater(() => { st.tally.push(k); $('#kntally').insertAdjacentHTML('beforeend', dot(k)); }, 450); }, 200 + i * 900);
+    ddLater(() => { g.setAttribute('opacity', 0); $('#kngo').disabled = false; const got = st.tally.filter(k => k === st.c).length;
+      ddCh(`🎯 Bốc 10 lần thì được bóng ${cname} <b>${got}</b> lần. ${got === 10 ? 'Lần nào cũng được → <b>chắc chắn</b>.' : got === 0 ? 'Không lần nào được → <b>không thể</b>.' : 'Lúc được, lúc không → <b>có thể</b>.'}`); ddSay(`Được bóng ${cname} ${got} lần trên 10 lần`); }, 200 + 10 * 900 + 400); };
+  if (st.picked === ans) ddCh('✅ ' + why());
+};
+DD_TOOLS.push(['kn', '🎱', 'Bốc bóng: chắc chắn – có thể – không thể', 'Đoán khả năng rồi bốc thử 10 lần để kiểm chứng']);
+Object.assign(DD_SK, {khanang: 'kn'});
 
 /* =====================================================================
    📚 ĐỀ CƯƠNG & PHIẾU CỦA CÔ – chép NGUYÊN VĂN từ tài liệu lớp gửi
