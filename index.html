@@ -16,7 +16,7 @@
 <title>Lớp 2 Vui Học – Toán · Tiếng Việt · Tiếng Anh</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Dancing+Script:wght@500;700&display=swap&subset=vietnamese" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@600;700;800&family=Dancing+Script:wght@500;700&display=swap&subset=vietnamese" rel="stylesheet">
 <style>
 :root{
   --bg:#f6f8fc;--card:#fff;--ink:#1f2a44;--muted:#64708a;--line:#e3e8f2;
@@ -820,6 +820,148 @@ line.lndraw[stroke-dasharray="7 6"]{animation:none}
 .cac{aspect-ratio:1;border:none;background:#fff7ed;font:900 clamp(12px,3.4vw,22px) sans-serif;cursor:pointer;padding:0}
 .cac.x{color:#2563eb}.cac.o{color:#e11d48}.cac.last{background:#fef08a}.cac.win{background:#bbf7d0}
 .cx{color:#2563eb}.co{color:#e11d48}
+
+/* =====================================================================
+   🎨 GIAO DIỆN MỚI – tông kem ấm, bo tròn, nút cam đỏ (lấy cảm hứng từ ảnh mẫu)
+   ===================================================================== */
+:root{--bg:#fdf6ec;--card:#fff;--ink:#3b2a20;--muted:#8a7461;--line:#f1e2cd;--r:22px;--accent:#e2452b;
+  --toan:#2f6fde;--toan-l:#e9f0ff;--tv:#e2553a;--tv-l:#fff0ea;--ta:#16975a;--ta-l:#e6f6ec;--sun:#f6b417;
+  --sh:0 4px 0 #f2e1c9,0 14px 30px rgba(150,95,40,.08)}
+html,body{background-color:var(--bg);background-image:radial-gradient(#f4e4cd 1.1px,transparent 1.3px);background-size:24px 24px}
+h1,h2,h3,.ghsec h2,.sutitle h1{font-family:'Baloo 2',Nunito,system-ui,sans-serif;letter-spacing:-.2px;line-height:1.2}
+h1{font-weight:800}h2,h3{font-weight:800}
+header.top{background:rgba(255,250,243,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);box-shadow:0 4px 18px rgba(150,95,40,.06)}
+.brand{font-family:'Baloo 2',Nunito,sans-serif;font-size:1.25rem}
+.brand .logo{background:linear-gradient(145deg,#ff8a5b,#e2452b);border-radius:14px;box-shadow:0 3px 0 #b8341f;font-family:'Baloo 2',Nunito,system-ui,sans-serif}
+.pill{background:#fff;border:1px solid var(--line);box-shadow:0 2px 0 #f2e1c9}
+#tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:2px 0 12px}
+#tabs button{flex:0 1 auto;background:#fff;color:#5b4433;border:1px solid var(--line);border-radius:999px;padding:7px 15px;box-shadow:0 3px 0 #f2e1c9;font-weight:800;grid-column:auto}
+#tabs button:hover{background:#fff6ea;transform:translateY(-1px)}
+#tabs button.on{background:linear-gradient(180deg,#f2694c,#e2452b);color:#fff;border-color:#c93a22;box-shadow:0 3px 0 #a92f19}
+@media(max-width:700px){#tabs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:10px;margin:0 -12px;padding-left:12px;padding-right:12px}#tabs button{flex:0 0 auto;padding:6px 12px;font-size:.9rem}}
+.card{border-radius:var(--r);border:1px solid var(--line);box-shadow:var(--sh)}
+.btn{border-radius:14px;background:linear-gradient(180deg,#f2694c,#e2452b);box-shadow:0 4px 0 #a92f19}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.btn.ghost{background:#fff;color:#5b4433;border:1px solid var(--line);box-shadow:0 3px 0 #f2e1c9}
+.btn.toan{background:linear-gradient(180deg,#4a86f0,#2f6fde);box-shadow:0 4px 0 #1f4fb0}.btn.tv{background:linear-gradient(180deg,#f2694c,#e2553a);box-shadow:0 4px 0 #a93a22}.btn.ta{background:linear-gradient(180deg,#22b06c,#16975a);box-shadow:0 4px 0 #0e6b3f}
+.btn.sun{background:linear-gradient(180deg,#ffc93d,#f6b417);box-shadow:0 4px 0 #c98a07}.btn.ok{background:linear-gradient(180deg,#22b06c,#16975a);box-shadow:0 4px 0 #0e6b3f}
+.chip{border-color:var(--line);background:#fff;color:#5b4433}.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.speak{border-radius:999px}
+.hero{position:relative;overflow:hidden;color:var(--ink)!important;background:linear-gradient(110deg,#fff1de,#fffaf3 55%,#ffe8cc)!important;border:1px solid #f3dcbd;box-shadow:0 6px 0 #f0d6b2,0 18px 36px rgba(150,95,40,.10);border-radius:28px}
+.hero>*{position:relative;z-index:1}
+.hero::after{content:'';position:absolute;right:-10px;bottom:-6px;width:260px;height:120px;z-index:0;opacity:.6;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 150'%3E%3Cpath d='M0 150 C40 90 80 110 120 80 C160 50 200 100 240 70 C270 50 300 70 320 60 L320 150 Z' fill='%23f6dcb8'/%3E%3Cpath d='M60 150 C110 110 150 130 200 105 C240 85 280 110 320 100 L320 150 Z' fill='%23efc999'/%3E%3Cg transform='translate(250 118)'%3E%3Cpath d='M0 -34 C14 -22 14 -4 0 2 C-14 -4 -14 -22 0 -34Z' fill='%23f7a8c6'/%3E%3Cpath d='M0 2 C-26 0 -30 -18 -24 -28 C-12 -20 -6 -8 0 2Z M0 2 C26 0 30 -18 24 -28 C12 -20 6 -8 0 2Z' fill='%23f490b8'/%3E%3C/g%3E%3C/svg%3E") no-repeat right bottom/contain}
+.hero h1,.hero .small,.hero div{color:inherit}
+.hero .big{background:#fff;border-radius:22px;width:84px;height:84px;display:grid;place-items:center;box-shadow:0 4px 0 #f0d6b2;font-size:2.6rem}
+.hero.toan h1{color:#1f4fb0!important}.hero.tv h1{color:#c2410c!important}.hero.ta h1{color:#0e6b3f!important}.hero.ot h1{color:#be123c!important}.hero.game h1{color:#6d28d9!important}.hero.tn h1{color:#b45309!important}.hero.dd h1{color:#0e7490!important}.hero.kch-hero h1{color:#b45309!important}
+.hero .rankbar{background:#f3dcbd}
+.sec{margin-bottom:20px}
+.subj-card{border-radius:24px}.subj-card .ico{background:#fff6ea;border-radius:18px;width:64px;height:64px;display:grid;place-items:center}
+footer.foot{background:transparent}
+/* banner trang chủ & Sử Việt */
+.homehero,.suhero{display:grid!important;grid-template-columns:minmax(280px,1fr) minmax(0,1.25fr);gap:0;padding:0!important;align-items:stretch}
+.homehero::after,.suhero::after{display:none}
+.suhero{position:relative;overflow:hidden;border-radius:30px;background:linear-gradient(110deg,#fff1de,#fffaf3 50%,#ffe8cc);border:1px solid #f3dcbd;box-shadow:0 6px 0 #f0d6b2,0 18px 36px rgba(150,95,40,.10)}
+.sutext{padding:30px 10px 26px 34px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.sutag{align-self:flex-start;background:#ffe6a8;color:#7c4a03;font-weight:800;border-radius:999px;padding:5px 14px;font-size:.9rem}
+.sutext h1{font-size:clamp(2.1rem,4.4vw,3.6rem);line-height:1.02;margin:0;color:#3b2a20}.sutext h1 em{font-style:normal;color:var(--accent)}
+.sutext p{margin:0;color:#6b5546;font-size:1.05rem}
+.suart{min-height:260px;position:relative;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%);mask-image:linear-gradient(90deg,transparent,#000 18%)}
+.suart .suscene{position:absolute;inset:0;width:100%;height:100%}
+.subig{background:linear-gradient(180deg,#f2694c,#e2452b)!important;box-shadow:0 5px 0 #a92f19!important;color:#fff!important;font-size:1.08rem;padding:12px 22px;border-radius:16px}
+.subig.sm{font-size:.95rem;padding:8px 14px}
+.suround,.sutext .speak,.suquiz .speak{width:46px;height:46px;border-radius:50%!important;border:1px solid var(--line);background:#fff;box-shadow:0 3px 0 #f2e1c9;display:inline-grid;place-items:center;font-size:1.15rem;padding:0;cursor:pointer}
+.suround.big{width:58px;height:58px;font-size:1.5rem;background:linear-gradient(180deg,#f2694c,#e2452b);color:#fff;border-color:#c93a22;box-shadow:0 4px 0 #a92f19}
+.homerank{background:#ffffffb3;border:1px solid #f3dcbd;border-radius:16px;padding:8px 12px;font-size:.95rem;max-width:460px}
+.suprog{display:flex;gap:14px;flex-wrap:wrap;color:#6b5546;font-size:.92rem}
+@media(max-width:820px){.homehero,.suhero{grid-template-columns:1fr}.suart{order:-1;min-height:190px;aspect-ratio:16/8;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent);mask-image:linear-gradient(180deg,#000 80%,transparent)}.sutext{padding:4px 18px 20px}}
+/* tab con của Sử */
+.sutabs{display:flex;gap:8px;flex-wrap:wrap}.sutabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-weight:800;color:#5b4433;box-shadow:0 3px 0 #f2e1c9}.sutabs button.on{background:#3b2a20;color:#fff;border-color:#3b2a20;box-shadow:0 3px 0 #1d140f}
+@media(max-width:700px){.sutabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.sutabs button{flex:0 0 auto}}
+.suhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.suhead h2{margin:0;font-size:1.7rem}
+.susel{border:1px solid var(--line);border-radius:14px;padding:8px 12px;background:#fff;font-weight:700;box-shadow:0 3px 0 #f2e1c9}
+.sugrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+.sucard{background:#fff;border:1px solid var(--line);border-radius:24px;padding:8px;text-align:left;font:inherit;color:inherit;cursor:pointer;box-shadow:0 5px 0 #f0dcc0,0 14px 28px rgba(150,95,40,.07);transition:transform .15s}
+.sucard:hover{transform:translateY(-3px)}
+.suthumb{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/9;background:#fde7c8}.suthumb .suscene{width:100%;height:100%}
+.sunum,.suok,.sucat{position:absolute;top:10px;font-size:.82rem;font-weight:800;border-radius:999px;padding:3px 11px}
+.sunum{left:10px;background:#fffaf2;color:#7c4a03}.suok{right:10px;background:#16975a;color:#fff}.sucat{left:10px;top:auto;bottom:10px;color:#fff;font-size:.74rem}
+.sucb{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 10px 8px}.sucb b{display:block;font-family:'Baloo 2',Nunito,system-ui,sans-serif;font-size:1.25rem;line-height:1.2}.sucb span{color:var(--muted);font-size:.9rem}.sucb i{font-style:normal;margin:0 4px}
+.suarrow{flex:0 0 auto;width:42px;height:42px;border-radius:50%;background:#fff0e8;color:var(--accent)!important;display:grid;place-items:center;font-weight:900;font-size:1.2rem!important}
+.sucard.mini .sucb b{font-size:1rem}.sucard.used{opacity:.4}
+.sustop{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.sutitle{flex:1;min-width:220px}.sutitle h1{margin:0;font-size:clamp(1.5rem,3.4vw,2.2rem)}.sunum2{background:#ffe6a8;color:#7c4a03;border-radius:999px;padding:2px 10px;font-weight:800;font-size:.85rem}.sumeta{color:var(--muted);font-weight:700}
+/* trình chiếu */
+.suplayer{max-width:min(1040px,calc((100vh - 300px) * 1.78 + 20px));min-width:min(100%,560px);margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:26px;padding:10px;box-shadow:var(--sh)}
+.sustage{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#fde7c8}
+.sustage .suscene{position:absolute;inset:0;width:100%;height:100%}
+.suscene.in{animation:suFadeIn .7s ease both}.suscene.out{animation:suFadeOut .6s ease both}
+@keyframes suFadeIn{from{opacity:0}}@keyframes suFadeOut{to{opacity:0}}
+.sucap{font-size:clamp(1.05rem,2.2vw,1.35rem);line-height:1.55;padding:14px 10px 6px;min-height:4.6em;color:#3b2a20;font-weight:600}
+.sucap span{transition:background .2s;border-radius:6px;padding:1px 2px}.sucap span.on{background:#ffe6a8}
+.suctl{display:flex;align-items:center;gap:10px;padding:4px 6px 6px;flex-wrap:wrap}
+.sudots{flex:1;display:flex;gap:6px;justify-content:center}.sudots button{width:14px;height:14px;border-radius:50%;border:none;background:#f1e2cd;padding:0;cursor:pointer}.sudots button.past{background:#f6b98f}.sudots button.on{background:var(--accent);width:30px;border-radius:8px}
+.suend{position:absolute;inset:0;background:#3b2a2088;display:grid;place-items:center;z-index:5;animation:suFadeIn .4s}.suendbox{background:#fffaf3;border-radius:24px;padding:20px 26px;text-align:center;max-width:90%}
+.sufact{background:#fff7e0;border:1px dashed #f6c343;border-radius:16px;padding:10px 14px;margin-top:14px}
+/* đọc truyện */
+.suread .surp{display:grid;grid-template-columns:220px 1fr;gap:14px;align-items:center;margin:12px 0;padding-bottom:12px;border-bottom:1px dashed var(--line)}
+@media(max-width:640px){.suread .surp{grid-template-columns:1fr}}
+.surimg{border-radius:16px;overflow:hidden;aspect-ratio:16/9}.surimg .suscene{width:100%;height:100%}
+.suread p{font-size:1.22rem;line-height:1.75;margin:0}.sus{cursor:pointer;border-radius:6px;padding:1px 2px}.sus:hover{background:#fff1d6}.sus.on{background:#ffe6a8}
+/* luyện nói, đố */
+.suwords{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px}
+.suword{background:#fffaf3;border:1px solid var(--line);border-radius:20px;padding:14px;text-align:center;display:flex;flex-direction:column;gap:8px}
+.suwk{font-family:'Baloo 2',Nunito,system-ui,sans-serif;font-size:2rem;font-weight:800;color:var(--accent)}.suwm{color:#6b5546}.suwr{min-height:1.4em;font-weight:700}
+.suquiz .suq{font-size:1.45rem;margin:12px 0}.suopts{display:grid;gap:10px}
+.suopt{border:2px solid var(--line);background:#fff;border-radius:16px;padding:12px 16px;font:inherit;font-size:1.12rem;font-weight:700;text-align:left;cursor:pointer;box-shadow:0 3px 0 #f2e1c9;color:inherit}
+.suopt:hover:not(:disabled){border-color:#f6b98f}.suopt.ok{border-color:#16975a;background:#e6f6ec}.suopt.no{border-color:#dc2626;background:#fef2f2}
+.sufb{margin:12px 0;font-weight:800;font-size:1.1rem}.sufb.ok{color:#16975a}.sufb.no{color:#b91c1c}
+.sumode{text-align:center}
+.suordrow{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;min-height:30px}.suordp{background:#e6f6ec;border-radius:999px;padding:4px 12px;font-weight:700}
+.suord{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px}
+/* dòng thời gian */
+.sutl{position:relative;display:flex;flex-direction:column;gap:12px;padding-left:4px}
+.sutl::before{content:'';position:absolute;left:118px;top:8px;bottom:8px;width:4px;background:linear-gradient(#a855f7,#e2452b,#16975a);border-radius:4px}
+.sutli{display:grid;grid-template-columns:100px 28px 1fr;align-items:center;gap:0;border:none;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.sutly{font-family:'Baloo 2',Nunito,system-ui,sans-serif;font-weight:800;color:#b45309;text-align:right;padding-right:10px;font-size:1.02rem}.sutli.tt .sutly{color:#7c3aed;font-size:.88rem}
+.sutld{width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid var(--accent);justify-self:center;z-index:1}.sutli.tt .sutld{border-color:#a855f7}
+.sutlc{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:6px 12px 6px 6px;box-shadow:0 3px 0 #f2e1c9;margin-left:8px}
+.sutlimg{width:96px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;flex:0 0 auto}.sutlimg .suscene{width:100%;height:100%}.sutlico{width:54px;height:54px;border-radius:14px;background:#fff6ea;display:grid;place-items:center;font-size:1.8rem;flex:0 0 auto}
+.sutli.now .sutld{border-color:#16975a}
+@media(max-width:560px){.sutl::before{left:86px}.sutli{grid-template-columns:70px 28px 1fr}.sutly{font-size:.85rem}.sutlimg{width:70px}}
+/* em có biết */
+.sufacts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.sufc{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:0 4px 0 #f2e1c9}
+.sufci{width:64px;height:64px;flex:0 0 auto;border-radius:18px;background:linear-gradient(145deg,#fff1de,#ffe0b8);display:grid;place-items:center;font-size:2.1rem}
+.sufct{font-family:'Baloo 2',Nunito,system-ui,sans-serif;font-weight:800;font-size:1.2rem;display:flex;align-items:center;gap:8px;justify-content:space-between}.sufct .speak{width:36px;height:36px;font-size:.95rem}.sufcb{margin:4px 0 6px;color:#4b3a2e}
+/* hiệu ứng tranh */
+.suscene .a-bob{animation:suBob 2.6s ease-in-out infinite}.suscene .a-bob2{animation:suBob 2.6s ease-in-out -1.3s infinite}@keyframes suBob{50%{transform:translateY(-6px)}}
+.suscene .a-walk{animation:suBob 1.1s ease-in-out infinite}.suscene .a-march{animation:suBob .7s ease-in-out infinite}
+.suscene .a-gallop{animation:suGal .55s ease-in-out infinite}@keyframes suGal{50%{transform:translateY(-10px) rotate(-1.5deg)}}
+.suscene .a-float{animation:suFloat 4.5s ease-in-out infinite}@keyframes suFloat{50%{transform:translate(8px,-14px) rotate(-2deg)}}
+.suscene .a-flag{transform-box:fill-box;transform-origin:0 50%;animation:suFlag 1.8s ease-in-out infinite}@keyframes suFlag{50%{transform:skewY(5deg) scaleX(.94)}}
+.suscene .a-wave{animation:suWave 7s linear infinite}.suscene .a-wave2{animation:suWave 11s linear infinite reverse}@keyframes suWave{to{transform:translateX(-110px)}}
+.suscene .a-drift{animation:suDrift 30s linear infinite alternate}@keyframes suDrift{to{transform:translateX(60px)}}
+.suscene .a-sway{transform-box:fill-box;transform-origin:50% 100%;animation:suSway 4s ease-in-out infinite}@keyframes suSway{50%{transform:rotate(1.6deg)}}
+.suscene .a-pulse{transform-box:fill-box;transform-origin:50% 50%;animation:suPulse 2.6s ease-in-out infinite}@keyframes suPulse{50%{transform:scale(1.1)}}
+.suscene .a-rock{transform-box:fill-box;transform-origin:50% 100%;animation:suRock 3.2s ease-in-out infinite}@keyframes suRock{50%{transform:rotate(-2deg) translateY(-4px)}}
+.suscene .a-smoke{animation:suSmoke 3s ease-out infinite}@keyframes suSmoke{to{transform:translate(-30px,-40px);opacity:0}}
+.suscene .a-hearts{animation:suHeart 2.4s ease-in-out infinite}@keyframes suHeart{50%{transform:translateY(-18px)}}
+.suscene .a-surge{animation:suSurge 3.6s ease-in-out infinite}.suscene .a-surge2{animation:suSurge2 3.6s ease-in-out infinite}@keyframes suSurge{50%{transform:translateY(-90px)}}@keyframes suSurge2{50%{transform:translateY(-100px)}}
+.suscene .a-sail-r{animation:suSailR 9s linear both}.suscene .a-sail-r2{animation:suSailR 9s linear .6s both}@keyframes suSailR{from{transform:translateX(-120px)}to{transform:translateX(160px)}}
+.suscene .a-crash{transform-box:fill-box;transform-origin:50% 100%;animation:suCrash 2.4s ease-out both}.suscene .a-crash2{transform-box:fill-box;transform-origin:50% 100%;animation:suCrash2 2.4s ease-out .4s both}
+@keyframes suCrash{to{transform:rotate(12deg) translateY(30px)}}@keyframes suCrash2{to{transform:rotate(-10deg) translateY(36px)}}
+.suscene .a-sink{animation:suSink 3s ease-in-out .6s both}@keyframes suSink{to{transform:translateY(28px)}}
+.suscene .a-runaway{animation:suRun 3s ease-in 1s both}@keyframes suRun{to{transform:translateX(420px)}}
+.suscene .a-squeeze{transform-box:fill-box;transform-origin:50% 50%;animation:suSq 2.4s ease-in-out infinite}@keyframes suSq{50%{transform:scale(1.25,.6)}}
+.suscene .a-march-r{animation:suSailR 10s linear both}
+.suscene .a-firework{transform-box:fill-box;transform-origin:50% 50%;animation:suFw 1.8s ease-out infinite}@keyframes suFw{0%{transform:scale(.1);opacity:1}80%{opacity:1}100%{transform:scale(1.2);opacity:0}}
+.suscene .in-l{animation:suInL 1.3s cubic-bezier(.2,.9,.3,1) both}.suscene .in-r{animation:suInR 1.3s cubic-bezier(.2,.9,.3,1) both}.suscene .in-up{animation:suInU 1.2s cubic-bezier(.2,.9,.3,1) both}.suscene .in-fade{animation:suFadeIn 1.8s ease .4s both}
+@keyframes suInL{from{transform:translateX(-520px);opacity:0}}@keyframes suInR{from{transform:translateX(520px);opacity:0}}@keyframes suInU{from{transform:translateY(240px);opacity:0}}
+.suscene .in-grow{transform-box:fill-box;transform-origin:50% 100%;animation:suGrow 1.8s cubic-bezier(.3,1.6,.5,1) .6s both}@keyframes suGrow{from{transform:scale(.4)}}
+.suscene .in-fly{animation:suFly 5s ease-in 1.2s both}@keyframes suFly{to{transform:translate(360px,-560px) scale(.5);opacity:0}}
+.suscene .in-flyup{animation:suFlyUp 3s cubic-bezier(.2,.8,.3,1) both}@keyframes suFlyUp{from{transform:translateY(380px) scale(.6);opacity:0}}
+.suscene .kb{transform-box:fill-box;transform-origin:50% 50%;animation:suKB 16s ease-out both}@keyframes suKB{to{transform:scale(1.06)}}
+.suscene.still *,.suthumb .suscene *,.surimg .suscene *,.sutlimg .suscene *{animation:none!important}
+@media(prefers-reduced-motion:reduce){.suscene *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -844,6 +986,7 @@ line.lndraw[stroke-dasharray="7 6"]{animation:none}
       <button data-tab="tn">🏆 Trạng Nguyên</button>
       <button data-tab="thi">📝 Đề ôn thi</button>
       <button data-tab="phieu">🖨️ Phiếu in</button>
+      <button data-tab="su">📜 Sử Việt vui</button>
       <button data-tab="the">📇 Thẻ cần nhớ</button>
       <button data-tab="ph">📊 Phụ huynh</button>
     </nav>
@@ -6619,6 +6762,529 @@ VIEWS.game = arg => {
   $$('[data-ghl]').forEach(b => b.onclick = () => { S.playLim = +b.dataset.ghl; save(); go('game'); });
   const qi = $('#ghq'); qi.oninput = () => { UI.ghQ = qi.value; clearTimeout(qi._t); qi._t = setTimeout(() => { go('game'); const n = $('#ghq'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 350); };
 };
+
+/* =====================================================================
+   🎨 THƯ VIỆN TRANH SỬ VIỆT (SVG tự vẽ) – nhân vật chibi, con vật, cảnh vật
+   Toạ độ nhân vật: (0,0) là chân, đầu ở khoảng y = -130
+   ===================================================================== */
+const SU_DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <radialGradient id="suSkin" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#ffe8d6"/><stop offset=".7" stop-color="#fcd2b4"/><stop offset="1" stop-color="#f2b896"/></radialGradient>
+  <linearGradient id="suGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1a8"/><stop offset=".45" stop-color="#f6c343"/><stop offset="1" stop-color="#c98a12"/></linearGradient>
+  <linearGradient id="suGoldH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c98a12"/><stop offset=".5" stop-color="#ffe27a"/><stop offset="1" stop-color="#c98a12"/></linearGradient>
+  <linearGradient id="suGrey" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b7c0ca"/><stop offset="1" stop-color="#7d8794"/></linearGradient>
+  <linearGradient id="suSteel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b7280"/><stop offset="1" stop-color="#2d333b"/></linearGradient>
+  <linearGradient id="suSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5bc0eb"/><stop offset="1" stop-color="#1d6fa3"/></linearGradient>
+  <linearGradient id="suRiver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#2b86c5"/></linearGradient>
+  <linearGradient id="suM1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd8a5"/><stop offset="1" stop-color="#5aa469"/></linearGradient>
+  <linearGradient id="suM2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fbf7a"/><stop offset="1" stop-color="#2f7d47"/></linearGradient>
+  <linearGradient id="suM3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c4e3d0"/><stop offset="1" stop-color="#8fbfa6"/></linearGradient>
+  <linearGradient id="suRoof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8573a"/><stop offset="1" stop-color="#a8321e"/></linearGradient>
+  <linearGradient id="suWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9cdb6"/><stop offset="1" stop-color="#a99a7e"/></linearGradient>
+  <linearGradient id="suWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9763f"/><stop offset="1" stop-color="#7a4520"/></linearGradient>
+  <radialGradient id="suSun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff7c2"/><stop offset=".6" stop-color="#ffd76a"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="suLotus" cx=".5" cy=".8" r=".9"><stop offset="0" stop-color="#fff0f5"/><stop offset=".6" stop-color="#f9a8c9"/><stop offset="1" stop-color="#e5679b"/></radialGradient>
+  <radialGradient id="suBlush" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8fa3" stop-opacity=".75"/><stop offset="1" stop-color="#ff8fa3" stop-opacity="0"/></radialGradient>
+  <filter id="suSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+</defs></svg>`;
+function suEnsureDefs() { if (!document.getElementById('suDefsHost')) { const d = document.createElement('div'); d.id = 'suDefsHost'; d.innerHTML = SU_DEFS; document.body.appendChild(d); } }
+const suG = (x, y, s, inner, cls = '', flip = false) => `<g transform="translate(${x} ${y}) scale(${flip ? -s : s} ${s})"><g class="${cls}">${inner}</g></g>`;
+/* ---------------- NHÂN VẬT CHIBI ---------------- */
+function suChibi(o = {}) {
+  const c = Object.assign({x: 0, y: 0, s: 1, flip: false, robe: '#d62f2f', robe2: '#ffd36b', trim: '#f2b134', hair: '#2a1a14', style: 'topknot', hat: '', face: 'happy', beard: false, hold: '', arm: '', anim: 'a-bob', pants: '', cape: '', flagTxt: '', flagCol: '#d62f2f', eyes: ''}, o);
+  const sk = 'url(#suSkin)';
+  let back = '', hairF = '', hat = '', item = '', itemBack = '';
+  // tóc phía sau đầu
+  if (c.style === 'bun') back = `<circle cx="0" cy="-130" r="54" fill="${c.hair}"/>`;
+  if (c.style === 'long') back = `<path d="M-56 -132 C-64 -70 -52 -48 -36 -46 L36 -46 C52 -48 64 -70 56 -132 Z" fill="${c.hair}"/>`;
+  if (c.style === 'queen') back = `<path d="M-56 -132 C-66 -60 -50 -40 -34 -40 L34 -40 C50 -40 66 -60 56 -132 Z" fill="${c.hair}"/>`;
+  // mái tóc phía trước
+  const bangs = `<path d="M-53 -122 C-58 -186 58 -186 53 -122 C46 -146 30 -152 14 -144 C6 -158 -12 -158 -20 -146 C-34 -152 -48 -144 -53 -122 Z" fill="${c.hair}"/>`;
+  if (c.style === 'bun') hairF = bangs + `<circle cx="-40" cy="-176" r="21" fill="${c.hair}"/><circle cx="40" cy="-176" r="21" fill="${c.hair}"/><circle cx="-40" cy="-176" r="21" fill="#fff" opacity=".08"/>
+    <g fill="#ffd34d"><circle cx="-30" cy="-190" r="8"/><circle cx="50" cy="-190" r="8"/></g><g fill="#e8452f"><circle cx="-30" cy="-190" r="3.5"/><circle cx="50" cy="-190" r="3.5"/></g>
+    <path d="M-54 -170 q-16 22 -6 44 M54 -170 q16 22 6 44" stroke="#d62f2f" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+  else if (c.style === 'long' || c.style === 'queen') hairF = bangs + (c.style === 'queen' ? `<ellipse cx="0" cy="-184" rx="26" ry="18" fill="${c.hair}"/>` : '');
+  else if (c.style === 'topknot') hairF = `<path d="M-53 -124 C-56 -186 56 -186 53 -124 C46 -150 -46 -150 -53 -124 Z" fill="${c.hair}"/><circle cx="0" cy="-184" r="15" fill="${c.hair}"/>`;
+  else if (c.style === 'short') hairF = `<path d="M-53 -120 C-60 -190 60 -190 53 -120 C48 -140 38 -150 26 -146 L18 -160 L8 -146 L-6 -162 L-14 -146 L-28 -158 L-34 -144 C-44 -146 -50 -136 -53 -120 Z" fill="${c.hair}"/>`;
+  else if (c.style === 'kid') hairF = `<path d="M-53 -122 C-58 -186 58 -186 53 -122 C44 -150 -44 -150 -53 -122 Z" fill="${c.hair}"/><path d="M-6 -176 q8 -18 18 -14" stroke="${c.hair}" stroke-width="8" fill="none" stroke-linecap="round"/>`;
+  // mũ
+  if (c.hat === 'crown') hat = `<path d="M-46 -150 Q0 -166 46 -150 L42 -172 Q0 -192 -42 -172 Z" fill="url(#suGold)" stroke="#a86b0c" stroke-width="2"/><path d="M-36 -172 Q0 -214 36 -172 Z" fill="url(#suGold)" stroke="#a86b0c" stroke-width="2"/>
+    <circle cx="0" cy="-166" r="7" fill="#e8452f" stroke="#fff3" stroke-width="2"/><g fill="#e8452f"><circle cx="-26" cy="-162" r="3.5"/><circle cx="26" cy="-162" r="3.5"/></g><path d="M-8 -200 L0 -214 L8 -200 Z" fill="#e8452f"/>
+    <path d="M-46 -158 q-26 -4 -40 -20 q18 2 40 8 Z M46 -158 q26 -4 40 -20 q-18 2 -40 8 Z" fill="url(#suGold)" stroke="#a86b0c" stroke-width="1.5"/>`;
+  if (c.hat === 'official') hat = `<ellipse cx="0" cy="-166" rx="46" ry="30" fill="#22252b"/><path d="M-48 -152 Q0 -138 48 -152 L48 -146 Q0 -132 -48 -146 Z" fill="#3a3e46"/><ellipse cx="-74" cy="-160" rx="26" ry="8" fill="#22252b" transform="rotate(-12 -74 -160)"/><ellipse cx="74" cy="-160" rx="26" ry="8" fill="#22252b" transform="rotate(12 74 -160)"/><rect x="-8" y="-178" width="16" height="8" rx="3" fill="url(#suGold)"/>`;
+  if (c.hat === 'general') hat = `<path d="M-52 -138 C-56 -200 56 -200 52 -138 Z" fill="${c.helm || '#3d4f7a'}" stroke="#1e2a44" stroke-width="2"/><path d="M-54 -140 Q0 -126 54 -140 L54 -150 Q0 -136 -54 -150 Z" fill="url(#suGold)"/><path d="M0 -190 L0 -206" stroke="url(#suGold)" stroke-width="6"/>
+    <path d="M0 -206 C-22 -222 -24 -250 -8 -262 C-4 -244 10 -238 6 -214 Z" fill="#e23b2e"/><circle cx="0" cy="-172" r="9" fill="url(#suGold)"/>`;
+  if (c.hat === 'queen') hat = `<path d="M-50 -150 Q0 -170 50 -150 L46 -162 Q0 -182 -46 -162 Z" fill="url(#suGold)" stroke="#a86b0c" stroke-width="1.5"/><path d="M-18 -170 L0 -206 L18 -170 Z" fill="url(#suGold)" stroke="#a86b0c" stroke-width="1.5"/><circle cx="0" cy="-180" r="6" fill="#e8452f"/>
+    <g fill="url(#suGold)" stroke="#a86b0c" stroke-width="1"><circle cx="-40" cy="-160" r="9"/><circle cx="40" cy="-160" r="9"/></g><path d="M-40 -152 l-6 34 M40 -152 l6 34" stroke="#f6c343" stroke-width="3"/><circle cx="-46" cy="-116" r="4" fill="#e8452f"/><circle cx="46" cy="-116" r="4" fill="#e8452f"/>`;
+  if (c.hat === 'nonla') hat = `<path d="M-78 -146 L0 -214 L78 -146 Q0 -132 -78 -146 Z" fill="#ecd9a0" stroke="#b9975a" stroke-width="2"/><path d="M-52 -158 L0 -206 M52 -158 L0 -206 M-26 -152 L0 -208 M26 -152 L0 -208" stroke="#c9ab6c" stroke-width="1.5"/>`;
+  if (c.hat === 'turban') hat = `<path d="M-52 -146 C-54 -184 54 -184 52 -146 Q0 -132 -52 -146 Z" fill="#2b2d33"/><path d="M-50 -158 Q0 -176 50 -158 M-48 -150 Q0 -166 48 -150" stroke="#454952" stroke-width="3" fill="none"/>`;
+  if (c.hat === 'band') hat = `<path d="M-52 -146 Q0 -162 52 -146 L52 -136 Q0 -152 -52 -136 Z" fill="#e23b2e"/><path d="M50 -142 q22 6 30 26 M50 -140 q14 14 14 34" stroke="#e23b2e" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+  if (c.hat === 'scholar') hat = `<path d="M-46 -150 Q0 -164 46 -150 L40 -186 Q0 -196 -40 -186 Z" fill="#1f2937"/><rect x="-44" y="-156" width="88" height="10" rx="4" fill="#374151"/>`;
+  // vật cầm tay
+  if (c.hold === 'sword') item = `<g transform="translate(54 -122) rotate(18)"><rect x="-3" y="-92" width="7" height="92" rx="3" fill="#e5edf5" stroke="#94a3b8" stroke-width="1.5"/><rect x="-14" y="-4" width="29" height="8" rx="3" fill="url(#suGold)"/><rect x="-4" y="4" width="9" height="20" rx="3" fill="#7a4520"/></g>`;
+  if (c.hold === 'flag') itemBack = `<rect x="50" y="-250" width="6" height="252" rx="3" fill="url(#suWood)"/><g class="a-flag"><path d="M56 -248 C96 -262 120 -232 160 -246 L160 -176 C120 -162 96 -192 56 -178 Z" fill="${c.flagCol}" stroke="#7f1d1d" stroke-width="2"/>${c.flagTxt ? `<text x="106" y="-202" text-anchor="middle" font-size="${c.flagSize || 28}" font-weight="900" fill="#ffd34d" font-family="Baloo 2,Nunito,sans-serif">${c.flagTxt}</text>` : ''}</g>`;
+  if (c.hold === 'reed') itemBack = `<rect x="50" y="-230" width="5" height="232" rx="2" fill="#a3a36b"/><g class="a-flag"><path d="M53 -228 C80 -250 120 -236 140 -210 C110 -214 84 -206 53 -196 Z" fill="#f5f0e1" stroke="#d6cfb5" stroke-width="2"/><path d="M60 -222 q30 -10 64 6 M60 -210 q30 -8 60 0" stroke="#e5ddc4" stroke-width="3" fill="none"/></g>`;
+  if (c.hold === 'book') item = `<g transform="translate(0 -50) rotate(-6)"><path d="M-40 -18 L0 -10 L40 -18 L40 22 L0 30 L-40 22 Z" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2"/><path d="M-36 -14 L0 -6 L36 -14 L36 18 L0 26 L-36 18 Z" fill="#fdf2d8"/><path d="M0 -6 L0 26" stroke="#c9a24a" stroke-width="2"/><path d="M-30 -4 h22 M-30 4 h22 M8 -4 h22 M8 4 h22" stroke="#c9a24a" stroke-width="2"/></g>`;
+  if (c.hold === 'scroll') item = `<g transform="translate(0 -52)"><rect x="-46" y="-16" width="92" height="34" rx="4" fill="#fdf2d8" stroke="#c9a24a" stroke-width="2"/><rect x="-52" y="-20" width="10" height="42" rx="5" fill="url(#suWood)"/><rect x="42" y="-20" width="10" height="42" rx="5" fill="url(#suWood)"/><path d="M-34 -6 h68 M-34 2 h56 M-34 10 h62" stroke="#a16207" stroke-width="2"/></g>`;
+  if (c.hold === 'spear') itemBack = `<rect x="50" y="-220" width="6" height="222" rx="3" fill="url(#suWood)"/><path d="M53 -244 L62 -218 L44 -218 Z" fill="#cbd5e1" stroke="#64748b"/><path d="M46 -216 q7 10 14 0" stroke="#e23b2e" stroke-width="5" fill="none"/>`;
+  if (c.hold === 'rod') item = `<g transform="translate(54 -122) rotate(24)"><rect x="-4" y="-110" width="9" height="130" rx="4" fill="url(#suSteel)"/></g>`;
+  if (c.hold === 'bamboo') item = `<g transform="translate(56 -124) rotate(20)"><rect x="-5" y="-120" width="10" height="150" rx="5" fill="#65a30d"/><path d="M-5 -80 h10 M-5 -40 h10 M-5 0 h10" stroke="#3f6212" stroke-width="2"/><path d="M0 -118 q-26 -10 -34 -28 M0 -110 q24 -12 30 -30" stroke="#65a30d" stroke-width="6" fill="none" stroke-linecap="round"/></g>`;
+  if (c.hold === 'orange') item = `<circle cx="-46" cy="-38" r="13" fill="#f97316"/><path d="M-46 -51 q4 -6 10 -4" stroke="#16a34a" stroke-width="3" fill="none"/>`;
+  if (c.hold === 'fan') item = `<g transform="translate(-48 -46) rotate(-20)"><path d="M0 0 L-34 -34 A48 48 0 0 1 14 -46 Z" fill="#fde68a" stroke="#b45309" stroke-width="2"/></g>`;
+  const raised = ['sword', 'rod', 'bamboo'].includes(c.hold) || c.arm === 'up';
+  const poleHold = ['flag', 'spear', 'reed'].includes(c.hold);
+  const armR = raised ? `<path d="M26 -80 C42 -92 52 -110 56 -124 L45 -129 C40 -114 32 -100 22 -92 Z" fill="${c.robe}"/><circle cx="52" cy="-126" r="9" fill="${sk}"/>`
+    : poleHold ? `<path d="M26 -82 C40 -78 50 -64 52 -52 L40 -48 C38 -58 32 -66 22 -70 Z" fill="${c.robe}"/><circle cx="53" cy="-52" r="9" fill="${sk}"/>`
+    : ['book', 'scroll'].includes(c.hold) ? `<path d="M26 -82 C40 -76 44 -60 36 -50 L26 -56 C30 -62 28 -70 22 -72 Z" fill="${c.robe}"/><circle cx="32" cy="-50" r="8" fill="${sk}"/>`
+    : c.arm === 'point' ? `<path d="M26 -82 C46 -86 64 -92 80 -100 L76 -110 C60 -104 42 -98 24 -92 Z" fill="${c.robe}"/><circle cx="82" cy="-106" r="8" fill="${sk}"/><path d="M86 -110 l10 -6" stroke="${sk}" stroke-width="6" stroke-linecap="round"/>`
+    : `<path d="M28 -80 C46 -74 56 -52 54 -38 L38 -36 C38 -50 32 -62 26 -66 Z" fill="${c.robe}"/><circle cx="46" cy="-36" r="8" fill="${sk}"/>`;
+  const armL = ['book', 'scroll'].includes(c.hold) ? `<path d="M-26 -82 C-40 -76 -44 -60 -36 -50 L-26 -56 C-30 -62 -28 -70 -22 -72 Z" fill="${c.robe}"/><circle cx="-32" cy="-50" r="8" fill="${sk}"/>`
+    : c.arm === 'wave' ? `<path d="M-26 -80 C-42 -92 -52 -110 -56 -124 L-45 -129 C-40 -114 -32 -100 -22 -92 Z" fill="${c.robe}"/><circle cx="-52" cy="-126" r="9" fill="${sk}"/>`
+    : `<path d="M-28 -80 C-46 -74 -56 -52 -54 -38 L-38 -36 C-38 -50 -32 -62 -26 -66 Z" fill="${c.robe}"/><circle cx="-46" cy="-36" r="8" fill="${sk}"/>`;
+  // mặt
+  const brave = c.face === 'brave', sur = c.face === 'surprised', sad = c.face === 'sad', calm = c.face === 'calm';
+  const eye = x => c.eyes === 'closed' ? `<path d="M${x - 8} -134 q8 7 16 0" stroke="#2a1a14" stroke-width="3.5" fill="none" stroke-linecap="round"/>` : `<ellipse cx="${x}" cy="-134" rx="${sur ? 8 : 7.5}" ry="${sur ? 11 : 10}" fill="#2a1a14"/><circle cx="${x + 2.5}" cy="-138" r="3.2" fill="#fff"/><circle cx="${x - 2.5}" cy="-130" r="1.5" fill="#fff"/>`;
+  const brow = brave ? `<path d="M-27 -150 l16 5 M27 -150 l-16 5" stroke="#2a1a14" stroke-width="4" stroke-linecap="round"/>` : sad ? `<path d="M-26 -146 l14 -4 M26 -146 l-14 -4" stroke="#2a1a14" stroke-width="3" stroke-linecap="round"/>` : `<path d="M-26 -150 q8 -5 16 0 M10 -150 q8 -5 16 0" stroke="#2a1a14" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  const mouth = (c.beard && c.face === 'happy') ? `<path d="M-9 -106 Q0 -97 9 -106" stroke="#9b2c2c" stroke-width="4" fill="none" stroke-linecap="round"/>` : sur ? `<ellipse cx="0" cy="-106" rx="6" ry="8" fill="#9b2c2c"/>` : brave ? `<path d="M-10 -108 Q0 -100 10 -108" stroke="#9b2c2c" stroke-width="4" fill="none" stroke-linecap="round"/>` : sad ? `<path d="M-9 -102 Q0 -109 9 -102" stroke="#9b2c2c" stroke-width="3.5" fill="none" stroke-linecap="round"/>` : calm ? `<path d="M-8 -107 Q0 -102 8 -107" stroke="#9b2c2c" stroke-width="3.5" fill="none" stroke-linecap="round"/>`
+    : `<path d="M-13 -110 Q0 -92 13 -110 Z" fill="#9b2c2c"/><path d="M-6 -100 Q0 -96 6 -100 Q0 -103 -6 -100" fill="#f87171"/>`;
+  const beard = c.beard ? `<path d="M-17 -113 Q-9 -121 0 -116 Q9 -121 17 -113 Q9 -114 0 -113 Q-9 -114 -17 -113 Z" fill="${c.beardCol || c.hair}"/>${c.beard === 'long' ? `<path d="M-12 -96 Q0 -58 12 -96 Q0 -90 -12 -96 Z" fill="${c.beardCol || c.hair}"/>` : ''}` : '';
+  const cape = c.cape ? `<path d="M-30 -84 C-60 -40 -62 -10 -56 0 L56 0 C62 -10 60 -40 30 -84 Z" fill="${c.cape}"/>` : '';
+  const body = `${cape}<ellipse cx="0" cy="0" rx="48" ry="9" fill="#0000002a"/>
+    <ellipse cx="-15" cy="-4" rx="13" ry="7" fill="#3b2418"/><ellipse cx="15" cy="-4" rx="13" ry="7" fill="#3b2418"/>
+    <path d="M-30 -84 C-36 -60 -44 -30 -48 -8 Q0 4 48 -8 C44 -30 36 -60 30 -84 Z" fill="${c.robe}"/>
+    <path d="M-48 -8 Q0 4 48 -8 L46 -18 Q0 -6 -46 -18 Z" fill="${c.trim}"/>
+    <path d="M-13 -84 L0 -64 L13 -84 Z" fill="${c.robe2}"/><path d="M-20 -84 L0 -60 L20 -84" stroke="${c.trim}" stroke-width="5" fill="none" stroke-linejoin="round"/>
+    <rect x="-34" y="-54" width="68" height="9" rx="4" fill="${c.robe2}"/><path d="M-2 -46 l-6 22 M2 -46 l6 22" stroke="${c.robe2}" stroke-width="4" stroke-linecap="round"/>
+    <path d="M-30 -84 C-36 -60 -40 -40 -42 -28" stroke="#ffffff22" stroke-width="6" fill="none"/>`;
+  const head = `${back}<ellipse cx="-50" cy="-122" rx="9" ry="11" fill="${sk}"/><ellipse cx="50" cy="-122" rx="9" ry="11" fill="${sk}"/><circle cx="0" cy="-128" r="52" fill="${sk}"/>
+    <ellipse cx="-28" cy="-114" rx="11" ry="7" fill="url(#suBlush)"/><ellipse cx="28" cy="-114" rx="11" ry="7" fill="url(#suBlush)"/>${eye(-18)}${eye(18)}${brow}<path d="M-2 -120 q2 3 4 0" stroke="#d99a7a" stroke-width="2.5" fill="none"/>${mouth}${beard}${hairF}${hat}`;
+  return suG(c.x, c.y, c.s, `${itemBack}${body}${armL}${head}${armR}${item}`, c.anim, c.flip);
+}
+/* ---------------- CON VẬT ---------------- */
+function suElephant(o = {}) {
+  const c = Object.assign({x: 0, y: 0, s: 1, flip: false, saddle: '#d62f2f', anim: 'a-walk', rider: '', col: 'url(#suGrey)', col2: '#8b95a1', ear: '#9aa4b0'}, o);
+  const legs = [-58, -24, 28, 60].map((lx, i) => `<rect x="${lx - 15}" y="-60" width="30" height="62" rx="13" fill="${i % 2 ? c.col2 : c.col}"/><ellipse cx="${lx}" cy="0" rx="15" ry="5" fill="#e5e7eb"/>`).join('');
+  return suG(c.x, c.y, c.s, `<ellipse cx="0" cy="2" rx="104" ry="12" fill="#0000002a"/>${legs}<ellipse cx="0" cy="-86" rx="96" ry="62" fill="${c.col}"/>
+    <path d="M70 -112 C98 -150 150 -136 150 -96 C150 -70 140 -60 130 -52 C128 -32 140 -14 152 -10 C160 -8 162 -22 154 -24" stroke="${c.col}" stroke-width="26" fill="none" stroke-linecap="round"/>
+    <circle cx="110" cy="-104" r="46" fill="${c.col}"/><path d="M84 -128 C52 -150 40 -100 54 -78 C66 -60 88 -70 92 -88 Z" fill="${c.ear}" stroke="#7d879455" stroke-width="2"/>
+    <path d="M124 -70 q20 10 26 -6" stroke="#fffbea" stroke-width="9" fill="none" stroke-linecap="round"/><ellipse cx="120" cy="-112" rx="6" ry="8" fill="#1f2937"/><circle cx="122" cy="-115" r="2.5" fill="#fff"/><ellipse cx="132" cy="-94" rx="9" ry="6" fill="url(#suBlush)"/>
+    <path d="M-60 -136 Q0 -160 52 -136 L60 -88 Q0 -70 -66 -88 Z" fill="${c.saddle}" stroke="url(#suGold)" stroke-width="6"/><path d="M-60 -88 l-4 26 M-30 -80 l-2 24 M0 -76 l0 24 M30 -80 l2 24" stroke="#f6c343" stroke-width="4"/><g fill="#f6c343">${[-64, -32, 0, 32].map(t => `<circle cx="${t}" cy="${t === 0 ? -50 : -54}" r="5"/>`).join('')}</g>
+    <path d="M-96 -90 q-20 10 -16 40" stroke="${c.col2}" stroke-width="7" fill="none" stroke-linecap="round"/>${c.rider}`, c.anim, c.flip);
+}
+function suHorse(o = {}) {
+  const c = Object.assign({x: 0, y: 0, s: 1, flip: false, anim: 'a-gallop', rider: '', iron: true}, o);
+  const col = c.iron ? 'url(#suSteel)' : '#a0673a', dk = c.iron ? '#2d333b' : '#7a4a26';
+  return suG(c.x, c.y, c.s, `<ellipse cx="0" cy="2" rx="100" ry="11" fill="#0000002a"/>
+    <path d="M-62 -70 L-74 -20 L-66 0 L-54 0 L-58 -22 L-44 -66 Z M-36 -66 L-30 -18 L-34 0 L-20 0 L-18 -20 L-20 -64 Z" fill="${dk}"/>
+    <path d="M30 -66 L24 -20 L18 0 L32 0 L38 -20 L46 -64 Z M54 -68 L72 -26 L70 0 L84 0 L86 -26 L70 -70 Z" fill="${col}"/>
+    <path d="M-80 -90 C-84 -124 -40 -128 0 -124 C40 -128 70 -126 84 -106 C92 -90 84 -64 56 -60 L-60 -58 C-80 -62 -82 -76 -80 -90 Z" fill="${col}"/>
+    <path d="M56 -110 C62 -140 76 -168 96 -180 L126 -160 C110 -150 96 -128 90 -96 Z" fill="${col}"/>
+    <path d="M92 -188 C108 -198 130 -192 136 -178 L166 -142 C172 -130 162 -118 148 -122 L118 -140 C102 -148 88 -168 92 -188 Z" fill="${col}"/>
+    <path d="M100 -190 l-6 -22 l16 12 Z" fill="${dk}"/><circle cx="122" cy="-172" r="5" fill="#fbbf24"/><circle cx="123" cy="-174" r="2" fill="#fff"/><ellipse cx="156" cy="-132" rx="4" ry="3" fill="#111"/>
+    <path d="M162 -128 q22 -8 38 4 q-16 4 -8 18 q-14 -6 -30 -12" fill="#f97316"/><path d="M164 -130 q14 -2 22 6" stroke="#fde047" stroke-width="4" fill="none"/>
+    <path d="M96 -184 C80 -190 70 -170 62 -158 C54 -146 44 -140 36 -132 C56 -126 70 -140 78 -150 C70 -132 60 -120 52 -112 C72 -114 84 -136 92 -160 Z" fill="#f97316"/><path d="M92 -180 C80 -176 72 -160 64 -150" stroke="#fde047" stroke-width="5" fill="none"/>
+    <path d="M-80 -96 C-118 -104 -132 -70 -120 -44 C-112 -62 -102 -72 -84 -78 Z" fill="#f97316"/><path d="M-84 -92 C-104 -94 -116 -76 -114 -60" stroke="#fde047" stroke-width="4" fill="none"/>${c.rider}`, c.anim, c.flip);
+}
+function suDragon(o = {}) {
+  const c = Object.assign({x: 0, y: 0, s: 1, flip: false, anim: 'a-float'}, o);
+  return suG(c.x, c.y, c.s, `<path d="M-150 30 C-120 -40 -60 40 -10 -10 C30 -50 60 -10 80 -40" stroke="#d99412" stroke-width="40" fill="none" stroke-linecap="round"/>
+    <path d="M-150 30 C-120 -40 -60 40 -10 -10 C30 -50 60 -10 80 -40" stroke="url(#suGold)" stroke-width="32" fill="none" stroke-linecap="round"/>
+    <path d="M-140 20 C-118 -26 -64 34 -14 -4 C24 -38 56 -6 76 -32" stroke="#fff3c4" stroke-width="8" fill="none" stroke-dasharray="2 12" stroke-linecap="round"/>
+    <path d="M-150 30 q-40 10 -50 -16 q20 8 30 -10 q4 20 20 26" fill="#f97316"/>${[-120, -70, -20, 30].map((t, i) => `<path d="M${t} ${i % 2 ? -24 : 4} l8 -24 l10 20" fill="#ef4444"/>`).join('')}
+    <g transform="translate(96 -62)"><path d="M-30 -10 C-34 -50 20 -62 44 -36 C60 -20 62 4 44 14 C20 26 -24 24 -30 -10 Z" fill="url(#suGold)" stroke="#c98a12" stroke-width="2"/>
+      <path d="M30 -2 C50 -8 70 0 72 12 C64 22 44 22 30 16 Z" fill="#ffe7a0" stroke="#c98a12" stroke-width="2"/><circle cx="66" cy="8" r="3" fill="#7a4a0c"/>
+      <path d="M-14 -44 C-24 -76 -6 -86 0 -60 M12 -50 C14 -84 34 -84 24 -54" stroke="#f97316" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path d="M-30 -14 C-60 -30 -64 0 -44 8 C-62 16 -48 40 -28 26" fill="#ef4444"/><ellipse cx="14" cy="-18" rx="11" ry="13" fill="#3b2410"/><circle cx="17" cy="-23" r="4.5" fill="#fff"/><circle cx="11" cy="-13" r="2" fill="#fff"/>
+      <ellipse cx="28" cy="2" rx="9" ry="5" fill="url(#suBlush)"/><path d="M40 18 C56 30 74 26 84 40 M44 14 C66 12 80 -2 96 4" stroke="#f6c343" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M34 14 q10 8 22 2" stroke="#9b2c2c" stroke-width="3" fill="none"/></g>
+    <g fill="url(#suGold)" stroke="#c98a12" stroke-width="2"><path d="M-40 14 l-14 26 l10 0 l-4 10 l14 -16 Z"/><path d="M40 -26 l-6 30 l10 -2 l0 10 l10 -20 Z"/></g>`, c.anim, c.flip);
+}
+function suTurtle(o = {}) {
+  const c = Object.assign({x: 0, y: 0, s: 1, flip: false, anim: 'a-bob', sword: false}, o);
+  return suG(c.x, c.y, c.s, `<path d="M70 -40 C100 -50 120 -36 118 -20 C116 -6 96 -4 80 -12 Z" fill="#c9b458"/><ellipse cx="100" cy="-28" rx="6" ry="7" fill="#1f2937"/><circle cx="102" cy="-30" r="2" fill="#fff"/><path d="M102 -14 q8 4 14 -2" stroke="#7a4a0c" stroke-width="3" fill="none"/>
+    <ellipse cx="0" cy="-30" rx="86" ry="44" fill="#b59a3a"/><path d="M-80 -40 C-70 -96 70 -96 80 -40 Q0 -26 -80 -40 Z" fill="url(#suGold)" stroke="#8a6d12" stroke-width="3"/>
+    <path d="M-40 -46 l20 -26 l30 0 l20 26 l-30 10 Z M-60 -42 l20 -4 M60 -42 l-20 -4 M10 -72 l0 -14" stroke="#8a6d12" stroke-width="3" fill="none"/>${c.sword ? `<g transform="translate(80 -40) rotate(-60)"><rect x="-3" y="-100" width="7" height="100" rx="3" fill="#e5edf5" stroke="#94a3b8"/><rect x="-14" y="-4" width="29" height="8" rx="3" fill="url(#suGold)"/></g>` : ''}`, c.anim, c.flip);
+}
+/* ---------------- CẢNH VẬT ---------------- */
+const suSky = (top = '#bfe6ff', bot = '#fff4dc') => `<defs><linearGradient id="suSkyG${top.slice(1)}${bot.slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bot}"/></linearGradient></defs><rect width="1280" height="720" fill="url(#suSkyG${top.slice(1)}${bot.slice(1)})"/>`;
+const suSunEl = (x = 1080, y = 140, r = 110) => `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#suSun)" class="a-pulse"/>`;
+const suCloud = (x, y, s = 1) => suG(x, y, s, `<path d="M-90 0 C-100 -40 -50 -56 -30 -36 C-20 -76 50 -76 56 -34 C86 -50 120 -20 100 0 Z" fill="#fff" opacity=".95"/>`, 'a-drift');
+const suKarst = (y = 470, col = 'url(#suM2)', seed = 0, op = 1) => { const peaks = [[-40, 230, 120], [120, 300, 150], [300, 200, 110], [430, 330, 140], [600, 240, 120], [760, 310, 160], [930, 220, 120], [1080, 300, 150], [1240, 250, 130]].map(([x, h, w]) => [x + seed * 60, h, w]);
+  return `<g opacity="${op}"><rect x="0" y="${y - 1}" width="1280" height="${721 - y}" fill="${col}"/>${peaks.map(([x, h, w]) => `<path d="M${x - w} ${y} C${x - w * .8} ${y - h * .5} ${x - w * .5} ${y - h} ${x - w * .1} ${y - h} C${x + w * .3} ${y - h * 1.02} ${x + w * .6} ${y - h * .6} ${x + w} ${y} Z" fill="${col}"/>`).join('')}</g>`; };
+const suHills = (y = 520, col = 'url(#suM1)') => `<path d="M0 ${y} C200 ${y - 90} 380 ${y - 20} 560 ${y - 60} C760 ${y - 110} 960 ${y - 30} 1280 ${y - 80} L1280 720 L0 720 Z" fill="${col}"/>`;
+const suGround = (y = 560, col = '#9fd38a', col2 = '#7cbf6a') => `<path d="M0 ${y} C300 ${y - 30} 900 ${y + 20} 1280 ${y - 20} L1280 720 L0 720 Z" fill="${col}"/><path d="M0 ${y + 60} C400 ${y + 30} 800 ${y + 80} 1280 ${y + 40} L1280 720 L0 720 Z" fill="${col2}"/>`;
+const suWater = (y = 520, grad = 'url(#suSea)') => `<rect x="0" y="${y}" width="1280" height="${720 - y}" fill="${grad}"/><g class="a-wave">${range(0, 13).map(i => `<path d="M${i * 110 - 110} ${y + 30 + (i % 3) * 40} q27 -14 55 0 t55 0" stroke="#ffffff88" stroke-width="5" fill="none" stroke-linecap="round"/>`).join('')}</g><g class="a-wave2">${range(0, 13).map(i => `<path d="M${i * 120 - 60} ${y + 110 + (i % 2) * 50} q30 -14 60 0 t60 0" stroke="#ffffff55" stroke-width="5" fill="none" stroke-linecap="round"/>`).join('')}</g>`;
+const suLotus = (x, y, s = 1) => suG(x, y, s, `<ellipse cx="0" cy="10" rx="60" ry="14" fill="#4d9a52"/><ellipse cx="0" cy="8" rx="52" ry="10" fill="#6fbf6a"/><path d="M0 -60 C24 -40 24 -6 0 4 C-24 -6 -24 -40 0 -60 Z" fill="url(#suLotus)"/><path d="M0 4 C-44 0 -50 -30 -40 -46 C-20 -34 -10 -14 0 4 Z" fill="url(#suLotus)"/><path d="M0 4 C44 0 50 -30 40 -46 C20 -34 10 -14 0 4 Z" fill="url(#suLotus)"/><path d="M0 4 C-30 6 -56 -10 -62 -22 C-36 -24 -16 -10 0 4 Z" fill="#f7b7d0"/><path d="M0 4 C30 6 56 -10 62 -22 C36 -24 16 -10 0 4 Z" fill="#f7b7d0"/>`, 'a-sway');
+const suBamboo = (x, y, s = 1) => suG(x, y, s, range(0, 4).map(i => { const bx = i * 22 - 44, h = 260 + (i % 2) * 60; return `<rect x="${bx}" y="${-h}" width="13" height="${h}" rx="6" fill="${i % 2 ? '#4d7c0f' : '#65a30d'}"/>${range(1, 5).map(k => `<rect x="${bx - 1}" y="${-k * h / 5}" width="15" height="4" fill="#365314"/>`).join('')}<path d="M${bx + 6} ${-h} q-30 -10 -40 -34 M${bx + 6} ${-h + 30} q30 -8 44 -30 M${bx + 6} ${-h + 80} q-26 -2 -40 -22" stroke="#65a30d" stroke-width="9" fill="none" stroke-linecap="round"/>`; }).join(''), 'a-sway');
+const suTree = (x, y, s = 1) => suG(x, y, s, `<path d="M-14 0 C-10 -60 -18 -110 -8 -150 L12 -150 C18 -110 12 -60 16 0 Z" fill="url(#suWood)"/><circle cx="-60" cy="-170" r="70" fill="#4f9d55"/><circle cx="50" cy="-180" r="80" fill="#5cad5f"/><circle cx="-10" cy="-240" r="76" fill="#6cbf6a"/><circle cx="-20" cy="-250" r="40" fill="#8fd18a" opacity=".7"/>`, 'a-sway');
+const suHouse = (x, y, s = 1) => suG(x, y, s, `<rect x="-80" y="-80" width="160" height="80" fill="#e8c78f"/><rect x="-18" y="-56" width="36" height="56" fill="#7a4520"/><path d="M-110 -70 L0 -150 L110 -70 Z" fill="#c9a15a" stroke="#9a7334" stroke-width="3"/><path d="M-80 -86 L0 -142 L80 -86" stroke="#b08440" stroke-width="3" fill="none"/>`);
+function suGate(x, y, s = 1) {   // cổng thành – mái cong hai tầng
+  const roof = (w, yy, h) => `<path d="M${-w - 34} ${yy + 6} Q${-w} ${yy - 4} ${-w + 20} ${yy - h} L${w - 20} ${yy - h} Q${w} ${yy - 4} ${w + 34} ${yy + 6} Q${w + 10} ${yy + 2} ${w} ${yy + 10} L${-w} ${yy + 10} Q${-w - 10} ${yy + 2} ${-w - 34} ${yy + 6} Z" fill="url(#suRoof)" stroke="#7f1d1d" stroke-width="3"/><path d="M${-w - 34} ${yy + 6} q-10 -14 -2 -26 M${w + 34} ${yy + 6} q10 -14 2 -26" stroke="url(#suRoof)" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M${-w + 20} ${yy - h} L${w - 20} ${yy - h}" stroke="url(#suGold)" stroke-width="6"/>`;
+  return suG(x, y, s, `<rect x="-250" y="-170" width="500" height="170" fill="url(#suWall)" stroke="#8c7b5e" stroke-width="3"/>${range(0, 8).map(i => `<rect x="${-250 + i * 58.5}" y="-190" width="32" height="22" fill="url(#suWall)" stroke="#8c7b5e" stroke-width="2"/>`).join('')}
+    ${range(0, 5).map(i => `<path d="M-250 ${-140 + i * 30} H250" stroke="#b5a688" stroke-width="2"/>`).join('')}<path d="M-60 0 L-60 -90 A60 60 0 0 1 60 -90 L60 0 Z" fill="#3b2a20"/><path d="M-50 0 L-50 -90 A50 50 0 0 1 50 -90 L50 0 Z" fill="#5b3a26"/>
+    <rect x="-170" y="-290" width="340" height="100" fill="#c94a2c"/>${range(0, 6).map(i => `<rect x="${-160 + i * 58}" y="-282" width="30" height="80" fill="#8a2a17"/><rect x="${-156 + i * 58}" y="-278" width="22" height="72" fill="#f3c46b"/>`).join('')}
+    ${roof(190, -290, 60)}<rect x="-110" y="-380" width="220" height="40" fill="#c94a2c"/>${roof(130, -380, 46)}<path d="M-12 -428 L0 -452 L12 -428 Z" fill="url(#suGold)"/>`);
+}
+function suPagoda(x, y, s = 1) {   // chùa Một Cột
+  return suG(x, y, s, `<rect x="-14" y="-140" width="28" height="140" fill="#b8a888"/><rect x="-80" y="-170" width="160" height="34" fill="#9a3412"/><rect x="-66" y="-232" width="132" height="62" fill="#7c2d12"/>${range(0, 4).map(i => `<rect x="${-58 + i * 32}" y="-224" width="20" height="46" fill="#f3c46b"/>`).join('')}
+    <path d="M-120 -226 Q-90 -236 -70 -270 L70 -270 Q90 -236 120 -226 Q90 -230 70 -228 L-70 -228 Q-90 -230 -120 -226 Z" fill="url(#suRoof)" stroke="#7f1d1d" stroke-width="3"/><path d="M-120 -226 q-8 -14 0 -24 M120 -226 q8 -14 0 -24" stroke="url(#suRoof)" stroke-width="7" fill="none"/><path d="M-30 -270 L0 -300 L30 -270" fill="url(#suGold)"/>`);
+}
+function suBoat(o = {}) {
+  const c = Object.assign({x: 0, y: 0, s: 1, flip: false, col: 'url(#suWood)', sail: '#f5e6c8', anim: 'a-rock', crew: '', dragon: true}, o);
+  return suG(c.x, c.y, c.s, `${c.sail ? `<rect x="-6" y="-250" width="10" height="210" fill="#6b3d1c"/><path d="M4 -246 C70 -230 90 -150 80 -70 L4 -70 Z" fill="${c.sail}" stroke="#b9975a" stroke-width="3"/><path d="M10 -200 h60 M10 -150 h70 M10 -110 h70" stroke="#d9c49a" stroke-width="3"/>` : ''}${c.crew}
+    <path d="M-170 -60 L170 -60 C160 -20 120 10 0 10 C-120 10 -160 -20 -170 -60 Z" fill="${c.col}" stroke="#5b3416" stroke-width="3"/><path d="M-160 -44 H160" stroke="#d6a36a" stroke-width="4"/>${range(0, 6).map(i => `<circle cx="${-120 + i * 48}" cy="-26" r="8" fill="#f6c343" stroke="#a86b0c" stroke-width="2"/>`).join('')}
+    ${c.dragon ? `<path d="M160 -60 C190 -90 200 -120 186 -140 C210 -132 222 -104 206 -80 C214 -78 220 -70 214 -60 Z" fill="url(#suGold)" stroke="#a86b0c" stroke-width="2"/><circle cx="196" cy="-118" r="4" fill="#7f1d1d"/>` : ''}`, c.anim, c.flip);
+}
+const suStakes = (x, y, n = 7, gap = 70, show = 1) => `<g class="${show < 1 ? 'a-rise' : ''}">${range(0, n - 1).map(i => `<path d="M${x + i * gap - 9} ${y} L${x + i * gap - 9} ${y - 60 - (i % 3) * 14} L${x + i * gap} ${y - 86 - (i % 3) * 14} L${x + i * gap + 9} ${y - 60 - (i % 3) * 14} L${x + i * gap + 9} ${y} Z" fill="#5b3416" stroke="#2f1a0b" stroke-width="2"/><path d="M${x + i * gap - 5} ${y - 66 - (i % 3) * 14} L${x + i * gap} ${y - 86 - (i % 3) * 14} L${x + i * gap + 5} ${y - 66 - (i % 3) * 14} Z" fill="#94a3b8"/>`).join('')}</g>`;
+const suVNFlag = (x, y, s = 1) => suG(x, y, s, `<rect x="-4" y="-190" width="7" height="190" rx="3" fill="#a3a3a3"/><g class="a-flag"><rect x="3" y="-188" width="120" height="80" fill="#da251d"/><path d="M63 -168 l7 21 h22 l-18 13 l7 21 l-18 -13 l-18 13 l7 -21 l-18 -13 h22 Z" fill="#ffde00"/></g>`);
+const suDrum = (x, y, s = 1) => suG(x, y, s, `<ellipse cx="0" cy="0" rx="120" ry="40" fill="#8a6d3b"/><rect x="-120" y="-60" width="240" height="60" fill="#a37f45"/><ellipse cx="0" cy="-60" rx="120" ry="40" fill="url(#suGold)" stroke="#8a6d12" stroke-width="3"/><ellipse cx="0" cy="-60" rx="80" ry="26" fill="none" stroke="#8a6d12" stroke-width="2"/><ellipse cx="0" cy="-60" rx="44" ry="14" fill="none" stroke="#8a6d12" stroke-width="2"/>${range(0, 11).map(i => { const a = i / 12 * Math.PI * 2; return `<path d="M0 -60 L${Math.cos(a) * 30} ${-60 + Math.sin(a) * 10}" stroke="#8a6d12" stroke-width="3"/>`; }).join('')}`);
+const suCrowd = (x, y, n = 10, gap = 60, s = .45) => range(0, n - 1).map(i => suChibi({x: x + i * gap, y: y + (i % 2) * 14, s, robe: ['#2563eb', '#16a34a', '#d97706', '#be185d', '#475569'][i % 5], style: ['topknot', 'bun', 'kid', 'long', 'short'][i % 5], hat: i % 3 === 0 ? 'nonla' : '', anim: i % 2 ? 'a-bob' : 'a-bob2', arm: i % 4 === 0 ? 'wave' : ''})).join('');
+const suSoldiers = (x, y, n = 5, gap = 70, s = .5, col = '#2b5c9e', flip = false) => range(0, n - 1).map(i => suChibi({x: x + i * gap, y: y + (i % 2) * 10, s, robe: col, robe2: '#e5e7eb', trim: '#94a3b8', hat: 'general', helm: col, hold: 'spear', face: 'brave', anim: 'a-march', flip})).join('');
+const suBlossom = (x, y, s = 1, col = '#f9a8c9') => suG(x, y, s, `<path d="M0 0 C40 -20 80 -20 140 -60 M60 -26 C80 -50 90 -70 120 -90" stroke="#6b3d1c" stroke-width="7" fill="none" stroke-linecap="round"/>${[[40, -20], [80, -36], [120, -56], [140, -66], [96, -66], [118, -92], [60, -40]].map(([a, b]) => `<g transform="translate(${a} ${b})">${range(0, 4).map(k => `<ellipse cx="0" cy="-8" rx="6" ry="9" fill="${col}" transform="rotate(${k * 72})"/>`).join('')}<circle r="3" fill="#fde047"/></g>`).join('')}`, 'a-sway');
+const suShip = (x, y, s = 1) => suG(x, y, s, `<path d="M-260 -60 L260 -60 L220 20 L-230 20 Z" fill="#1f2937"/><path d="M-260 -60 L260 -60 L254 -44 L-254 -44 Z" fill="#b91c1c"/><rect x="-180" y="-130" width="300" height="70" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>${range(0, 7).map(i => `<circle cx="${-150 + i * 40}" cy="-96" r="9" fill="#7dd3fc" stroke="#475569" stroke-width="2"/>`).join('')}
+    <rect x="-40" y="-220" width="44" height="92" fill="#d97706"/><rect x="-40" y="-220" width="44" height="14" fill="#1f2937"/><g class="a-smoke"><circle cx="-18" cy="-250" r="20" fill="#cbd5e1"/><circle cx="-40" cy="-290" r="26" fill="#e2e8f0"/><circle cx="-70" cy="-330" r="30" fill="#f1f5f9"/></g>
+    <rect x="160" y="-200" width="6" height="140" fill="#475569"/><path d="M166 -198 l40 10 l-40 10 Z" fill="#da251d"/>`, 'a-rock');
+const suBanhChung = (x, y, s = 1) => suG(x, y, s, `<rect x="-60" y="-110" width="120" height="110" rx="8" fill="#3f8f3a"/><rect x="-60" y="-110" width="120" height="110" rx="8" fill="none" stroke="#2c6b2a" stroke-width="4"/><path d="M-20 -110 V0 M20 -110 V0 M-60 -72 H60 M-60 -36 H60" stroke="#d9c49a" stroke-width="6"/>`);
+const suBanhGiay = (x, y, s = 1) => suG(x, y, s, `<ellipse cx="0" cy="-30" rx="60" ry="34" fill="#f8fafc" stroke="#e2e8f0" stroke-width="3"/><ellipse cx="-18" cy="-42" rx="18" ry="8" fill="#fff"/><ellipse cx="0" cy="-2" rx="70" ry="8" fill="#6fbf6a"/>`);
+const suScene = (inner, cls = '', vb = '0 0 1280 720', par = 'xMidYMid slice') => `<svg viewBox="${vb}" class="suscene ${cls}" preserveAspectRatio="${par}"><g class="kb">${inner}</g></svg>`;
+
+/* =====================================================================
+   📜 SỬ VIỆT VUI – 17 câu chuyện (truyền thuyết + lịch sử) & kiến thức "Em có biết?"
+   Lời kể do app biên soạn ngắn gọn cho học sinh lớp 2; chỗ là truyền thuyết/giai thoại đều ghi rõ.
+   ===================================================================== */
+const C_ = suChibi, I_ = (cls, inner) => `<g class="${cls}">${inner}</g>`;
+const KING = o => C_(Object.assign({hat: 'crown', robe: '#f2c230', robe2: '#e8452f', trim: '#c98a12', beard: true}, o));
+const SU_CAT = {tt: ['Truyền thuyết', '#a855f7'], dn: ['Dựng nước – giữ nước', '#e2452b'], vua: ['Các vị vua', '#d97706'], dnh: ['Danh nhân', '#0891b2'], hd: ['Thời Bác Hồ', '#16a34a']};
+const SU_ST = [
+  {id: 'con-rong', thumb: 1, t: 'Con Rồng cháu Tiên', y: 'Truyền thuyết', sy: -2879, cat: 'tt', words: [['đồng bào', 'những người cùng một bọc trứng, cùng một dân tộc'], ['Văn Lang', 'tên nước đầu tiên của người Việt'], ['con Rồng cháu Tiên', 'người Việt tự hào có tổ tiên là Rồng và Tiên']],
+    quiz: [['Lạc Long Quân sống ở đâu?', ['Dưới biển', 'Trên núi', 'Trên trời'], 0], ['Âu Cơ sinh ra bọc bao nhiêu trứng?', ['Một trăm', 'Năm mươi', 'Mười'], 0], ['Nước đầu tiên của người Việt tên là gì?', ['Văn Lang', 'Đại Việt', 'Âu Lạc'], 0]],
+    fact: 'Hằng năm, ngày mùng 10 tháng 3 âm lịch là ngày Giỗ Tổ Hùng Vương.',
+    sc: [{s: () => suSky() + suSunEl() + suCloud(260, 110) + suKarst(470, 'url(#suM3)', 1, .8) + suKarst(500) + suWater(500) + suDragon({x: 360, y: 330, s: .8}) + I_('in-r', C_({x: 960, y: 520, s: 1.1, style: 'long', robe: '#ec4899', robe2: '#fde68a', trim: '#f9a8d4', arm: 'wave'})), t: 'Ngày xưa, Lạc Long Quân là con của thần Rồng, sống dưới biển, sức khoẻ phi thường. Âu Cơ là nàng tiên xinh đẹp sống trên núi cao.'},
+      {s: () => suSky('#ffe6ef', '#fff5e6') + suHills(560) + suLotus(150, 690) + suLotus(1130, 690, 1.1) + I_('in-l', C_({x: 520, y: 640, s: 1.2, robe: '#0e7490', robe2: '#fde68a', cape: '#f6c343', face: 'happy'})) + I_('in-r', C_({x: 760, y: 640, s: 1.2, style: 'long', robe: '#ec4899', robe2: '#fde68a', trim: '#f9a8d4', flip: true})) + I_('a-hearts', '<text x="640" y="300" font-size="70" text-anchor="middle">💕</text>'), t: 'Hai người gặp nhau, thương yêu nhau và kết thành vợ chồng.'},
+      {s: () => suSky('#fff1d6', '#fffaf0') + suGround(560) + range(0, 19).map(i => `<ellipse cx="${380 + (i % 10) * 56}" cy="${470 + Math.floor(i / 10) * 60}" rx="24" ry="30" fill="#fffdf6" stroke="#e7d9b8" stroke-width="3" class="a-bob${i % 2 ? '2' : ''}"/>`).join('') + suCrowd(330, 700, 9, 75, .42) + C_({x: 1100, y: 640, s: 1.1, style: 'long', robe: '#ec4899', robe2: '#fde68a', trim: '#f9a8d4', flip: true}), t: 'Âu Cơ sinh ra một bọc trăm trứng, nở ra một trăm người con khoẻ mạnh, đẹp đẽ.'},
+      {s: () => suSky() + suKarst(460, 'url(#suM2)', 0, 1) + suGround(600) + `<rect x="0" y="460" width="560" height="260" fill="url(#suSea)"/>` + I_('in-l', suCrowd(120, 640, 4, 70, .42) + C_({x: 420, y: 650, s: .9, robe: '#0e7490', robe2: '#fde68a', cape: '#f6c343', arm: 'point', flip: true})) + I_('in-r', suCrowd(780, 680, 4, 70, .42) + C_({x: 1120, y: 680, s: .9, style: 'long', robe: '#ec4899', robe2: '#fde68a', trim: '#f9a8d4', arm: 'point'})), t: 'Lạc Long Quân đưa năm mươi người con xuống biển, Âu Cơ đưa năm mươi người con lên núi, chia nhau cai quản các vùng đất.'},
+      {s: () => suSky('#cfe9ff', '#fff1d6') + suKarst(480, 'url(#suM3)', 0, .8) + suHills(580) + suGate(980, 610, .7) + KING({x: 480, y: 660, s: 1.25, arm: 'up'}) + suCrowd(120, 705, 4, 80, .45) + suVNFlag(700, 640, .9).replace(/#da251d/g, '#e2452b').replace(/<path d="M63 -168[^>]*\/>/, ''), t: 'Người con trưởng lên làm vua, gọi là vua Hùng, đặt tên nước là Văn Lang. Vì thế người Việt Nam tự hào là con Rồng cháu Tiên và thân thiết gọi nhau là đồng bào.'}]},
+  {id: 'thanh-giong', thumb: 4, t: 'Thánh Gióng', y: 'Truyền thuyết', sy: -2000, cat: 'tt', words: [['tráng sĩ', 'người đàn ông khoẻ mạnh, có chí lớn'], ['sứ giả', 'người được vua sai đi làm việc'], ['vươn vai', 'duỗi thẳng hai tay, người cao lên']],
+    quiz: [['Lên ba tuổi, cậu bé làng Gióng thế nào?', ['Chưa biết nói, biết cười', 'Đã biết đọc sách', 'Rất hay hát'], 0], ['Khi roi sắt gãy, Gióng lấy gì đánh giặc?', ['Những cụm tre', 'Cây gậy gỗ', 'Hòn đá'], 0], ['Đánh tan giặc, Gióng đi đâu?', ['Bay về trời', 'Về làng làm ruộng', 'Đi học chữ'], 0]],
+    fact: 'Hội Gióng ở đền Phù Đổng và đền Sóc (Hà Nội) được UNESCO ghi danh là di sản văn hoá phi vật thể của nhân loại năm 2010.',
+    sc: [{s: () => suSky('#fde7c8', '#fff7e6') + suGround(560) + suHouse(300, 570) + suBamboo(80, 600, .8) + suTree(1120, 610, .8) + C_({x: 640, y: 660, s: 1.05, style: 'bun', hat: 'nonla', robe: '#7c5c3a', robe2: '#f5e6c8', trim: '#a07a50', face: 'sad'}) + C_({x: 800, y: 670, s: .6, style: 'kid', robe: '#a3a3a3', eyes: 'closed', face: 'calm'}), t: 'Đời vua Hùng thứ sáu, ở làng Gióng có một cậu bé đã lên ba mà vẫn chưa biết nói, chưa biết cười, đặt đâu nằm đấy.'},
+      {s: () => suSky('#fde7c8', '#fff7e6') + suGround(560) + suHouse(220, 570) + I_('in-r', C_({x: 960, y: 660, s: 1.05, hat: 'official', robe: '#1e3a5f', robe2: '#f8fafc', hold: 'scroll', flip: true, face: 'calm'})) + C_({x: 520, y: 670, s: .66, style: 'kid', robe: '#a3a3a3', face: 'surprised'}) + '<g class="a-hearts"><text x="560" y="420" font-size="44">💬</text></g>', t: 'Giặc Ân kéo đến xâm lược. Vua sai sứ giả đi khắp nơi tìm người tài. Bỗng cậu bé cất tiếng nói: “Mẹ ra mời sứ giả vào đây!”'},
+      {s: () => suSky('#fde7c8', '#fff7e6') + suGround(560) + suHouse(1020, 570, .8) + suCrowd(150, 700, 5, 80, .5) + `<g transform="translate(640 600)"><ellipse cx="0" cy="0" rx="80" ry="20" fill="#7a4520"/><path d="M-70 0 Q0 60 70 0 Z" fill="#5b3416"/><ellipse cx="0" cy="-6" rx="66" ry="16" fill="#fff"/><text x="0" y="-30" font-size="40" text-anchor="middle" class="a-bob">🍚</text></g>` + C_({x: 820, y: 680, s: .8, style: 'kid', robe: '#a3a3a3', face: 'happy'}), t: 'Cậu bé xin vua làm cho ngựa sắt, roi sắt và áo giáp sắt. Bà con làng xóm góp gạo nuôi cậu. Cậu ăn bao nhiêu cũng không no, lớn nhanh như thổi.'},
+      {s: () => suSky('#dbeafe', '#fff7e6') + suGround(580) + suBamboo(150, 620, .9) + I_('in-grow', C_({x: 640, y: 690, s: 1.5, style: 'topknot', hat: 'band', robe: '#4b5563', robe2: '#cbd5e1', trim: '#94a3b8', face: 'brave', arm: 'up'})) + '<g class="a-pulse"><text x="900" y="260" font-size="80">✨</text><text x="330" y="300" font-size="60">✨</text></g>', t: 'Cậu bé vươn vai một cái, bỗng trở thành một tráng sĩ cao lớn, oai phong lẫm liệt.'},
+      {s: () => suSky('#fecaca', '#fff1d6') + suGround(590, '#b9d98a', '#93c26a') + suBamboo(1150, 640, .9) + suBamboo(900, 640, .7) + I_('in-l', suHorse({x: 520, y: 660, s: 1.05, rider: C_({x: 0, y: -112, s: .78, hat: 'general', helm: '#4b5563', robe: '#4b5563', robe2: '#cbd5e1', trim: '#94a3b8', hold: 'bamboo', face: 'brave', anim: ''})})), t: 'Tráng sĩ cưỡi ngựa sắt xông ra trận, ngựa phun lửa. Roi sắt gãy, tráng sĩ nhổ những cụm tre bên đường quật vào giặc. Giặc tan chạy.'},
+      {s: () => suSky('#fbcfe8', '#fff1d6') + suCloud(300, 140) + suCloud(900, 100, .8) + suKarst(560, 'url(#suM2)', 2) + I_('in-fly', suHorse({x: 640, y: 480, s: .8, rider: C_({x: 0, y: -112, s: .78, hat: 'general', helm: '#4b5563', robe: '#4b5563', robe2: '#cbd5e1', trim: '#94a3b8', face: 'happy', anim: ''})})), t: 'Đánh tan giặc, tráng sĩ cưỡi ngựa lên đỉnh núi Sóc rồi bay về trời. Vua phong là Phù Đổng Thiên Vương, nhân dân lập đền thờ.'}]},
+  {id: 'son-tinh', thumb: 4, t: 'Sơn Tinh – Thủy Tinh', y: 'Truyền thuyết', sy: -300, cat: 'tt', words: [['kén rể', 'chọn người chồng cho con gái'], ['lễ vật', 'quà quý mang đến biếu, dâng'], ['lũ lụt', 'nước sông dâng cao, tràn ngập nhà cửa, ruộng đồng']],
+    quiz: [['Ai mang lễ vật đến trước?', ['Sơn Tinh', 'Thủy Tinh', 'Không ai'], 0], ['Thủy Tinh làm gì khi đến muộn?', ['Dâng nước đánh Sơn Tinh', 'Về nhà ngủ', 'Mang thêm quà'], 0], ['Câu chuyện giải thích hiện tượng gì?', ['Lũ lụt hằng năm', 'Mưa đá', 'Động đất'], 0]],
+    fact: 'Trong sách Tiếng Việt 2 (Kết nối tri thức), tập hai, con sẽ được học bài đọc về Sơn Tinh, Thủy Tinh.',
+    sc: [{s: () => suSky('#cfe9ff', '#fff1d6') + suHills(570) + suGate(640, 600, .75) + KING({x: 420, y: 680, s: 1.1}) + C_({x: 860, y: 680, s: 1.05, style: 'queen', hat: 'queen', robe: '#ec4899', robe2: '#fde68a', trim: '#f9a8d4', flip: true}), t: 'Vua Hùng thứ mười tám có người con gái tên là Mị Nương, người đẹp như hoa, tính nết hiền dịu. Vua muốn kén cho con một người chồng thật xứng đáng.'},
+      {s: () => suSky() + `<rect x="0" y="0" width="640" height="720" fill="#d9f99d" opacity=".25"/>` + suKarst(560, 'url(#suM2)', 0) + `<rect x="640" y="430" width="640" height="290" fill="url(#suSea)"/>` + I_('in-l', C_({x: 360, y: 660, s: 1.15, robe: '#15803d', robe2: '#fde68a', cape: '#7c5c3a', hold: 'spear', face: 'brave'})) + I_('in-r', C_({x: 940, y: 660, s: 1.15, robe: '#1d4ed8', robe2: '#bfdbfe', hair: '#1e3a8a', cape: '#0e7490', face: 'brave', flip: true})), t: 'Có hai chàng trai đến cầu hôn: Sơn Tinh, chúa vùng non cao, và Thủy Tinh, chúa vùng nước thẳm. Cả hai đều tài giỏi như nhau.'},
+      {s: () => suSky('#fff1d6', '#fffaf0') + suGround(580) + KING({x: 220, y: 660, s: 1}) + suElephant({x: 600, y: 650, s: .55, anim: 'a-bob'}) + `<text x="820" y="600" font-size="64">🐓</text><text x="920" y="620" font-size="80">🐎</text>` + suBanhChung(1110, 660, .45) + `<ellipse cx="1110" cy="560" rx="60" ry="22" fill="#fff"/><text x="1110" y="560" font-size="40" text-anchor="middle">🍚</text>`, t: 'Vua ra điều kiện: ai mang lễ vật đến trước thì được cưới Mị Nương. Lễ vật gồm một trăm ván cơm nếp, một trăm nệp bánh chưng, voi chín ngà, gà chín cựa, ngựa chín hồng mao.'},
+      {s: () => suSky('#fde7c8', '#fff7e6') + suKarst(520, 'url(#suM2)', 1) + suHills(600) + I_('in-r', C_({x: 560, y: 680, s: 1.05, robe: '#15803d', robe2: '#fde68a', cape: '#7c5c3a', face: 'happy'}) + C_({x: 720, y: 680, s: 1, style: 'queen', hat: 'queen', robe: '#ec4899', robe2: '#fde68a', trim: '#f9a8d4', flip: true})), t: 'Sáng hôm sau, Sơn Tinh đến trước, rước Mị Nương về núi.'},
+      {s: () => suSky('#94a3b8', '#cbd5e1') + I_('a-surge2', suKarst(560, 'url(#suM2)', 0) + C_({x: 330, y: 300, s: .9, robe: '#15803d', robe2: '#fde68a', cape: '#7c5c3a', face: 'brave', arm: 'up'})) + I_('a-surge', suWater(560) + C_({x: 980, y: 600, s: .95, robe: '#1d4ed8', robe2: '#bfdbfe', hair: '#1e3a8a', cape: '#0e7490', face: 'brave', arm: 'up', flip: true})) + '<text x="640" y="150" font-size="70" text-anchor="middle" class="a-pulse">⛈️</text>', t: 'Thủy Tinh đến sau, giận dữ hô mưa, gọi gió, dâng nước đánh Sơn Tinh. Nước dâng cao bao nhiêu, Sơn Tinh lại bốc đồi, dời núi cao lên bấy nhiêu.'},
+      {s: () => suSky() + suSunEl() + suKarst(520, 'url(#suM2)', 1) + suWater(600) + C_({x: 420, y: 520, s: 1, robe: '#15803d', robe2: '#fde68a', cape: '#7c5c3a', face: 'happy'}) + I_('in-r', C_({x: 1000, y: 640, s: .8, robe: '#1d4ed8', robe2: '#bfdbfe', hair: '#1e3a8a', cape: '#0e7490', face: 'sad', flip: true})), t: 'Cuối cùng Thủy Tinh đuối sức, đành rút quân. Từ đó, năm nào Thủy Tinh cũng dâng nước đánh Sơn Tinh, gây ra lũ lụt. Người xưa kể chuyện này để giải thích lũ lụt hằng năm.'}]},
+  {id: 'banh-chung', thumb: 3, t: 'Bánh chưng, bánh giầy', y: 'Truyền thuyết', sy: -1999, cat: 'tt', words: [['nối ngôi', 'lên làm vua thay cha'], ['lá dong', 'loại lá to dùng để gói bánh chưng'], ['tượng trưng', 'dùng hình ảnh để nói về một điều']],
+    quiz: [['Bánh chưng hình gì, tượng trưng cho gì?', ['Hình vuông – tượng trưng cho Đất', 'Hình tròn – tượng trưng cho Trời', 'Hình tam giác – tượng trưng cho núi'], 0], ['Ai làm ra bánh chưng, bánh giầy?', ['Lang Liêu', 'Sơn Tinh', 'Thánh Gióng'], 0], ['Ngày nay người Việt gói bánh chưng vào dịp nào?', ['Tết Nguyên đán', 'Tết Trung thu', 'Ngày khai giảng'], 0]],
+    fact: 'Dịp Tết, miền Bắc thường gói bánh chưng hình vuông, miền Nam hay gói bánh tét hình trụ dài.',
+    sc: [{s: () => suSky('#fde7c8', '#fff7e6') + suHills(580) + suGate(640, 600, .6) + KING({x: 640, y: 690, s: 1.1, beard: 'long', hair: '#9ca3af', beardCol: '#e5e7eb'}) + suCrowd(180, 700, 3, 90, .55) + suCrowd(880, 700, 3, 90, .55), t: 'Vua Hùng thứ sáu tuổi đã cao, muốn truyền ngôi. Vua nói: con nào làm vừa ý ta nhất trong lễ cúng Tiên vương, ta sẽ truyền ngôi cho.'},
+      {s: () => suSky('#fde7c8', '#fff7e6') + suGround(570) + suHouse(980, 580, .9) + I_('in-l', C_({x: 260, y: 670, s: .9, robe: '#7c3aed', robe2: '#fde68a'}) + C_({x: 400, y: 680, s: .9, robe: '#0891b2', robe2: '#fde68a', hold: 'orange'})) + C_({x: 760, y: 680, s: 1.05, robe: '#7c5c3a', robe2: '#f5e6c8', trim: '#a07a50', face: 'sad'}), t: 'Các lang đua nhau đi tìm của ngon vật lạ. Lang Liêu, người con thứ mười tám, nhà nghèo, quanh năm chỉ làm ruộng nên rất lo.'},
+      {s: () => suSky('#312e81', '#6d28d9') + '<g class="a-pulse"><circle cx="1050" cy="130" r="50" fill="#fef3c7"/></g>' + range(0, 14).map(i => `<circle cx="${(i * 97) % 1280}" cy="${40 + (i * 53) % 260}" r="3" fill="#fff" class="a-pulse"/>`).join('') + suGround(600, '#4c1d95', '#3b0764') + C_({x: 520, y: 660, s: 1, robe: '#7c5c3a', robe2: '#f5e6c8', trim: '#a07a50', eyes: 'closed', face: 'calm'}) + I_('in-fade', C_({x: 860, y: 520, s: .9, style: 'long', hair: '#e5e7eb', robe: '#f8fafc', robe2: '#fde68a', trim: '#e5e7eb', beard: 'long', beardCol: '#f1f5f9', anim: 'a-float', arm: 'point', flip: true})), t: 'Một đêm, Lang Liêu nằm mộng thấy thần đến mách: “Trong trời đất không gì quý bằng hạt gạo. Hãy lấy gạo làm bánh mà lễ Tiên vương.”'},
+      {s: () => suSky('#fde7c8', '#fff7e6') + suGround(580) + I_('in-up', suBanhChung(520, 660, 1.35)) + I_('in-up', suBanhGiay(840, 650, 1.5)) + C_({x: 220, y: 680, s: 1, robe: '#7c5c3a', robe2: '#f5e6c8', trim: '#a07a50', face: 'happy'}) + `<text x="520" y="470" text-anchor="middle" font-size="40" font-weight="900" fill="#7a4520" font-family="Baloo 2,Nunito,sans-serif">Đất</text><text x="840" y="520" text-anchor="middle" font-size="34" font-weight="900" fill="#7a4520" font-family="Baloo 2,Nunito,sans-serif">Trời</text>`, t: 'Lang Liêu chọn gạo nếp thơm, gói lá dong thành bánh hình vuông tượng trưng cho Đất, gọi là bánh chưng. Chàng giã xôi làm bánh tròn tượng trưng cho Trời, gọi là bánh giầy.'},
+      {s: () => suSky('#ffe4e6', '#fff7e6') + suHills(590) + suBlossom(60, 260, 1.4) + KING({x: 560, y: 680, s: 1.1, beard: 'long', hair: '#9ca3af', beardCol: '#e5e7eb'}) + C_({x: 780, y: 690, s: 1, robe: '#7c5c3a', robe2: '#f5e6c8', trim: '#a07a50', face: 'happy', flip: true}) + suBanhChung(1050, 680, .55) + suBanhGiay(1180, 680, .55), t: 'Vua nếm bánh, thấy ngon lại có ý nghĩa, liền truyền ngôi cho Lang Liêu. Từ đó, mỗi khi Tết đến, người Việt lại gói bánh chưng, bánh giầy.'}]},
+  {id: 'hai-ba-trung', thumb: 2, t: 'Hai Bà Trưng', y: 'Năm 40', sy: 40, cat: 'dn', words: [['khởi nghĩa', 'cùng nhau nổi dậy đánh đuổi kẻ thù'], ['Mê Linh', 'quê hương của Hai Bà Trưng'], ['nữ anh hùng', 'người phụ nữ dũng cảm, lập công lớn']],
+    quiz: [['Hai Bà Trưng khởi nghĩa vào năm nào?', ['Năm 40', 'Năm 938', 'Năm 1010'], 0], ['Hai Bà cưỡi con vật gì ra trận?', ['Con voi', 'Con ngựa', 'Con trâu'], 0], ['Quê của Hai Bà Trưng ở đâu?', ['Mê Linh', 'Hoa Lư', 'Lam Sơn'], 0]],
+    fact: 'Ở Hà Nội có phố Hai Bà Trưng và đền Hai Bà Trưng (Đồng Nhân) để tưởng nhớ Hai Bà.',
+    sc: [{s: () => suSky('#e5e7eb', '#fef3c7') + suGround(570, '#cbd5a1', '#a8b97c') + suHouse(260, 580, .8) + C_({x: 760, y: 660, s: 1, hat: 'official', robe: '#4c1d95', robe2: '#e9d5ff', face: 'brave', beard: true}) + suCrowd(900, 700, 4, 80, .48), t: 'Ngày xưa, nước ta bị nhà Hán phương Bắc cai trị. Viên quan Thái thú Tô Định rất tàn ác, nhân dân vô cùng cực khổ.'},
+      {s: () => suSky('#dbeafe', '#fff7e6') + suKarst(500, 'url(#suM3)', 1, .8) + suGround(590) + C_({x: 520, y: 670, s: 1.15, style: 'queen', hat: 'queen', robe: '#c81e1e', robe2: '#fde68a', hold: 'sword', face: 'brave'}) + C_({x: 780, y: 670, s: 1.15, style: 'queen', hat: 'queen', robe: '#d97706', robe2: '#fde68a', hold: 'sword', face: 'brave', flip: true}), t: 'Ở huyện Mê Linh có hai chị em Trưng Trắc và Trưng Nhị, giỏi võ nghệ, sớm nuôi chí lớn giành lại non sông.'},
+      {s: () => suSky('#fecaca', '#fff1d6') + suKarst(480, 'url(#suM2)', 0) + suGround(600, '#b9d98a', '#93c26a') + I_('in-l', suElephant({x: 380, y: 650, s: .95, rider: C_({x: -5, y: -128, s: .7, style: 'queen', hat: 'queen', robe: '#c81e1e', robe2: '#fde68a', hold: 'flag', flagTxt: 'Trưng', face: 'brave', anim: ''})}) + suElephant({x: 820, y: 690, s: .8, saddle: '#d97706', rider: C_({x: -5, y: -128, s: .7, style: 'queen', hat: 'queen', robe: '#d97706', robe2: '#fde68a', hold: 'sword', face: 'brave', anim: ''})})), t: 'Mùa xuân năm 40, Hai Bà phất cờ khởi nghĩa. Hai Bà cưỡi voi ra trận, nhân dân khắp nơi hưởng ứng đi theo.'},
+      {s: () => suSky('#fde7c8', '#fff7e6') + suGround(580) + suSoldiers(140, 690, 4, 90, .55, '#c81e1e') + I_('in-r', `<g class="a-runaway">${C_({x: 980, y: 670, s: .9, hat: 'official', robe: '#4c1d95', robe2: '#e9d5ff', face: 'surprised'})}</g>`), t: 'Nghĩa quân đánh đuổi quân giặc. Tô Định hoảng sợ, phải cắt tóc, cạo râu, lẻn trốn về nước.'},
+      {s: () => suSky('#cfe9ff', '#fff1d6') + suHills(580) + suGate(640, 610, .62) + C_({x: 420, y: 690, s: 1.1, style: 'queen', hat: 'queen', robe: '#c81e1e', robe2: '#fde68a', face: 'happy'}) + C_({x: 860, y: 690, s: 1.05, style: 'queen', hat: 'queen', robe: '#d97706', robe2: '#fde68a', face: 'happy', flip: true}) + suLotus(140, 700) + suLotus(1150, 700), t: 'Trưng Trắc lên làm vua, đóng đô ở Mê Linh. Nhân dân ta đời đời biết ơn Hai Bà – những nữ anh hùng đầu tiên trong lịch sử nước nhà.'}]},
+  {id: 'ba-trieu', thumb: 2, t: 'Bà Triệu', y: 'Năm 248', sy: 248, cat: 'dn', words: [['giang sơn', 'đất nước, núi sông'], ['áo giáp', 'áo cứng mặc khi ra trận để che chắn'], ['dũng cảm', 'không sợ nguy hiểm, gian khổ']],
+    quiz: [['Bà Triệu tên thật là gì?', ['Triệu Thị Trinh', 'Trưng Trắc', 'Âu Cơ'], 0], ['Bà Triệu quê ở vùng nào?', ['Thanh Hoá', 'Hà Nội', 'Huế'], 0], ['Bà Triệu khởi nghĩa năm nào?', ['Năm 248', 'Năm 40', 'Năm 1789'], 0]],
+    fact: 'Đền thờ Bà Triệu ở huyện Hậu Lộc, tỉnh Thanh Hoá. Ở nhiều thành phố có đường mang tên Bà Triệu.',
+    sc: [{s: () => suSky('#dbeafe', '#fff7e6') + suKarst(520, 'url(#suM2)', 1) + suGround(600) + C_({x: 640, y: 690, s: 1.2, style: 'long', robe: '#d97706', robe2: '#fde68a', face: 'brave', arm: 'up'}), t: 'Năm 248, nước ta bị nhà Ngô phương Bắc đô hộ. Ở vùng núi Thanh Hoá có một cô gái tên là Triệu Thị Trinh, khoẻ mạnh, giỏi võ, lại có chí lớn.'},
+      {s: () => suSky('#bae6fd', '#e0f2fe') + suWater(470) + suCloud(240, 120) + C_({x: 640, y: 450, s: 1.1, style: 'long', robe: '#d97706', robe2: '#fde68a', face: 'brave', arm: 'point', anim: 'a-float'}) + '<text x="1040" y="620" font-size="90" class="a-bob">🐋</text>', t: 'Bà nói: “Tôi muốn cưỡi cơn gió mạnh, đạp luồng sóng dữ, chém cá kình ở biển khơi, đánh đuổi quân giặc, giành lại giang sơn.”'},
+      {s: () => suSky('#fecaca', '#fff1d6') + suKarst(500, 'url(#suM3)', 0, .8) + suGround(600, '#b9d98a', '#93c26a') + I_('in-l', suElephant({x: 520, y: 670, s: 1.05, col: '#f1f5f9', col2: '#d6dbe2', ear: '#e2e8f0', saddle: '#c81e1e', rider: C_({x: -5, y: -128, s: .7, style: 'queen', hat: 'queen', robe: '#d4a017', robe2: '#fff3c4', trim: '#a16207', hold: 'sword', face: 'brave', anim: ''})})) + suSoldiers(860, 700, 3, 90, .5, '#d97706'), t: 'Bà Triệu mặc áo giáp vàng, cưỡi voi trắng, dẫn nghĩa quân ra trận. Quân giặc nghe tên bà đã khiếp sợ.'},
+      {s: () => suSky('#ffe4e6', '#fff7e6') + suHills(590) + suPagoda(900, 600, .7) + C_({x: 440, y: 690, s: 1.15, style: 'queen', hat: 'queen', robe: '#d4a017', robe2: '#fff3c4', trim: '#a16207', face: 'calm'}) + suLotus(1150, 700), t: 'Cuộc khởi nghĩa tuy không thành, nhưng tấm gương dũng cảm của Bà Triệu còn sống mãi. Nhân dân lập đền thờ bà ở Thanh Hoá.'}]},
+  {id: 'ngo-quyen', thumb: 3, t: 'Ngô Quyền và sông Bạch Đằng', y: 'Năm 938', sy: 938, cat: 'dn', words: [['thủy triều', 'nước biển lên xuống mỗi ngày'], ['cọc gỗ', 'cây gỗ vót nhọn cắm xuống đất, xuống sông'], ['Bạch Đằng', 'con sông ở Quảng Ninh – Hải Phòng']],
+    quiz: [['Ngô Quyền đánh thắng quân Nam Hán trên sông nào?', ['Sông Bạch Đằng', 'Sông Hồng', 'Sông Cầu'], 0], ['Ngô Quyền cho cắm gì dưới lòng sông?', ['Cọc gỗ nhọn bịt sắt', 'Lưới đánh cá', 'Đá to'], 0], ['Khi nào thuyền giặc mắc cọc?', ['Khi nước triều rút xuống', 'Khi trời mưa', 'Khi trời tối'], 0]],
+    fact: 'Năm 939, Ngô Quyền lên ngôi vua, đóng đô ở Cổ Loa (Đông Anh, Hà Nội ngày nay).',
+    sc: [{s: () => suSky('#e0f2fe', '#fef3c7') + suKarst(500, 'url(#suM3)', 1, .8) + suWater(500) + I_('in-r', suBoat({x: 760, y: 620, s: .7, col: '#4b5563', sail: '#cbd5e1', dragon: false, flip: true}) + suBoat({x: 1100, y: 660, s: .6, col: '#4b5563', sail: '#cbd5e1', dragon: false, flip: true})), t: 'Năm 938, quân Nam Hán kéo đoàn thuyền chiến lớn sang xâm lược nước ta.'},
+      {s: () => suSky('#dbeafe', '#fff7e6') + suKarst(480, 'url(#suM2)', 0) + suWater(520) + I_('in-up', suStakes(420, 650, 9, 80)) + C_({x: 220, y: 560, s: 1.1, hat: 'general', helm: '#2b4a8a', robe: '#2b4a8a', beard: true, arm: 'point', face: 'brave'}), t: 'Ngô Quyền bàn mưu: cho quân đóng thật nhiều cọc gỗ, đầu vót nhọn bịt sắt, cắm khắp lòng sông Bạch Đằng.'},
+      {s: () => suSky('#bfdbfe', '#fef3c7') + suKarst(440, 'url(#suM2)', 1) + `<g opacity=".25">${suStakes(420, 700, 9, 80)}</g>` + suWater(470) + I_('a-sail-r', suBoat({x: 300, y: 600, s: .55, crew: C_({x: -60, y: -60, s: .5, hat: 'general', helm: '#2b4a8a', robe: '#2b4a8a', anim: ''})})) + I_('a-sail-r2', suBoat({x: 850, y: 620, s: .65, col: '#4b5563', sail: '#cbd5e1', dragon: false})), t: 'Khi nước triều lên, nước dâng che kín bãi cọc. Ngô Quyền cho thuyền nhẹ ra đánh rồi giả vờ thua chạy, nhử thuyền giặc vào sâu trong sông.'},
+      {s: () => suSky('#fecaca', '#fff1d6') + suKarst(500, 'url(#suM2)', 0) + suWater(590) + suStakes(380, 660, 9, 90) + I_('a-crash', suBoat({x: 560, y: 640, s: .65, col: '#4b5563', sail: '#cbd5e1', dragon: false})) + I_('a-crash2', suBoat({x: 980, y: 650, s: .6, col: '#4b5563', sail: '#cbd5e1', dragon: false})) + '<text x="760" y="540" font-size="60" class="a-pulse">💥</text>', t: 'Nước triều rút, thuyền giặc to nặng va vào cọc nhọn, bị thủng, vỡ tan. Quân ta từ hai bên bờ xông ra đánh. Giặc thua to.'},
+      {s: () => suSky('#cfe9ff', '#fff1d6') + suHills(580) + suGate(820, 610, .6) + C_({x: 420, y: 690, s: 1.2, hat: 'crown', robe: '#2b4a8a', robe2: '#fde68a', beard: true, face: 'happy'}) + suCrowd(120, 705, 3, 70, .45) + suCrowd(1060, 705, 3, 70, .45), t: 'Năm 939, Ngô Quyền lên ngôi vua, đóng đô ở Cổ Loa. Chiến thắng Bạch Đằng mở ra thời kì độc lập lâu dài cho đất nước.'}]},
+  {id: 'dinh-bo-linh', thumb: 1, t: 'Cờ lau tập trận', y: 'Năm 968', sy: 968, cat: 'vua', words: [['cờ lau', 'lá cờ làm bằng bông lau'], ['thống nhất', 'gom lại thành một, không còn chia cắt'], ['Hoa Lư', 'kinh đô nhà Đinh, nay ở Ninh Bình']],
+    quiz: [['Hồi nhỏ, Đinh Bộ Lĩnh lấy gì làm cờ?', ['Bông lau', 'Lá chuối', 'Tấm vải đỏ'], 0], ['Đinh Bộ Lĩnh đặt tên nước là gì?', ['Đại Cồ Việt', 'Văn Lang', 'Đại Việt'], 0], ['Kinh đô nhà Đinh ở đâu?', ['Hoa Lư', 'Thăng Long', 'Huế'], 0]],
+    fact: 'Cố đô Hoa Lư và Tràng An (Ninh Bình) có núi đá vôi, hang động rất đẹp, được UNESCO ghi danh là di sản thế giới năm 2014.',
+    sc: [{s: () => suSky('#dbeafe', '#fff7e6') + suKarst(500, 'url(#suM2)', 1) + suGround(600) + `<text x="300" y="640" font-size="110" class="a-bob">🐃</text>` + C_({x: 640, y: 690, s: 1, style: 'kid', robe: '#7c5c3a', robe2: '#f5e6c8', trim: '#a07a50', hat: 'nonla'}) + C_({x: 860, y: 700, s: .8, style: 'short', robe: '#475569', robe2: '#e5e7eb'}), t: 'Ở Hoa Lư có cậu bé Đinh Bộ Lĩnh, nhà nghèo, hằng ngày đi chăn trâu cùng các bạn.'},
+      {s: () => suSky('#fde7c8', '#fff7e6') + suKarst(520, 'url(#suM3)', 0, .8) + suGround(600, '#d9e7a3', '#b9d98a') + C_({x: 460, y: 690, s: 1.05, style: 'kid', robe: '#7c5c3a', robe2: '#f5e6c8', trim: '#a07a50', hold: 'reed', face: 'brave'}) + I_('in-r', range(0, 3).map(i => C_({x: 760 + i * 120, y: 700 - (i % 2) * 14, s: .7, style: ['short', 'kid', 'topknot', 'short'][i], robe: ['#475569', '#2563eb', '#16a34a', '#be185d'][i], hold: 'reed', arm: '', flip: true})).join('')), t: 'Cậu lấy bông lau làm cờ, chia các bạn thành hai phe để tập trận giả. Bạn nào cũng phục, tôn cậu làm anh cả.'},
+      {s: () => suSky('#fecaca', '#fff1d6') + suHills(590) + range(0, 11).map(i => `<g transform="translate(${100 + i * 98} ${560 + (i % 2) * 40})"><rect x="-2" y="-90" width="4" height="90" fill="#7a4520"/><path d="M2 -90 l40 10 l-40 14 Z" fill="${['#e2452b', '#2563eb', '#16a34a', '#d97706'][i % 4]}" class="a-flag"/></g>`).join('') + I_('in-up', C_({x: 640, y: 700, s: 1.15, hat: 'general', helm: '#7c2d12', robe: '#7c2d12', cape: '#e2452b', face: 'brave', hold: 'sword'})), t: 'Lớn lên, đất nước rối ren, chia thành mười hai vùng do mười hai sứ quân cai quản. Đinh Bộ Lĩnh đem quân dẹp loạn, thống nhất đất nước.'},
+      {s: () => suSky('#cfe9ff', '#fff1d6') + suKarst(500, 'url(#suM2)', 2) + suGround(610) + suGate(880, 640, .55) + KING({x: 460, y: 700, s: 1.2}) + suCrowd(100, 710, 3, 70, .42), t: 'Năm 968, ông lên ngôi vua, tức là Đinh Tiên Hoàng, đặt tên nước là Đại Cồ Việt, đóng đô ở Hoa Lư.'}]},
+  {id: 'ly-thai-to', thumb: 3, t: 'Lý Thái Tổ dời đô', y: 'Năm 1010', sy: 1010, cat: 'vua', words: [['kinh đô', 'nơi vua ở và làm việc, như thủ đô ngày nay'], ['Thăng Long', 'nghĩa là “rồng bay lên”, tên cũ của Hà Nội'], ['dời đô', 'chuyển kinh đô sang nơi khác']],
+    quiz: [['Năm 1010, vua Lý Thái Tổ dời đô ra đâu?', ['Đại La – Thăng Long', 'Hoa Lư', 'Huế'], 0], ['“Thăng Long” nghĩa là gì?', ['Rồng bay lên', 'Rồng nằm ngủ', 'Rồng uống nước'], 0], ['Thăng Long nay là thành phố nào?', ['Hà Nội', 'Hải Phòng', 'Đà Nẵng'], 0]],
+    fact: 'Năm 2010, cả nước kỉ niệm 1000 năm Thăng Long – Hà Nội.',
+    sc: [{s: () => suSky('#dbeafe', '#fff7e6') + suKarst(500, 'url(#suM2)', 0) + suKarst(560, 'url(#suM2)', 2) + suGround(640) + KING({x: 640, y: 700, s: 1.15, face: 'calm'}), t: 'Năm 1009, Lý Công Uẩn lên ngôi vua, mở ra nhà Lý. Kinh đô Hoa Lư khi ấy núi non hiểm trở, đất đai chật hẹp.'},
+      {s: () => suSky('#fde7c8', '#fff7e6') + suHills(590) + KING({x: 460, y: 690, s: 1.2, hold: 'scroll', face: 'happy'}) + C_({x: 820, y: 700, s: .95, hat: 'official', robe: '#1e3a5f', robe2: '#f8fafc', flip: true}) + C_({x: 980, y: 700, s: .95, hat: 'official', robe: '#7c2d12', robe2: '#f8fafc', flip: true, beard: true}), t: 'Nhà vua muốn tìm nơi đất rộng, bằng phẳng để nhân dân được ấm no. Vua viết Chiếu dời đô, nói rõ ý định của mình.'},
+      {s: () => suSky('#fef3c7', '#fde68a') + suKarst(470, 'url(#suM3)', 1, .7) + suWater(480, 'url(#suRiver)') + I_('a-sail-r', suBoat({x: 300, y: 610, s: .75, sail: '#fde68a', crew: KING({x: -60, y: -60, s: .55, anim: ''})}) + suBoat({x: -60, y: 640, s: .55})), t: 'Mùa thu năm 1010, đoàn thuyền của nhà vua rời Hoa Lư, xuôi dòng ra thành Đại La.'},
+      {s: () => suSky('#cfe9ff', '#fff1d6') + suWater(560, 'url(#suRiver)') + I_('in-flyup', suDragon({x: 640, y: 330, s: 1.2})) + suBoat({x: 240, y: 640, s: .6, sail: '#fde68a', crew: KING({x: -60, y: -60, s: .55, anim: '', arm: 'point'})}) + suCloud(1000, 120) + suCloud(240, 160, .7), t: 'Tương truyền, khi thuyền đến nơi, vua thấy rồng vàng bay lên trời, liền đặt tên kinh đô mới là Thăng Long, nghĩa là rồng bay lên.'},
+      {s: () => suSky('#cfe9ff', '#fff1d6') + suHills(590) + suGate(640, 610, .9) + suPagoda(1120, 620, .5) + suDragon({x: 260, y: 200, s: .55}) + suLotus(170, 700) + suLotus(1000, 705, .9), t: 'Thăng Long chính là Thủ đô Hà Nội ngày nay. Năm 2010, cả nước vui mừng kỉ niệm 1000 năm Thăng Long – Hà Nội.'}]},
+  {id: 'ly-thuong-kiet', thumb: 3, t: 'Lý Thường Kiệt và “Nam quốc sơn hà”', y: 'Năm 1077', sy: 1077, cat: 'dn', words: [['phòng tuyến', 'hàng rào, đồn luỹ để chặn giặc'], ['Như Nguyệt', 'khúc sông Cầu, nơi đánh quân Tống'], ['tuyên ngôn', 'lời tuyên bố to, rõ cho mọi người biết']],
+    quiz: [['Lý Thường Kiệt chặn quân Tống ở sông nào?', ['Sông Như Nguyệt (sông Cầu)', 'Sông Bạch Đằng', 'Sông Hương'], 0], ['Bài thơ “Nam quốc sơn hà” nói điều gì?', ['Sông núi nước Nam là của người Nam', 'Cảnh mùa xuân', 'Chuyện con mèo'], 0], ['Trận đánh trên sông Như Nguyệt vào năm nào?', ['Năm 1077', 'Năm 40', 'Năm 1945'], 0]],
+    fact: 'Bài thơ “Nam quốc sơn hà” thường được gọi là bản tuyên ngôn độc lập đầu tiên của nước ta.',
+    sc: [{s: () => suSky('#e5e7eb', '#fef3c7') + suHills(590) + C_({x: 640, y: 690, s: 1.2, hat: 'general', helm: '#b91c1c', robe: '#b91c1c', robe2: '#fde68a', cape: '#7f1d1d', beard: true, face: 'brave', hold: 'sword'}), t: 'Thời nhà Lý, quân Tống phương Bắc ráo riết chuẩn bị sang đánh nước ta. Danh tướng Lý Thường Kiệt được giao việc giữ nước.'},
+      {s: () => suSky('#fecaca', '#fff1d6') + suKarst(500, 'url(#suM3)', 0, .8) + suGround(600) + I_('in-l', suSoldiers(140, 690, 5, 90, .55, '#b91c1c') + C_({x: 680, y: 690, s: 1, hat: 'general', helm: '#b91c1c', robe: '#b91c1c', robe2: '#fde68a', cape: '#7f1d1d', beard: true, face: 'brave', arm: 'point'})), t: 'Năm 1075, Lý Thường Kiệt chủ động đem quân sang đánh trước vào những nơi giặc tích trữ lương thực, vũ khí.'},
+      {s: () => suSky('#dbeafe', '#fff7e6') + suHills(520) + suWater(560, 'url(#suRiver)') + range(0, 12).map(i => `<rect x="${60 + i * 100}" y="470" width="14" height="80" fill="url(#suWood)"/>`).join('') + `<rect x="40" y="480" width="1200" height="12" fill="#7a4520"/>` + suSoldiers(160, 470, 5, 200, .45, '#b91c1c'), t: 'Năm 1077, quân Tống kéo sang. Lý Thường Kiệt cho dựng phòng tuyến vững chắc dọc bờ sông Như Nguyệt.'},
+      {s: () => suSky('#1e1b4b', '#4338ca') + range(0, 14).map(i => `<circle cx="${(i * 97) % 1280}" cy="${40 + (i * 53) % 240}" r="3" fill="#fff" class="a-pulse"/>`).join('') + suPagoda(640, 560, .9) + suGround(600, '#312e81', '#1e1b4b') + I_('in-fade', `<g font-family="Baloo 2,Nunito,sans-serif" font-weight="800" fill="#fde68a" text-anchor="middle"><text x="640" y="110" font-size="38">Sông núi nước Nam</text><text x="640" y="160" font-size="38">vua Nam ở…</text></g>`) + suSoldiers(140, 700, 3, 90, .45, '#b91c1c') + suSoldiers(900, 700, 3, 90, .45, '#b91c1c', true), t: 'Tương truyền, một đêm, từ đền thờ bên sông vang lên bài thơ “Nam quốc sơn hà”, ý nói: sông núi nước Nam là của người Nam. Quân ta nghe thấy càng thêm hăng hái.'},
+      {s: () => suSky('#cfe9ff', '#fff1d6') + suSunEl() + suHills(590) + C_({x: 520, y: 690, s: 1.15, hat: 'general', helm: '#b91c1c', robe: '#b91c1c', robe2: '#fde68a', cape: '#7f1d1d', beard: true, face: 'happy', arm: 'up'}) + suCrowd(760, 705, 5, 90, .48), t: 'Quân ta đánh thắng, quân Tống phải rút về nước. Bài thơ “Nam quốc sơn hà” được xem là bản tuyên ngôn độc lập đầu tiên của nước ta.'}]},
+  {id: 'tran-quoc-toan', thumb: 2, t: 'Trần Quốc Toản và lá cờ sáu chữ vàng', y: 'Năm 1282', sy: 1282, cat: 'dn', words: [['thiếu niên', 'người còn ít tuổi, khoảng mười mấy tuổi'], ['vương hầu', 'người trong họ vua, có tước lớn'], ['báo đền', 'đền đáp ơn nghĩa']],
+    quiz: [['Vì sao Trần Quốc Toản bóp nát quả cam?', ['Vì tức giận khi không được dự bàn việc nước', 'Vì quả cam bị hỏng', 'Vì muốn làm nước cam'], 0], ['Lá cờ của Trần Quốc Toản thêu mấy chữ vàng?', ['Sáu chữ', 'Hai chữ', 'Mười chữ'], 0], ['Trần Quốc Toản sống vào thời nhà nào?', ['Nhà Trần', 'Nhà Lý', 'Nhà Nguyễn'], 0]],
+    fact: 'Sáu chữ vàng trên lá cờ là “Phá cường địch, báo hoàng ân”, nghĩa là phá giặc mạnh, báo đền ơn vua.',
+    sc: [{s: () => suSky('#fde7c8', '#fff7e6') + suWater(560, 'url(#suRiver)') + suBoat({x: 640, y: 640, s: .9, sail: '#fde68a', crew: KING({x: -90, y: -60, s: .45, anim: ''}) + C_({x: 0, y: -60, s: .45, hat: 'official', robe: '#7c2d12', anim: ''}) + C_({x: 80, y: -60, s: .45, hat: 'official', robe: '#1e3a5f', anim: ''})}), t: 'Thời nhà Trần, giặc Nguyên Mông lăm le sang xâm lược. Vua Trần họp các vương hầu trên thuyền ở Bình Than để bàn việc đánh giặc.'},
+      {s: () => suSky('#fde7c8', '#fff7e6') + suWater(440, 'url(#suRiver)') + suGround(560, '#d9e7a3', '#b9d98a') + C_({x: 560, y: 660, s: 1.15, style: 'topknot', robe: '#7c3aed', robe2: '#fde68a', face: 'sad', hold: 'orange'}) + I_('a-squeeze', '<text x="470" y="580" font-size="50">🍊</text>'), t: 'Trần Quốc Toản mới mười lăm, mười sáu tuổi nên chưa được dự bàn. Cậu đứng ngoài, vừa tức vừa thương nước, bóp nát quả cam vua ban lúc nào không biết.'},
+      {s: () => suSky('#dbeafe', '#fff7e6') + suGround(580) + suHouse(1050, 590, .8) + C_({x: 520, y: 690, s: 1.2, style: 'topknot', robe: '#7c3aed', robe2: '#fde68a', face: 'brave', hold: 'flag', flagTxt: 'Phá cường địch', flagSize: 17, flagCol: '#b91c1c'}) + suCrowd(760, 705, 3, 80, .5), t: 'Về nhà, Quốc Toản tập hợp hơn một nghìn người, sắm vũ khí, may lá cờ thêu sáu chữ vàng: “Phá cường địch, báo hoàng ân”.'},
+      {s: () => suSky('#fecaca', '#fff1d6') + suKarst(500, 'url(#suM3)', 1, .8) + suGround(600, '#b9d98a', '#93c26a') + I_('in-l', suHorse({x: 520, y: 670, s: .95, iron: false, rider: C_({x: 0, y: -112, s: .72, style: 'topknot', hat: 'general', helm: '#7c3aed', robe: '#7c3aed', robe2: '#fde68a', hold: 'flag', flagTxt: 'Báo hoàng ân', flagSize: 17, flagCol: '#b91c1c', face: 'brave', anim: ''})}) + suSoldiers(820, 700, 3, 90, .5, '#7c3aed')), t: 'Đội quân của người thiếu niên anh hùng xông pha trận mạc, đánh giặc rất dũng cảm, lập được nhiều chiến công.'}]},
+  {id: 'tran-hung-dao', thumb: 1, t: 'Hội nghị Diên Hồng và Bạch Đằng 1288', y: 'Năm 1288', sy: 1288, cat: 'dn', words: [['bô lão', 'những cụ già được mọi người kính trọng'], ['đồng thanh', 'cùng nói một lúc, một lời'], ['Hưng Đạo Đại Vương', 'danh hiệu của Trần Quốc Tuấn']],
+    quiz: [['Các bô lão ở Hội nghị Diên Hồng hô vang điều gì?', ['“Đánh!”', '“Hoà!”', '“Chạy!”'], 0], ['Năm 1288, Trần Hưng Đạo đánh thắng quân Nguyên Mông ở đâu?', ['Sông Bạch Đằng', 'Ải Chi Lăng', 'Đống Đa'], 0], ['Quân dân nhà Trần đánh thắng quân Nguyên Mông mấy lần?', ['Ba lần', 'Một lần', 'Năm lần'], 0]],
+    fact: 'Hằng năm có lễ hội đền Kiếp Bạc (Hải Dương) tưởng nhớ Hưng Đạo Đại Vương Trần Quốc Tuấn.',
+    sc: [{s: () => suSky('#fde7c8', '#fff7e6') + suGround(600, '#e8d5b0', '#d9c49a') + suGate(640, 470, .55) + KING({x: 640, y: 600, s: .9}) + range(0, 5).map(i => C_({x: 180 + i * 230 - (i > 1 ? -80 : 0), y: 705, s: .72, style: 'topknot', hat: 'turban', hair: '#e5e7eb', robe: ['#78716c', '#57534e', '#7c5c3a', '#6b7280', '#92400e'][i], beard: 'long', beardCol: '#f1f5f9', face: 'calm'})).join(''), t: 'Năm 1284, quân Nguyên Mông chuẩn bị sang đánh nước ta. Vua Trần mời các bô lão khắp nơi về điện Diên Hồng để hỏi ý kiến.'},
+      {s: () => suSky('#fde7c8', '#fff7e6') + suGround(600, '#e8d5b0', '#d9c49a') + range(0, 5).map(i => C_({x: 180 + i * 230, y: 690, s: .9, style: 'topknot', hat: 'turban', hair: '#e5e7eb', robe: ['#78716c', '#57534e', '#7c5c3a', '#6b7280', '#92400e'][i], beard: 'long', beardCol: '#f1f5f9', face: 'brave', arm: 'up'})).join('') + I_('a-pulse', `<text x="640" y="230" text-anchor="middle" font-size="96" font-weight="900" fill="#b91c1c" font-family="Baloo 2,Nunito,sans-serif">ĐÁNH!</text>`), t: 'Vua hỏi: “Nên hoà hay nên đánh?”. Các bô lão đồng thanh hô vang: “Đánh! Đánh!”.'},
+      {s: () => suSky('#dbeafe', '#fff7e6') + suHills(590) + C_({x: 460, y: 690, s: 1.2, hat: 'general', helm: '#991b1b', robe: '#991b1b', robe2: '#fde68a', cape: '#7f1d1d', beard: 'long', face: 'calm', hold: 'scroll'}) + suSoldiers(760, 700, 4, 100, .55, '#991b1b', true), t: 'Hưng Đạo Đại Vương Trần Quốc Tuấn viết Hịch tướng sĩ, khích lệ quân sĩ chăm chỉ luyện tập, quyết tâm bảo vệ đất nước.'},
+      {s: () => suSky('#bfdbfe', '#fef3c7') + suKarst(450, 'url(#suM2)', 1) + `<g opacity=".25">${suStakes(420, 700, 9, 80)}</g>` + suWater(480) + I_('a-sail-r2', suBoat({x: 760, y: 620, s: .6, col: '#4b5563', sail: '#cbd5e1', dragon: false}) + suBoat({x: 1080, y: 650, s: .55, col: '#4b5563', sail: '#cbd5e1', dragon: false})) + C_({x: 200, y: 560, s: 1, hat: 'general', helm: '#991b1b', robe: '#991b1b', robe2: '#fde68a', cape: '#7f1d1d', beard: 'long', face: 'brave', arm: 'point'}), t: 'Năm 1288, Trần Hưng Đạo lại cho cắm cọc trên sông Bạch Đằng như Ngô Quyền năm xưa, rồi nhử đoàn thuyền giặc vào trận địa.'},
+      {s: () => suSky('#fecaca', '#fff1d6') + suKarst(500, 'url(#suM2)', 0) + suWater(590) + suStakes(380, 660, 9, 90) + I_('a-crash', suBoat({x: 600, y: 640, s: .62, col: '#4b5563', sail: '#cbd5e1', dragon: false})) + suBoat({x: 1080, y: 660, s: .55, flip: true, sail: '#fde68a'}) + '<text x="780" y="540" font-size="60" class="a-pulse">💥</text>', t: 'Nước triều rút, thuyền giặc mắc cọc. Quân Nguyên Mông thua to. Ba lần quân Nguyên Mông sang xâm lược, cả ba lần đều bị quân dân nhà Trần đánh bại.'}]},
+  {id: 'ho-guom', thumb: 3, t: 'Sự tích Hồ Gươm', y: 'Năm 1428', sy: 1428, cat: 'tt', words: [['gươm thần', 'thanh gươm có phép lạ trong truyện'], ['Hoàn Kiếm', 'nghĩa là “trả lại gươm”'], ['Lam Sơn', 'nơi Lê Lợi dựng cờ khởi nghĩa, ở Thanh Hoá']],
+    quiz: [['Ai đòi lại thanh gươm thần?', ['Rùa Vàng', 'Rồng Vàng', 'Chim Lạc'], 0], ['Lê Lợi dựng cờ khởi nghĩa ở đâu?', ['Lam Sơn', 'Mê Linh', 'Hoa Lư'], 0], ['Hồ Tả Vọng được đổi tên là hồ gì?', ['Hồ Hoàn Kiếm', 'Hồ Tây', 'Hồ Thác Bà'], 0]],
+    fact: 'Giữa Hồ Gươm có Tháp Rùa; phía bắc hồ có cầu Thê Húc màu đỏ dẫn vào đền Ngọc Sơn.',
+    sc: [{s: () => suSky('#dbeafe', '#fff7e6') + suKarst(510, 'url(#suM2)', 1) + suGround(600) + C_({x: 640, y: 690, s: 1.15, hat: 'general', helm: '#15803d', robe: '#15803d', robe2: '#fde68a', beard: true, face: 'brave', hold: 'flag', flagTxt: 'Lam Sơn', flagSize: 22}), t: 'Ngày xưa, giặc Minh sang đô hộ nước ta. Ở Lam Sơn, Thanh Hoá, Lê Lợi dựng cờ khởi nghĩa.'},
+      {s: () => suSky('#1e3a8a', '#7dd3fc') + suWater(470) + '<ellipse cx="330" cy="578" rx="190" ry="44" fill="#8fcf7c"/><ellipse cx="330" cy="570" rx="170" ry="34" fill="#a7dc8f"/>' + I_('in-up', suTurtle({x: 760, y: 560, s: 1, sword: true})) + C_({x: 340, y: 570, s: 1.05, hat: 'general', helm: '#15803d', robe: '#15803d', robe2: '#fde68a', beard: true, face: 'surprised'}) + '<g class="a-pulse"><text x="900" y="300" font-size="70">✨</text></g>', t: 'Tương truyền, Lê Lợi được Long Quân cho mượn một thanh gươm thần. Từ đó, nghĩa quân đánh đâu thắng đó.'},
+      {s: () => suSky('#fecaca', '#fff1d6') + suKarst(500, 'url(#suM3)', 0, .8) + suGround(600, '#b9d98a', '#93c26a') + suSoldiers(120, 700, 4, 90, .55, '#15803d') + C_({x: 720, y: 690, s: 1.1, hat: 'general', helm: '#15803d', robe: '#15803d', robe2: '#fde68a', beard: true, face: 'brave', hold: 'sword'}) + suGate(1080, 640, .4), t: 'Sau mười năm chiến đấu gian khổ, nghĩa quân Lam Sơn đánh đuổi giặc Minh. Năm 1428, Lê Lợi lên ngôi vua.'},
+      {s: () => suSky('#cfe9ff', '#fff1d6') + suTree(100, 520, .7) + suWater(470, 'url(#suRiver)') + suBoat({x: 420, y: 630, s: .65, sail: '', crew: KING({x: -40, y: -60, s: .55, anim: '', hold: 'sword'})}) + I_('in-up', suTurtle({x: 880, y: 600, s: .9})), t: 'Một hôm, vua cưỡi thuyền dạo chơi trên hồ Tả Vọng. Rùa Vàng nổi lên đòi lại thanh gươm. Vua trao gươm, Rùa ngậm gươm lặn xuống nước.'},
+      {s: () => suSky('#cfe9ff', '#fff1d6') + suTree(1150, 520, .7) + suWater(470, 'url(#suRiver)') + `<g transform="translate(640 560)"><ellipse cx="0" cy="20" rx="120" ry="20" fill="#6b8f5a"/><rect x="-60" y="-110" width="120" height="120" fill="#e7dcc4" stroke="#a89a7c" stroke-width="3"/><rect x="-44" y="-170" width="88" height="62" fill="#e7dcc4" stroke="#a89a7c" stroke-width="3"/><rect x="-28" y="-216" width="56" height="48" fill="#e7dcc4" stroke="#a89a7c" stroke-width="3"/><path d="M-20 -60 a20 20 0 0 1 40 0 v30 h-40 Z M-14 -140 a14 14 0 0 1 28 0 v20 h-28 Z" fill="#8b7355"/></g>` + `<path d="M40 640 C200 590 320 590 420 640" stroke="#dc2626" stroke-width="16" fill="none"/>`, t: 'Từ đó, hồ Tả Vọng được gọi là hồ Hoàn Kiếm, tức là Hồ Gươm, nằm giữa lòng Thủ đô Hà Nội.'}]},
+  {id: 'luong-the-vinh', thumb: 2, t: 'Trạng Lường cân voi', y: 'Thế kỉ XV', sy: 1463, cat: 'dnh', words: [['Trạng nguyên', 'người đỗ đầu kì thi lớn nhất ngày xưa'], ['mạn thuyền', 'hai bên thành của con thuyền'], ['tính toán', 'dùng phép tính để tìm ra kết quả']],
+    quiz: [['Lương Thế Vinh được gọi là Trạng gì?', ['Trạng Lường', 'Trạng Quỳnh', 'Trạng Tí'], 0], ['Để cân voi, ông cho voi xuống đâu?', ['Một chiếc thuyền', 'Một cái giếng', 'Một cái cân to'], 0], ['Cân cái gì thì biết voi nặng bao nhiêu?', ['Số đá làm thuyền chìm đúng vạch cũ', 'Cái thuyền', 'Nước sông'], 0]],
+    fact: 'Lương Thế Vinh viết sách toán “Đại thành toán pháp”, dạy cách tính toán cho người xưa.',
+    sc: [{s: () => suSky('#fde7c8', '#fff7e6') + suHills(590) + suGate(900, 610, .5) + C_({x: 460, y: 690, s: 1.2, hat: 'official', robe: '#1e40af', robe2: '#f8fafc', face: 'happy', hold: 'scroll'}), t: 'Lương Thế Vinh đỗ Trạng nguyên năm 1463, đời vua Lê Thánh Tông. Ông rất giỏi tính toán nên người ta gọi là Trạng Lường.'},
+      {s: () => suSky('#fde7c8', '#fff7e6') + suGround(600) + suElephant({x: 760, y: 670, s: .9, anim: 'a-bob'}) + C_({x: 300, y: 690, s: 1.05, hat: 'scholar', robe: '#6d28d9', robe2: '#ede9fe', face: 'surprised', arm: 'point'}) + '<text x="420" y="420" font-size="70" class="a-pulse">❓</text>', t: 'Tương truyền, có sứ giả nước ngoài ra câu đố: “Làm sao cân được con voi này?”. Cả triều đình đều lúng túng.'},
+      {s: () => suSky('#cfe9ff', '#fff1d6') + suWater(500, 'url(#suRiver)') + I_('a-sink', suBoat({x: 640, y: 620, s: .9, sail: '', dragon: false, anim: '', crew: suElephant({x: -10, y: -50, s: .72, anim: ''})}) + `<path d="M480 584 H800" stroke="#dc2626" stroke-width="6" stroke-dasharray="14 8"/>`) + C_({x: 180, y: 520, s: .9, hat: 'official', robe: '#1e40af', robe2: '#f8fafc', arm: 'point'}), t: 'Lương Thế Vinh cho dắt voi xuống một chiếc thuyền. Thuyền chìm xuống, ông cho đánh dấu mực nước ngang mạn thuyền.'},
+      {s: () => suSky('#cfe9ff', '#fff1d6') + suWater(500, 'url(#suRiver)') + I_('a-sink', suBoat({x: 640, y: 620, s: .9, sail: '', dragon: false, anim: '', crew: range(0, 9).map(i => `<ellipse cx="${-130 + (i % 5) * 64}" cy="${-80 - Math.floor(i / 5) * 46}" rx="34" ry="26" fill="#94a3b8" stroke="#64748b" stroke-width="3"/>`).join('')}) + `<path d="M480 584 H800" stroke="#dc2626" stroke-width="6" stroke-dasharray="14 8"/>`) + C_({x: 180, y: 520, s: .9, hat: 'official', robe: '#1e40af', robe2: '#f8fafc', face: 'happy'}), t: 'Rồi ông dắt voi lên, cho chất đá vào thuyền đến khi thuyền chìm đúng vạch cũ. Đem cân hết số đá ấy là biết con voi nặng bao nhiêu!'},
+      {s: () => suSky('#fde7c8', '#fff7e6') + suHills(590) + C_({x: 460, y: 690, s: 1.15, hat: 'official', robe: '#1e40af', robe2: '#f8fafc', face: 'happy', hold: 'book'}) + `<g font-family="Baloo 2,Nunito,sans-serif" font-size="60" font-weight="900" fill="#d97706" class="a-bob"><text x="760" y="360">1 + 2</text><text x="900" y="460">× ÷</text><text x="720" y="520">= ?</text></g>`, t: 'Ông còn viết sách toán để dạy mọi người. Con thấy không, biết suy nghĩ thông minh thì việc khó mấy cũng làm được!'}]},
+  {id: 'quang-trung', thumb: 3, t: 'Quang Trung đại phá quân Thanh', y: 'Năm 1789', sy: 1789, cat: 'vua', words: [['thần tốc', 'nhanh như thần, rất nhanh'], ['Tây Sơn', 'tên đội quân của anh em Nguyễn Huệ'], ['Đống Đa', 'gò đất ở Hà Nội, nơi diễn ra trận đánh']],
+    quiz: [['Nguyễn Huệ lên ngôi lấy hiệu là gì?', ['Quang Trung', 'Lý Thái Tổ', 'Đinh Tiên Hoàng'], 0], ['Quân Tây Sơn đánh giặc vào dịp nào?', ['Tết Kỷ Dậu 1789', 'Tết Trung thu', 'Mùa hè 1945'], 0], ['Tương truyền, vua gửi gì về báo tin thắng trận?', ['Cành đào Thăng Long', 'Quả cam', 'Bánh chưng'], 0]],
+    fact: 'Hằng năm, ngày mùng 5 Tết, ở Hà Nội có lễ hội Gò Đống Đa kỉ niệm chiến thắng.',
+    sc: [{s: () => suSky('#e5e7eb', '#cbd5e1') + suHills(590) + suGate(640, 610, .7) + suSoldiers(140, 700, 4, 70, .45, '#475569') + suSoldiers(880, 700, 4, 70, .45, '#475569', true), t: 'Cuối năm 1788, hai mươi chín vạn quân Thanh kéo sang, chiếm thành Thăng Long.'},
+      {s: () => suSky('#fde7c8', '#fff7e6') + suHills(590) + C_({x: 640, y: 690, s: 1.25, hat: 'crown', robe: '#b91c1c', robe2: '#fde68a', cape: '#7f1d1d', face: 'brave', arm: 'point', beard: true}) + suCrowd(140, 705, 3, 80, .45) + suCrowd(920, 705, 3, 80, .45), t: 'Nguyễn Huệ lên ngôi Hoàng đế, lấy hiệu là Quang Trung, rồi lập tức kéo quân ra Bắc.'},
+      {s: () => suSky('#fef3c7', '#fde68a') + suKarst(470, 'url(#suM3)', 1, .7) + suGround(580, '#d9e7a3', '#b9d98a') + I_('a-march-r', range(0, 4).map(i => `<g transform="translate(${100 + i * 280} ${650 + (i % 2) * 20})">${C_({x: -60, y: 0, s: .55, robe: '#b91c1c', hat: 'band', anim: 'a-march'})}${C_({x: 60, y: 0, s: .55, robe: '#b91c1c', hat: 'band', anim: 'a-march'})}<path d="M-60 -50 Q0 -10 60 -50" stroke="#7a4520" stroke-width="5" fill="none"/><path d="M-50 -46 Q0 -4 50 -46 L40 -30 Q0 6 -40 -30 Z" fill="#f59e0b"/>${C_({x: 0, y: -26, s: .38, robe: '#b91c1c', hat: 'band', eyes: 'closed', face: 'calm', anim: ''})}</g>`).join('')), t: 'Quân Tây Sơn đi thần tốc. Cứ ba người một tốp, hai người khiêng võng, một người nằm nghỉ, thay phiên nhau đi suốt ngày đêm.'},
+      {s: () => suSky('#7f1d1d', '#f97316') + suGround(600, '#7c5c3a', '#5b3416') + I_('in-l', suElephant({x: 540, y: 680, s: 1, saddle: '#b91c1c', rider: C_({x: -5, y: -128, s: .7, hat: 'crown', robe: '#b91c1c', robe2: '#fde68a', cape: '#7f1d1d', hold: 'flag', flagTxt: 'Tây Sơn', flagSize: 22, beard: true, face: 'brave', anim: ''})}) + suSoldiers(820, 710, 3, 100, .5, '#b91c1c')) + '<text x="1100" y="200" font-size="70" class="a-pulse">🎆</text>', t: 'Quân ta ăn Tết sớm rồi tiến đánh. Vua Quang Trung cưỡi voi, đốc thúc quân sĩ đánh đồn Ngọc Hồi, Đống Đa.'},
+      {s: () => suSky('#ffe4e6', '#fff7e6') + suHills(590) + suGate(820, 610, .6) + suBlossom(40, 300, 1.6) + C_({x: 420, y: 690, s: 1.2, hat: 'crown', robe: '#b91c1c', robe2: '#fde68a', cape: '#7f1d1d', face: 'happy', beard: true, arm: 'up'}), t: 'Trưa mùng 5 Tết Kỷ Dậu năm 1789, vua Quang Trung tiến vào Thăng Long. Tương truyền, vua gửi một cành đào Thăng Long vào Phú Xuân để báo tin vui thắng trận.'}]},
+  {id: 'bac-ho-1911', thumb: 2, t: 'Bác Hồ ra đi tìm đường cứu nước', y: 'Năm 1911', sy: 1911, cat: 'hd', words: [['yêu nước', 'thương yêu, muốn làm điều tốt cho đất nước'], ['bến Nhà Rồng', 'bến cảng ở Thành phố Hồ Chí Minh'], ['cứu nước', 'giải phóng đất nước khỏi ách đô hộ']],
+    quiz: [['Bác Hồ ra đi tìm đường cứu nước năm nào?', ['Năm 1911', 'Năm 1945', 'Năm 1010'], 0], ['Bác ra đi từ bến cảng nào?', ['Bến Nhà Rồng', 'Bến Bạch Đằng', 'Bến Ninh Kiều'], 0], ['Quê Bác Hồ ở đâu?', ['Làng Sen, Nam Đàn, Nghệ An', 'Mê Linh', 'Hoa Lư'], 0]],
+    fact: 'Ngày 5 tháng 6 hằng năm, ta nhớ ngày Bác Hồ ra đi tìm đường cứu nước. Bến Nhà Rồng nay là Bảo tàng Hồ Chí Minh.',
+    sc: [{s: () => suSky('#dbeafe', '#fff7e6') + suGround(580) + suHouse(420, 590, 1) + `<rect x="700" y="600" width="520" height="120" fill="#7dd3fc" opacity=".8"/>` + suLotus(780, 660, .8) + suLotus(920, 690, 1) + suLotus(1090, 660, .8) + suTree(160, 610, .8), t: 'Ngày xưa, nước ta bị thực dân Pháp đô hộ. Ở làng Sen, huyện Nam Đàn, tỉnh Nghệ An, có một chàng thanh niên yêu nước tên là Nguyễn Tất Thành.'},
+      {s: () => suSky('#fef3c7', '#fff7e6') + suHills(590) + `<g transform="translate(640 400)"><circle r="150" fill="#7dd3fc" stroke="#0369a1" stroke-width="6"/><path d="M-60 -110 C-20 -80 -40 -20 0 0 C30 20 20 80 50 110 M-130 -40 C-80 -30 -60 10 -100 60 M60 -120 C100 -60 140 -60 130 0" stroke="#16a34a" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M-150 0 H150 M0 -150 V150" stroke="#0369a1" stroke-width="2" opacity=".5"/></g>` + `<text x="900" y="250" font-size="60" class="a-pulse">💡</text>`, t: 'Anh thương dân khổ cực, quyết tâm đi ra nước ngoài, tìm hiểu xem các nước khác làm thế nào để giành độc lập.'},
+      {s: () => suSky('#cfe9ff', '#fff1d6') + `<rect x="0" y="560" width="440" height="160" fill="#a8a29e"/><g transform="translate(220 560)"><rect x="-140" y="-150" width="280" height="150" fill="#fde68a" stroke="#a16207" stroke-width="3"/><path d="M-170 -150 L0 -220 L170 -150 Z" fill="url(#suRoof)"/>${range(0, 4).map(i => `<rect x="${-110 + i * 60}" y="-120" width="34" height="50" fill="#7dd3fc"/>`).join('')}</g>` + suWater(560) + I_('a-sail-r', suShip(760, 620, .75)), t: 'Ngày 5 tháng 6 năm 1911, từ bến cảng Nhà Rồng, anh xin làm phụ bếp trên một con tàu buôn, lấy tên là Văn Ba, rồi lên đường ra đi.'},
+      {s: () => suSky('#fde7c8', '#fff7e6') + suWater(500) + I_('a-sail-r', suShip(480, 600, .6)) + suCloud(300, 120) + suCloud(1000, 160, .8) + `<text x="1050" y="420" font-size="80" class="a-bob">🌍</text>`, t: 'Anh đi qua rất nhiều nước, vừa làm việc vất vả để kiếm sống, vừa chăm chỉ học hỏi.'},
+      {s: () => suSky('#cfe9ff', '#fff1d6') + suKarst(500, 'url(#suM2)', 1) + suGround(600) + suVNFlag(640, 600, 1.3) + suLotus(200, 700) + suLotus(1080, 700), t: 'Ba mươi năm sau, năm 1941, Người trở về Tổ quốc lãnh đạo cách mạng. Người chính là Bác Hồ kính yêu của chúng ta.'}]},
+  {id: 'doc-lap', thumb: 3, t: 'Ngày Độc lập 2 tháng 9', y: 'Năm 1945', sy: 1945, cat: 'hd', words: [['độc lập', 'đất nước tự làm chủ, không bị ai cai trị'], ['Quốc khánh', 'ngày lễ lớn của cả nước, ngày 2 tháng 9'], ['Ba Đình', 'quảng trường lớn ở Hà Nội']],
+    quiz: [['Ngày Quốc khánh nước ta là ngày nào?', ['Ngày 2 tháng 9', 'Ngày 1 tháng 6', 'Ngày 20 tháng 11'], 0], ['Bản Tuyên ngôn Độc lập được đọc ở đâu?', ['Quảng trường Ba Đình', 'Bến Nhà Rồng', 'Hồ Gươm'], 0], ['Ai đọc bản Tuyên ngôn Độc lập?', ['Chủ tịch Hồ Chí Minh', 'Vua Quang Trung', 'Trần Hưng Đạo'], 0]],
+    fact: 'Mùa thu năm 1945, nhân dân cả nước đứng lên giành chính quyền. Sự kiện này gọi là Cách mạng tháng Tám.',
+    sc: [{s: () => suSky('#fecaca', '#fff1d6') + suHills(600) + suCrowd(80, 690, 14, 85, .5) + range(0, 6).map(i => suVNFlag(150 + i * 200, 600 - (i % 2) * 20, .7)).join(''), t: 'Mùa thu năm 1945, nhân dân cả nước đứng lên giành chính quyền. Sự kiện ấy gọi là Cách mạng tháng Tám.'},
+      {s: () => suSky('#cfe9ff', '#fff1d6') + `<rect x="0" y="560" width="1280" height="160" fill="#d9e7a3"/>` + `<g transform="translate(640 520)"><rect x="-200" y="-60" width="400" height="60" fill="#f5f5f4" stroke="#a8a29e" stroke-width="3"/><rect x="-200" y="-70" width="400" height="12" fill="#da251d"/>${range(0, 5).map(i => suVNFlag(-180 + i * 90, -60, .5)).join('')}</g>` + suCrowd(40, 700, 15, 82, .46), t: 'Ngày 2 tháng 9 năm 1945, tại Quảng trường Ba Đình, Hà Nội, hàng chục vạn người dân tập trung, cờ đỏ sao vàng tung bay rực rỡ.'},
+      {s: () => suSky('#cfe9ff', '#fff1d6') + `<rect x="0" y="560" width="1280" height="160" fill="#d9e7a3"/>` + `<g transform="translate(640 520)"><rect x="-200" y="-60" width="400" height="60" fill="#f5f5f4" stroke="#a8a29e" stroke-width="3"/><rect x="-200" y="-70" width="400" height="12" fill="#da251d"/><rect x="-4" y="-150" width="8" height="90" fill="#6b7280"/><circle cx="0" cy="-156" r="12" fill="#374151"/></g>` + I_('a-pulse', `<g transform="translate(640 250)" font-family="Baloo 2,Nunito,sans-serif" text-anchor="middle"><rect x="-260" y="-60" width="520" height="90" rx="20" fill="#fff" stroke="#da251d" stroke-width="4"/><text y="0" font-size="40" font-weight="900" fill="#b91c1c">TUYÊN NGÔN ĐỘC LẬP</text></g>`) + suCrowd(40, 700, 15, 82, .46), t: 'Chủ tịch Hồ Chí Minh đọc bản Tuyên ngôn Độc lập, khai sinh ra nước Việt Nam Dân chủ Cộng hoà.'},
+      {s: () => suSky('#1e1b4b', '#7c3aed') + range(0, 7).map(i => `<g transform="translate(${140 + i * 170} ${140 + (i % 3) * 70})"><g class="a-firework" style="animation-delay:${i * .45}s">${range(0, 11).map(k => `<path d="M0 0 L${Math.cos(k / 12 * 6.283) * 60} ${Math.sin(k / 12 * 6.283) * 60}" stroke="${['#fde047', '#f472b6', '#60a5fa', '#34d399'][i % 4]}" stroke-width="5" stroke-linecap="round"/>`).join('')}</g></g>`).join('') + suGround(620, '#312e81', '#1e1b4b') + suCrowd(60, 700, 14, 85, .45) + suVNFlag(1180, 640, .8), t: 'Từ đó, ngày 2 tháng 9 hằng năm trở thành ngày Quốc khánh, ngày lễ lớn của dân tộc Việt Nam.'}]}
+];
+/* ---------------- EM CÓ BIẾT? ---------------- */
+const SU_FCAT = {bt: ['Biểu tượng đất nước', '🇻🇳'], ds: ['Di sản', '🏯'], lh: ['Lễ hội & ngày lễ', '🏮'], dnh: ['Danh nhân', '🎓'], vh: ['Văn hoá', '🎎']};
+const SU_FACT = [
+  {c: 'bt', i: '🇻🇳', t: 'Quốc kỳ Việt Nam', b: 'Quốc kỳ nước ta là lá cờ đỏ sao vàng: nền màu đỏ, ở giữa có ngôi sao vàng năm cánh. Mỗi sáng thứ Hai, trường em làm lễ chào cờ.'},
+  {c: 'bt', i: '🎵', t: 'Quốc ca', b: 'Quốc ca Việt Nam là bài “Tiến quân ca” của nhạc sĩ Văn Cao. Khi chào cờ, em đứng nghiêm, mắt nhìn lá cờ và hát Quốc ca.'},
+  {c: 'bt', i: '🏙️', t: 'Thủ đô Hà Nội', b: 'Hà Nội là Thủ đô của nước ta. Năm 1010, vua Lý Thái Tổ đặt tên là Thăng Long. Hà Nội có Hồ Gươm, Văn Miếu, Chùa Một Cột…', y: 1010},
+  {c: 'bt', i: '🗺️', t: 'Đất nước hình chữ S', b: 'Nhìn trên bản đồ, nước ta có hình dáng cong cong như chữ S, có bờ biển dài hơn 3.000 ki-lô-mét với nhiều bãi biển đẹp.'},
+  {c: 'ds', i: '🏝️', t: 'Vịnh Hạ Long', b: 'Vịnh Hạ Long ở tỉnh Quảng Ninh có gần 2.000 hòn đảo đá vôi lớn nhỏ. Năm 1994, UNESCO công nhận Vịnh Hạ Long là di sản thiên nhiên thế giới.'},
+  {c: 'ds', i: '🏯', t: 'Cố đô Huế', b: 'Huế từng là kinh đô của nhà Nguyễn. Quần thể di tích Cố đô Huế được UNESCO công nhận là di sản văn hoá thế giới năm 1993.'},
+  {c: 'ds', i: '🏮', t: 'Phố cổ Hội An', b: 'Hội An (Quảng Nam) có nhiều ngôi nhà cổ, Chùa Cầu và những chiếc đèn lồng rực rỡ. Phố cổ Hội An là di sản văn hoá thế giới từ năm 1999.'},
+  {c: 'ds', i: '🐢', t: 'Văn Miếu – Quốc Tử Giám', b: 'Văn Miếu được xây năm 1070. Năm 1076, nhà Lý lập Quốc Tử Giám – trường đại học đầu tiên của nước ta. Nơi đây có 82 tấm bia ghi tên tiến sĩ đặt trên lưng rùa đá.', y: 1076},
+  {c: 'ds', i: '🥁', t: 'Trống đồng Đông Sơn', b: 'Trống đồng Đông Sơn có từ hơn 2.000 năm trước. Giữa mặt trống có hình ngôi sao nhiều cánh, xung quanh là chim Lạc bay, người giã gạo, nhảy múa.'},
+  {c: 'ds', i: '🪷', t: 'Chùa Một Cột', b: 'Chùa Một Cột ở Hà Nội được xây năm 1049, thời vua Lý Thái Tông. Ngôi chùa đứng trên một cột đá giữa hồ, trông như bông sen nở trên mặt nước.', y: 1049},
+  {c: 'lh', i: '🧧', t: 'Tết Nguyên đán', b: 'Tết Nguyên đán là ngày đầu năm theo âm lịch. Nhà nhà gói bánh chưng, trang trí hoa đào, hoa mai, trẻ em được mừng tuổi và chúc Tết ông bà.'},
+  {c: 'lh', i: '⛩️', t: 'Giỗ Tổ Hùng Vương', b: 'Ngày mùng 10 tháng 3 âm lịch là ngày Giỗ Tổ Hùng Vương. Câu ca dao: “Dù ai đi ngược về xuôi, nhớ ngày Giỗ Tổ mùng mười tháng ba.”'},
+  {c: 'lh', i: '🌕', t: 'Tết Trung thu', b: 'Tết Trung thu vào rằm tháng Tám âm lịch. Các bạn nhỏ rước đèn ông sao, xem múa lân, phá cỗ với bánh nướng, bánh dẻo.'},
+  {c: 'lh', i: '🎉', t: 'Ngày thống nhất đất nước', b: 'Ngày 30 tháng 4 năm 1975, đất nước ta thống nhất, Bắc – Nam sum họp một nhà. Hằng năm, ngày 30/4 là ngày lễ lớn của cả nước.', y: 1975},
+  {c: 'dnh', i: '👨‍🏫', t: 'Thầy Chu Văn An', b: 'Chu Văn An là thầy giáo nổi tiếng thời nhà Trần, từng dạy học ở Quốc Tử Giám. Ông được người đời kính trọng như người thầy của muôn đời.'},
+  {c: 'dnh', i: '📜', t: 'Nguyễn Trãi', b: 'Nguyễn Trãi giúp Lê Lợi đánh đuổi giặc Minh và viết “Bình Ngô đại cáo” năm 1428. Ông là danh nhân văn hoá được cả thế giới biết đến.', y: 1428},
+  {c: 'dnh', i: '📚', t: 'Nhà bác học Lê Quý Đôn', b: 'Lê Quý Đôn sống vào thế kỉ XVIII, thông minh từ nhỏ, đọc rất nhiều sách và viết nhiều cuốn sách về lịch sử, địa lí, văn chương.'},
+  {c: 'vh', i: '👘', t: 'Áo dài', b: 'Áo dài là trang phục truyền thống của người Việt. Trong những ngày lễ, ngày Tết, nhiều người mặc áo dài thật duyên dáng.'},
+  {c: 'vh', i: '🎎', t: 'Múa rối nước', b: 'Múa rối nước là nghệ thuật dân gian độc đáo của vùng đồng bằng Bắc Bộ: con rối biểu diễn trên mặt nước, có chú Tễu vui nhộn dẫn chuyện.'},
+  {c: 'vh', i: '👒', t: 'Nón lá', b: 'Nón lá làm bằng lá cọ hoặc lá nón, che nắng che mưa. Nón lá Huế nổi tiếng là nón bài thơ, soi lên ánh nắng thấy hình và chữ bên trong.'}
+];
+
+/* =====================================================================
+   📜 GÓC SỬ VIỆT VUI – giao diện: kho câu chuyện, hoạt hình có lời kể, đọc truyện,
+   luyện nói, đố vui, dòng thời gian, Em có biết?
+   ===================================================================== */
+let SU_PTOK = 0;
+const suSt = () => (S.su = S.su || {w: {}, q: {}});
+const suSent = t => t.match(/[^.!?…]+[.!?…]+[”"]?|[^.!?…]+$/g).map(x => x.trim()).filter(Boolean);
+const suById = id => SU_ST.find(s => s.id === id);
+const suNo = s => String(SU_ST.indexOf(s) + 1).padStart(2, '0');
+function suHeroArt() {
+  return suScene(suSky('#ffe9cf', '#fff6e8') + suSunEl(1120, 120, 100) + suCloud(760, 110, .8) + suKarst(470, 'url(#suM3)', 1, .7) + suKarst(520, 'url(#suM2)', 2, .9) + suHills(600) + suGate(1030, 640, .62)
+    + suBamboo(560, 680, .6) + suLotus(560, 705, .8) + suLotus(1220, 700, 1.1) + suDragon({x: 980, y: 250, s: .55}) + C_({x: 800, y: 700, s: 2.1, style: 'bun', robe: '#d62f2f', robe2: '#ffd36b', hold: 'book'}), 'suheroart', '0 0 1280 720', 'xMaxYMax slice');
+}
+function suHomeArt() {
+  return suScene(suSky('#ffe6d5', '#fff8ec') + suSunEl(1130, 120, 90) + suCloud(820, 100, .7) + suKarst(500, 'url(#suM3)', 0, .6) + suHills(610) + suBlossom(1020, 150, 1.3) + suPagoda(1130, 640, .55)
+    + `<g font-family="Baloo 2,Nunito,sans-serif" font-weight="800" class="a-float"><text x="610" y="250" font-size="64" fill="#2f6fde">1+2</text><text x="1020" y="420" font-size="56" fill="#e2553a">Aa</text><text x="560" y="420" font-size="50" fill="#169a52">ABC</text></g>`
+    + suLotus(560, 705, .8) + suDragon({x: 900, y: 300, s: .45}) + C_({x: 760, y: 700, s: 1.85, style: 'kid', robe: '#2f6fde', robe2: '#ffd36b', trim: '#f2b134', hold: 'book'}) + C_({x: 1000, y: 704, s: 1.65, style: 'bun', robe: '#e2553a', robe2: '#ffd36b', arm: 'wave', flip: true}), 'suheroart', '0 0 1280 720', 'xMaxYMax slice');
+}
+VIEWS.su = arg => {
+  suEnsureDefs(); ddClear(); suSt(); SU_PTOK++;
+  if (typeof arg === 'string') arg = {id: arg};
+  if (!arg) UI.suId = null;
+  if (arg) Object.assign(UI, {suId: arg.id || null, suTab: arg.tab || 'xem', suSec: arg.sec || UI.suSec || 'kho'});
+  if (UI.suId && suById(UI.suId)) return suStory(suById(UI.suId), UI.suTab || 'xem');
+  const st = suSt(), seen = Object.keys(st.w).length, sec = UI.suSec || 'kho';
+  const next = SU_ST.find(s => !st.w[s.id]) || SU_ST[0];
+  V().innerHTML = `<div class="suhero sec"><div class="sutext"><span class="sutag">🎓 Dành cho học sinh lớp 2</span><h1>Sử Việt <em>thật vui</em></h1>
+      <p>Xem hoạt hình, đọc truyện, luyện nói và đố vui về những câu chuyện lịch sử, truyền thuyết của dân tộc Việt Nam.</p>
+      <div class="row"><button class="btn subig" id="sugo">▶ ${seen ? 'Xem tiếp' : 'Bắt đầu xem'}</button>${speakBtn('Chào mừng con đến với góc Sử Việt thật vui! Mỗi câu chuyện có hoạt hình, bài đọc, từ luyện nói và câu đố. Cùng khám phá lịch sử nước nhà nhé!', 'vi', '🔊')}</div>
+      <div class="suprog"><span>📺 Đã xem <b>${seen}</b>/${SU_ST.length} câu chuyện</span><span>🧠 Đố đúng <b>${Object.values(st.q).reduce((a, b) => a + b, 0)}</b> câu</span></div></div>
+    <div class="suart">${suHeroArt()}</div></div>
+    <div class="sutabs sec">${[['kho', '🎬 Kho câu chuyện'], ['tl', '🕰️ Dòng thời gian'], ['biet', '💡 Em có biết?'], ['do', '🧠 Đố vui lịch sử']].map(([k, t]) => `<button class="${sec === k ? 'on' : ''}" data-sus="${k}">${t}</button>`).join('')}</div>
+    <div id="subody"></div>`;
+  bindSay(V());
+  $('#sugo').onclick = () => go('su', {id: next.id, tab: 'xem'});
+  $$('[data-sus]').forEach(b => b.onclick = () => { UI.suSec = b.dataset.sus; UI.suId = null; go('su'); });
+  ({kho: suKho, tl: suTimeline, biet: suBiet, do: suDo})[sec]($('#subody'));
+};
+function suKho(box) {
+  const st = suSt(), f = UI.suF || 'all', list = SU_ST.filter(s => f === 'all' || s.cat === f);
+  box.innerHTML = `<div class="suhead"><h2>📖 Kho câu chuyện</h2><select id="suf" class="susel"><option value="all">Tất cả bài học (${SU_ST.length})</option>${Object.entries(SU_CAT).map(([k, [t]]) => `<option value="${k}" ${f === k ? 'selected' : ''}>${t} (${SU_ST.filter(s => s.cat === k).length})</option>`).join('')}</select></div>
+    <div class="sugrid">${list.map(s => `<button class="sucard" data-suo="${s.id}"><div class="suthumb">${suScene(s.sc[s.thumb ?? 0].s(), 'still', s.tz || '150 170 980 551')}<span class="sunum">Bài ${suNo(s)}</span>${st.w[s.id] ? '<span class="suok">✓ Đã xem</span>' : ''}<span class="sucat" style="background:${SU_CAT[s.cat][1]}">${SU_CAT[s.cat][0]}</span></div>
+      <div class="sucb"><div><b>${esc(s.t)}</b><span>${esc(s.y)} <i>•</i> ${s.words.length} từ luyện nói${st.q[s.id] !== undefined ? ` <i>•</i> ⭐ ${st.q[s.id]}/${s.quiz.length}` : ''}</span></div><span class="suarrow">→</span></div></button>`).join('')}</div>`;
+  $('#suf').onchange = e => { UI.suF = e.target.value; suKho(box); };
+  $$('[data-suo]').forEach(b => b.onclick = () => go('su', {id: b.dataset.suo, tab: 'xem'}));
+}
+function suStory(s, tab) {
+  const i = SU_ST.indexOf(s), prev = SU_ST[i - 1], nxt = SU_ST[i + 1];
+  V().innerHTML = `<div class="sustop sec"><button class="btn ghost sm" id="suback">← Kho câu chuyện</button><div class="sutitle"><span class="sunum2">Bài ${suNo(s)}</span><h1>${esc(s.t)}</h1><span class="sumeta">${esc(s.y)} · <span style="color:${SU_CAT[s.cat][1]}">${SU_CAT[s.cat][0]}</span></span></div>
+      <div class="row">${prev ? `<button class="btn ghost sm" data-sun="${prev.id}">← Bài ${suNo(prev)}</button>` : ''}${nxt ? `<button class="btn ghost sm" data-sun="${nxt.id}">Bài ${suNo(nxt)} →</button>` : ''}</div></div>
+    <div class="sutabs sec">${[['xem', '🎬 Xem hoạt hình'], ['doc', '📖 Đọc truyện'], ['tu', '🗣️ Luyện nói'], ['do', '🧠 Đố vui']].map(([k, t]) => `<button class="${tab === k ? 'on' : ''}" data-sut="${k}">${t}</button>`).join('')}</div><div id="subody"></div>`;
+  $('#suback').onclick = () => { UI.suId = null; go('su'); };
+  $$('[data-sun]').forEach(b => b.onclick = () => go('su', {id: b.dataset.sun, tab}));
+  $$('[data-sut]').forEach(b => b.onclick = () => go('su', {id: s.id, tab: b.dataset.sut}));
+  ({xem: suPlayer, doc: suRead, tu: suWords, do: suQuiz})[tab](s, $('#subody'));
+}
+/* ---------------- 🎬 TRÌNH CHIẾU HOẠT HÌNH ---------------- */
+function suPlayer(s, box) {
+  const P = {i: 0, play: true, mute: !!UI.suMute, tok: 0}, MY = ++SU_PTOK, alive = () => MY === SU_PTOK && $('#sust');
+  box.innerHTML = `<div class="suplayer"><div class="sustage" id="sust"></div><div class="sucap" id="sucap"></div>
+    <div class="suctl"><button class="suround" id="supv" title="Cảnh trước">⏮</button><button class="suround big" id="supp" title="Phát / dừng">⏸</button><button class="suround" id="sunx" title="Cảnh sau">⏭</button>
+      <div class="sudots">${s.sc.map((_, k) => `<button data-sud="${k}"></button>`).join('')}</div><button class="suround" id="sumu" title="Bật/tắt giọng đọc">${P.mute ? '🔇' : '🔊'}</button></div></div>
+    <div class="sufact">💡 <b>Em có biết?</b> ${esc(s.fact)}</div>`;
+  const show = k => {
+    if (!alive()) return; P.i = k; const tok = ++P.tok; TTS.stop(); clearTimeout(P.t1); clearTimeout(P.t2);
+    const stg = $('#sust'); if (!stg) return;
+    const old = stg.querySelector('.suscene'); if (old) { old.classList.add('out'); setTimeout(() => old.remove(), 600); }
+    stg.insertAdjacentHTML('beforeend', suScene(s.sc[k].s(), 'in', '64 72 1152 648'));
+    const sents = suSent(s.sc[k].t);
+    $('#sucap').innerHTML = sents.map((x, j) => `<span data-sj="${j}">${esc(x)}</span>`).join(' ');
+    $$('[data-sud]').forEach((d, j) => d.className = j === k ? 'on' : j < k ? 'past' : '');
+    const after = () => { if (tok !== P.tok || !alive()) return; if (!P.play) return; if (k < s.sc.length - 1) P.t2 = setTimeout(() => P.tok === tok && P.play && show(k + 1), 900); else P.t2 = setTimeout(() => P.tok === tok && finish(), 900); };
+    const hl = j => $$('#sucap [data-sj]').forEach((e, n) => e.classList.toggle('on', n === j));
+    const words = s.sc[k].t.split(/\s+/).length;
+    if (!P.mute && TTS.ok) { TTS.seq(sents, 'vi', j => { if (tok === P.tok) hl(j); }, () => { if (tok === P.tok) { hl(-1); after(); } }); P.t1 = setTimeout(() => { if (tok === P.tok && speechSynthesis && !speechSynthesis.speaking) after(); }, words * 420 + 6000); }
+    else { hl(-1); P.t1 = setTimeout(after, Math.max(4000, words * 360)); }
+  };
+  const finish = () => { if (!alive()) return; const st = suSt(), first = !st.w[s.id]; st.w[s.id] = 1; save(); if (first) addStars(1);
+    const stg = $('#sust'); if (!stg) return;
+    stg.insertAdjacentHTML('beforeend', `<div class="suend"><div class="suendbox"><div style="font-size:3rem">🎉</div><h2>Xem xong “${esc(s.t)}”!</h2>${first ? '<p>Con được thưởng ⭐</p>' : ''}<div class="row" style="justify-content:center"><button class="btn subig" data-sug="do">🧠 Làm đố vui</button><button class="btn ghost" data-sug="tu">🗣️ Luyện nói</button><button class="btn ghost" id="suagain">🔁 Xem lại</button></div></div></div>`);
+    $$('[data-sug]').forEach(b => b.onclick = () => go('su', {id: s.id, tab: b.dataset.sug})); $('#suagain').onclick = () => { stg.querySelector('.suend').remove(); P.play = true; $('#supp').textContent = '⏸'; show(0); };
+    ddSay('Con xem xong rồi. Giỏi quá!'); };
+  $('#supp').onclick = () => { P.play = !P.play; $('#supp').textContent = P.play ? '⏸' : '▶'; if (P.play) show(P.i); else { P.tok++; TTS.stop(); clearTimeout(P.t1); clearTimeout(P.t2); } };
+  $('#supv').onclick = () => show(Math.max(0, P.i - 1));
+  $('#sunx').onclick = () => P.i < s.sc.length - 1 ? show(P.i + 1) : finish();
+  $('#sumu').onclick = () => { P.mute = !P.mute; UI.suMute = P.mute; $('#sumu').textContent = P.mute ? '🔇' : '🔊'; if (P.play) show(P.i); };
+  $$('[data-sud]').forEach(d => d.onclick = () => show(+d.dataset.sud));
+  show(0);
+}
+/* ---------------- 📖 ĐỌC TRUYỆN ---------------- */
+function suRead(s, box) {
+  const all = s.sc.flatMap(c => suSent(c.t));
+  box.innerHTML = `<div class="card suread"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">📖 ${esc(s.t)}</h2><button class="btn subig sm" id="suall">🔊 Đọc cả bài</button></div>
+    <p class="small muted">Bấm vào từng câu để nghe đọc. Con đọc to theo nhé!</p>
+    ${s.sc.map((c, k) => `<div class="surp"><div class="surimg">${suScene(c.s(), 'still', '64 72 1152 648')}</div><p>${suSent(c.t).map(x => `<span class="sus" data-sx="${all.indexOf(x)}">${esc(x)}</span>`).join(' ')}</p></div>`).join('')}
+    <div class="sufact">💡 <b>Em có biết?</b> ${esc(s.fact)}</div><div class="kcsrc">Bài đọc do app biên soạn ngắn gọn cho học sinh lớp 2${s.cat === 'tt' ? ' · đây là truyện truyền thuyết' : ''}.</div></div>`;
+  $$('[data-sx]').forEach(e => e.onclick = () => { $$('.sus').forEach(x => x.classList.remove('on')); e.classList.add('on'); TTS.speak(e.textContent); });
+  $('#suall').onclick = () => TTS.seq(all, 'vi', j => { $$('.sus').forEach(x => x.classList.toggle('on', +x.dataset.sx === j)); const el = $(`.sus[data-sx="${j}"]`); if (el) el.scrollIntoView({block: 'center', behavior: 'smooth'}); }, () => $$('.sus').forEach(x => x.classList.remove('on')));
+}
+/* ---------------- 🗣️ LUYỆN NÓI ---------------- */
+const SU_SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const suNorm = t => t.toLowerCase().normalize('NFC').replace(/[.,!?“”"…:;–-]/g, ' ').replace(/\s+/g, ' ').trim();
+function suWords(s, box) {
+  box.innerHTML = `<div class="card"><h2 style="margin-top:0">🗣️ 3 từ luyện nói</h2><p class="small muted">Bấm 🔊 để nghe, rồi con <b>nói to</b> từ đó và đặt một câu có từ ấy.${SU_SR ? ' Bấm 🎤 để app nghe con nói.' : ''}</p>
+    <div class="suwords">${s.words.map((w, k) => `<div class="suword"><div class="suwk">${esc(w[0])}</div><div class="suwm">${esc(w[1])}</div><div class="row" style="justify-content:center">${speakBtn(w[0] + '. ' + w[1], 'vi', '🔊 Nghe')}${SU_SR ? `<button class="btn subig sm" data-sumic="${k}">🎤 Con nói</button>` : `<button class="btn ghost sm" data-suself="${k}">✅ Con đã nói</button>`}</div><div class="suwr" id="suwr${k}"></div></div>`).join('')}</div>
+    ${SU_SR ? '' : '<div class="note small">Trình duyệt này chưa nghe được giọng nói. Con đọc to theo mẫu 3 lần rồi bấm “Con đã nói” nhé. (Mở bằng Chrome hoặc Edge để dùng 🎤)</div>'}</div>`;
+  bindSay(box);
+  $$('[data-suself]').forEach(b => b.onclick = () => { $('#suwr' + b.dataset.suself).innerHTML = '🌟 Giỏi lắm!'; b.disabled = true; });
+  $$('[data-sumic]').forEach(b => b.onclick = () => { const k = +b.dataset.sumic, target = suNorm(s.words[k][0]), out = $('#suwr' + k);
+    try { const r = new SU_SR(); r.lang = 'vi-VN'; r.interimResults = false; r.maxAlternatives = 5; out.innerHTML = '👂 Con nói đi…'; b.disabled = true;
+      r.onresult = e => { const alts = [...e.results[0]].map(a => suNorm(a.transcript)); const ok = alts.some(a => a.includes(target) || target.includes(a) && a.length > 2);
+        out.innerHTML = ok ? `✅ Đúng rồi: “${esc(e.results[0][0].transcript)}”` : `🙂 App nghe thấy: “${esc(e.results[0][0].transcript)}”. Con nói lại thật rõ nhé!`; if (ok) { addStars(1); ddSay('Đúng rồi! Con nói rất rõ'); } };
+      r.onerror = () => { out.innerHTML = '⚠ Chưa nghe được. Con cho phép dùng micro rồi thử lại nhé.'; }; r.onend = () => { b.disabled = false; }; r.start(); } catch (e) { out.innerHTML = '⚠ Máy chưa dùng được micro.'; b.disabled = false; } });
+}
+/* ---------------- 🧠 ĐỐ VUI ---------------- */
+function suQuiz(s, box, list, title, onDone) {
+  const qs = (list || s.quiz.map(q => ({q: q[0], o: q[1], a: q[2], s: s}))).map(q => { const ord = shuffle(q.o.map((_, i) => i)); return Object.assign({}, q, {ord}); });
+  let k = 0, score = 0;
+  const show = () => {
+    if (k >= qs.length) { const st = suSt(); if (s) { st.q[s.id] = Math.max(st.q[s.id] || 0, score); save(); } addStars(score); if (score === qs.length) confetti();
+      box.innerHTML = `<div class="card suquiz" style="text-align:center"><div style="font-size:3rem">${score === qs.length ? '🏆' : '⭐'}</div><h2>Con trả lời đúng ${score}/${qs.length} câu!</h2>${s ? `<div class="sufact">💡 <b>Em có biết?</b> ${esc(s.fact)}</div>` : ''}<div class="row" style="justify-content:center"><button class="btn subig" id="suqa">🔁 Làm lại</button>${s ? '<button class="btn ghost" id="suqx">🎬 Xem lại hoạt hình</button>' : ''}</div></div>`;
+      $('#suqa').onclick = () => (onDone ? onDone() : suQuiz(s, box)); if ($('#suqx')) $('#suqx').onclick = () => go('su', {id: s.id, tab: 'xem'}); ddSay(`Con trả lời đúng ${score} trên ${qs.length} câu`); return; }
+    const q = qs[k];
+    box.innerHTML = `<div class="card suquiz"><div class="row" style="justify-content:space-between"><b>${title || '🧠 Đố vui'} · Câu ${k + 1}/${qs.length}</b><span class="tag">⭐ ${score}</span></div>${q.s && list ? `<div class="small muted">Chuyện: ${esc(q.s.t)}</div>` : ''}
+      <h2 class="suq">${esc(q.q)} ${speakBtn(q.q + ' ' + q.ord.map(i => q.o[i]).join('. '))}</h2><div class="suopts">${q.ord.map(i => `<button class="suopt" data-suq="${i}">${esc(q.o[i])}</button>`).join('')}</div><div id="sufb"></div></div>`;
+    bindSay(box);
+    $$('[data-suq]').forEach(b => b.onclick = () => { const ok = +b.dataset.suq === q.a; $$('[data-suq]').forEach(x => { x.disabled = true; if (+x.dataset.suq === q.a) x.classList.add('ok'); }); if (!ok) b.classList.add('no'); if (ok) score++;
+      $('#sufb').innerHTML = `<div class="sufb ${ok ? 'ok' : 'no'}">${ok ? '✅ Đúng rồi!' : `❌ Đáp án đúng: <b>${esc(q.o[q.a])}</b>`}</div><button class="btn subig" id="suqn">${k < qs.length - 1 ? 'Câu tiếp →' : 'Xem kết quả'}</button>`;
+      ddSay(ok ? 'Đúng rồi' : 'Chưa đúng. Đáp án là ' + q.o[q.a]); $('#suqn').onclick = () => { k++; show(); }; });
+  };
+  show();
+}
+/* ---------------- 🕰️ DÒNG THỜI GIAN ---------------- */
+function suTimeline(box) {
+  const items = [...SU_ST.map(s => ({sy: s.sy, y: s.y, t: s.t, id: s.id, cat: s.cat})), ...SU_FACT.filter(f => f.y).map(f => ({sy: f.y + .5, y: 'Năm ' + f.y, t: f.t, fact: f}))].sort((a, b) => a.sy - b.sy);
+  box.innerHTML = `<div class="suhead"><h2>🕰️ Dòng thời gian lịch sử</h2></div><p class="small muted">Từ thời các vua Hùng dựng nước đến ngày nay. Bấm vào một mốc để xem.</p>
+    <div class="sutl">${items.map(it => `<button class="sutli ${it.cat === 'tt' ? 'tt' : ''}" ${it.id ? `data-suo="${it.id}"` : `data-suf="${SU_FACT.indexOf(it.fact)}"`}><span class="sutly">${esc(it.cat === 'tt' ? 'Truyền thuyết' : it.y)}</span><span class="sutld"></span><span class="sutlc">${it.id ? `<span class="sutlimg">${suScene(suById(it.id).sc[0].s(), 'still')}</span>` : `<span class="sutlico">${it.fact.i}</span>`}<b>${esc(it.t)}</b></span></button>`).join('')}
+      <div class="sutli now"><span class="sutly">Hôm nay</span><span class="sutld"></span><span class="sutlc"><span class="sutlico">🧒</span><b>${esc(nm())} học lịch sử nước nhà</b></span></div></div>`;
+  $$('[data-suo]').forEach(b => b.onclick = () => go('su', {id: b.dataset.suo, tab: 'xem'}));
+  $$('[data-suf]').forEach(b => b.onclick = () => { UI.suSec = 'biet'; UI.suFC = SU_FACT[+b.dataset.suf].c; go('su'); });
+}
+/* ---------------- 💡 EM CÓ BIẾT? ---------------- */
+function suBiet(box) {
+  const f = UI.suFC || 'all', list = SU_FACT.filter(x => f === 'all' || x.c === f);
+  box.innerHTML = `<div class="suhead"><h2>💡 Em có biết?</h2></div><div class="row sec"><button class="chip ${f === 'all' ? 'on' : ''}" data-sufc="all">Tất cả</button>${Object.entries(SU_FCAT).map(([k, [t, i]]) => `<button class="chip ${f === k ? 'on' : ''}" data-sufc="${k}">${i} ${t}</button>`).join('')}</div>
+    <div class="sufacts">${list.map(x => `<div class="sufc"><div class="sufci">${x.i}</div><div><div class="sufct">${esc(x.t)} ${speakBtn(x.t + '. ' + x.b)}</div><div class="sufcb">${esc(x.b)}</div><span class="tag">${SU_FCAT[x.c][0]}</span></div></div>`).join('')}</div>`;
+  bindSay(box);
+  $$('[data-sufc]').forEach(b => b.onclick = () => { UI.suFC = b.dataset.sufc; suBiet(box); });
+}
+/* ---------------- 🧠 ĐỐ VUI LỊCH SỬ (tổng hợp) ---------------- */
+function suDo(box) {
+  box.innerHTML = `<div class="grid g2"><div class="card sumode"><div style="font-size:2.6rem">🧠</div><h3>Đố vui 10 câu</h3><p class="small muted">Câu hỏi trộn từ tất cả các câu chuyện. Mỗi câu đúng được ⭐.</p><button class="btn subig" id="sud10">Bắt đầu</button></div>
+    <div class="card sumode"><div style="font-size:2.6rem">🕰️</div><h3>Xếp theo thời gian</h3><p class="small muted">Bấm lần lượt các sự kiện từ <b>xa xưa nhất</b> đến <b>gần đây nhất</b>.</p><button class="btn subig" id="suord">Bắt đầu</button></div></div>`;
+  $('#sud10').onclick = () => { const pool = shuffle(SU_ST.flatMap(s => s.quiz.map(q => ({q: q[0], o: q[1], a: q[2], s})))).slice(0, 10); suQuiz(null, box, pool, '🧠 Đố vui lịch sử', () => suDo(box)); };
+  $('#suord').onclick = () => suOrder(box);
+}
+function suOrder(box) {
+  const pool = shuffle(SU_ST.filter(s => s.cat !== 'tt')).slice(0, 4), sorted = [...pool].sort((a, b) => a.sy - b.sy); let picked = [];
+  const render = () => { box.innerHTML = `<div class="card"><h3 style="margin-top:0">🕰️ Bấm theo thứ tự từ xa xưa đến gần đây</h3><div class="suordrow">${picked.map((s, i) => `<span class="suordp">${i + 1}. ${esc(s.t)} <b>${esc(s.y)}</b></span>`).join('')}</div>
+    <div class="suord">${pool.map(s => `<button class="sucard mini ${picked.includes(s) ? 'used' : ''}" data-suor="${s.id}" ${picked.includes(s) ? 'disabled' : ''}><div class="suthumb">${suScene(s.sc[0].s(), 'still')}</div><div class="sucb"><b>${esc(s.t)}</b></div></button>`).join('')}</div><div id="sufb"></div></div>`;
+    $$('[data-suor]').forEach(b => b.onclick = () => { const s = suById(b.dataset.suor); if (s !== sorted[picked.length]) { toast('❌ Chưa đúng, nghĩ xem chuyện nào xảy ra trước nhé'); ddSay('Chưa đúng, con nghĩ lại nhé'); return; } picked.push(s); render();
+      if (picked.length === sorted.length) { addStars(2); confetti(); $('#sufb').innerHTML = `<div class="sufb ok">🏆 Giỏi quá! Con xếp đúng thứ tự thời gian.</div><button class="btn subig" id="suagain2">Chơi lượt khác</button>`; $('#suagain2').onclick = () => suOrder(box); ddSay('Giỏi quá! Con xếp đúng rồi'); } }); };
+  render();
+}
+/* ---------------- banner trang chủ kiểu mới ---------------- */
+const _homeSU = VIEWS.home;
+VIEWS.home = arg => { _homeSU(arg); suEnsureDefs(); const h = $('#view .hero.me'); if (!h) return; const r = rankInfo(), nt = TOAN_LESSON[nextToan()];
+  h.className = 'hero me homehero sec'; h.innerHTML = `<div class="sutext"><span class="sutag">🎒 Lớp 2 · Toán · Tiếng Việt · Tiếng Anh · Sử Việt</span><h1>Chào ${esc(nm())}!<br><em>Hôm nay học gì nào?</em></h1>
+    <div class="homerank">${r.ico} <b>${r.name}</b> · ⭐ ${S.stars} sao · 🔥 ${S.streak || 0} ngày liên tiếp<div class="rankbar"><i style="width:${r.pct}%"></i></div><span class="small">${r.next ? `Còn ${r.next[0] - S.stars} ⭐ nữa là đỗ <b>${r.next[1]}</b> ${r.next[2]}` : 'Con đã là Trạng nguyên! 👑'}</span></div>
+    <div class="row"><button class="btn subig" id="hgo">▶ Học tiếp: Bài ${nt.n}</button><button class="btn ghost" id="hsu">📜 Sử Việt vui</button>${speakBtn(`Chào ${nm()}! Hôm nay mình học gì nào? Học tiếp bài ${nt.n}: ${nt.t}`, 'vi', '🔊')}</div></div><div class="suart">${suHomeArt()}</div>`;
+  bindSay(h); $('#hgo').onclick = () => go('toan', nt.n); $('#hsu').onclick = () => go('su'); };
 
 /* ---------- khởi động app ---------- */
 init(); paintHeader(); ensureDay();
