@@ -746,6 +746,80 @@ line.lndraw[stroke-dasharray="7 6"]{animation:none}
 .kctbl.mini .kcf{font-size:.85rem;padding:1px 6px}.kctbl.mini .kcgh{font-size:.7rem}.kctbl.mini .kctbl-h{font-size:.95rem}.kctbl.mini .kcgrp{flex-basis:90px}
 #print .kc .speak,#print .kcfoot,#print .kcabc small{display:none}
 #print .kc .kcb{font-size:.85rem}#print .kceq{font-size:.95rem;padding:3px}
+
+/* 🎮 khu trò chơi kiểu mới */
+
+.ghhub{background:radial-gradient(1200px 400px at 50% -100px,#1e3a8a,#0b1a3a 70%);border-radius:22px;padding:16px;color:#e2e8f0;position:relative;overflow:hidden}
+.ghhub::before{content:'';position:absolute;inset:0;background-image:radial-gradient(#fde04788 1px,transparent 1.5px),radial-gradient(#93c5fd66 1px,transparent 1.5px);background-size:90px 70px,130px 110px;background-position:10px 20px,50px 60px;pointer-events:none}
+.ghtop{display:grid;grid-template-columns:1fr minmax(200px,320px) minmax(220px,300px);gap:12px;align-items:center;position:relative}
+@media(max-width:900px){.ghtop{grid-template-columns:1fr}}
+.ghhi{font-size:1.6rem;font-weight:900;color:#fde047}.ghsub{color:#cbd5e1}
+.ghsearch{border:none;border-radius:999px;padding:12px 18px;font:inherit;font-size:1rem;width:100%;box-sizing:border-box}
+.ghtime{background:#ffffff14;border:1px solid #ffffff22;border-radius:14px;padding:8px 12px;font-size:.92rem}.ghtime summary{cursor:pointer;color:#cbd5e1}.ghtime .chip{font-size:.78rem;padding:3px 8px}
+.ghbar{height:7px;background:#ffffff22;border-radius:99px;overflow:hidden;margin:4px 0}.ghbar i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#facc15,#ef4444)}
+.ghfilters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;position:relative}
+.ghf{border:none;border-radius:999px;padding:8px 14px;font:inherit;font-weight:800;background:#ffffff1a;color:#fff;cursor:pointer;border-left:5px solid var(--c,#fde047)}.ghf b{background:#0004;border-radius:99px;padding:0 7px;margin-left:4px;font-size:.8rem}.ghf.on{background:#fde047;color:#1e1b4b}
+.ghsec{position:relative;margin-top:16px}.ghsec h2{color:#fff;font-size:1.45rem;margin:0 0 10px;display:flex;align-items:center;gap:10px}.ghsec h2 span{font-size:.85rem;background:#fff;color:#1e293b;border-radius:10px;padding:3px 10px;font-weight:800}
+.ghrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,215px),1fr));gap:16px}
+.ghcard{position:relative;background:#fff;border:none;border-radius:18px;padding:0 0 12px;text-align:left;font:inherit;color:#0f172a;cursor:pointer;box-shadow:0 6px 0 #d4a017,0 10px 24px #0006;transition:transform .15s;display:flex;flex-direction:column;overflow:visible;margin-top:10px}
+.ghcard:hover{transform:translateY(-4px)}
+.ghlights{position:absolute;left:8px;right:8px;top:-9px;height:14px;background:radial-gradient(circle,#f87171 3.5px,transparent 4px) 0 0/22px 14px,radial-gradient(circle,#fde047 3.5px,transparent 4px) 11px 2px/22px 14px;border-top:1.5px solid #64748b;border-radius:50% 50% 0 0/8px 8px 0 0}
+.ghthumb{margin:10px 10px 0;border-radius:12px;overflow:hidden;aspect-ratio:5/3;background:#0f172a}.ghthumb svg{width:100%;height:100%;display:block}
+.ghthumb.emo{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--g),#1e293b)}.ghthumb.emo span{font-size:3.6rem;filter:drop-shadow(0 4px 6px #0006)}
+.ghtag{position:absolute;right:16px;top:18px;color:#fff;font-weight:900;font-size:.85rem;padding:5px 12px;border-radius:10px;box-shadow:0 2px 6px #0005}
+.ghnew{position:absolute;left:16px;top:18px;background:#ef4444;color:#fff;font-weight:900;font-size:.7rem;padding:3px 8px;border-radius:8px}
+.ghbody{padding:10px 14px 0;display:flex;flex-direction:column;gap:4px}.ghbody b{font-size:1.1rem}.ghbody span{font-size:.88rem;color:#475569}.ghbody em{font-style:normal;font-size:.8rem;color:#b45309;font-weight:800}
+.ghtip{position:relative;margin-top:18px;background:#ffffff14;border-radius:14px;padding:10px 14px;font-size:.92rem}
+.ghlimit{text-align:center;max-width:620px;margin:20px auto;padding:24px}.ghparent{margin-top:18px;border-top:1px dashed var(--line);padding-top:10px}
+#ghhold.holding{background:#fde047;transition:background 2s}
+/* 🧊 rubik */
+.rbwrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,1fr);gap:12px;align-items:start}
+@media(max-width:820px){.rbwrap{grid-template-columns:minmax(0,1fr)}}
+.rbstage{height:400px;perspective:1100px;display:flex;align-items:center;justify-content:center;background:radial-gradient(#334155,#0f172a 75%);border-radius:16px;touch-action:none;cursor:grab;overflow:hidden}
+@media(max-width:600px){.rbstage{height:320px}}
+.rbcube{position:relative;width:0;height:0;transform-style:preserve-3d}
+.rbc,.rbpivot{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.rbc{transition:none}.rbpivot{width:0;height:0}
+.rbf{position:absolute;inset:0;background:#0b0b0f;border-radius:8%}
+.rbf i{position:absolute;inset:7%;border-radius:14%;box-shadow:inset 0 -3px 0 #0003}
+.rbmoves{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}.rbmoves .btn{min-height:40px;font-weight:900}
+.rbflash{animation:rbfl .5s 3}@keyframes rbfl{50%{background:#fde047}}
+.rbstat{background:#f8fafc;border-radius:12px;padding:8px 12px;margin-bottom:8px}
+/* ⚽ bóng đá */
+.fbmenu .fbmode{text-align:left}
+.fbhero{display:flex;gap:14px;align-items:center;background:linear-gradient(120deg,#166534,#22c55e);color:#fff;border-radius:18px;padding:14px 18px;margin-bottom:12px}.fbhero h2{margin:0}
+.fbball{font-size:3.4rem;animation:fbspin 3s linear infinite}@keyframes fbspin{to{transform:rotate(360deg)}}
+.fbbar{display:flex;gap:10px;white-space:nowrap;flex-wrap:wrap;align-items:center;justify-content:center;font-size:1.15rem;margin:6px 0}.fbbar b{font-size:1.8rem;background:#0f172a;color:#fff;border-radius:10px;padding:2px 14px}.fbt{font-weight:900;color:var(--c)}
+.fbfield{position:relative;max-width:980px;margin:0 auto;touch-action:none;user-select:none}.fbfield canvas{width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 6px 18px #0004}
+.fbmsg{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%) scale(.6);background:#0f172acc;color:#fff;font-size:1.6rem;font-weight:900;padding:10px 22px;border-radius:16px;opacity:0;transition:.25s;pointer-events:none;text-align:center}.fbmsg.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.fbjoy{position:absolute;left:12px;bottom:12px;width:110px;height:110px;border-radius:50%;background:#ffffff33;border:3px solid #ffffff88;touch-action:none;display:none}.fbjoy i{position:absolute;left:30px;top:30px;width:50px;height:50px;border-radius:50%;background:#fff;box-shadow:0 2px 6px #0005}
+.fbkick{position:absolute;right:14px;bottom:20px;width:86px;height:86px;border-radius:50%;border:none;background:#ef4444;color:#fff;font-weight:900;font-size:1.1rem;box-shadow:0 4px 0 #991b1b;display:none}
+@media(hover:none),(pointer:coarse){.fbjoy,.fbkick{display:block}}
+.fbrot{display:none;text-align:center;background:#fef3c7;border-radius:10px;padding:6px;margin:6px 0;font-weight:700}@media(orientation:portrait) and (max-width:600px){.fbrot{display:block}}
+.fbpen{max-width:640px;margin:0 auto;text-align:center}.fbpen canvas{width:100%;height:auto;border-radius:14px;display:block;margin:8px 0}
+.fbpenrow{display:flex;justify-content:space-around;font-size:1rem}.fbpenrow i{display:inline-block;width:16px;height:16px;border-radius:50%;background:#e2e8f0;margin:0 2px;vertical-align:middle}.fbpenrow i.ok{background:#22c55e}.fbpenrow i.no{background:#ef4444}
+.fbpentxt{font-size:1.1rem;min-height:1.6em;margin-bottom:6px}.fbbig{min-width:120px;min-height:56px;font-size:1.2rem}
+/* 🏰 thủ thành */
+.tdmap{text-align:left;cursor:pointer;font:inherit}.tdbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:1.1rem;margin:6px 0}
+.tdfield{position:relative;max-width:900px;margin:0 auto}.tdfield canvas{width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 6px 18px #0003;cursor:pointer}
+.tdpop{position:absolute;width:230px;background:#fff;border:2px solid #1f2a44;border-radius:14px;padding:8px;display:none;z-index:5;box-shadow:0 6px 18px #0004;font-size:.92rem}.tdpop.on{display:block}
+.tdbuild{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin:6px 0}.tdbuild .btn{padding:4px;font-size:.78rem;line-height:1.2}
+/* 📦 đẩy thùng, 🗼 tháp, ⭕ caro */
+.skwrap{max-width:640px;margin:0 auto}.skinfo{margin-bottom:8px}
+.skgrid{display:grid;gap:2px;max-width:520px;margin:0 auto;background:#44403c;padding:4px;border-radius:12px}
+.skgrid i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:clamp(14px,4.4vw,30px);aspect-ratio:1}
+.skgrid i.skw{background:repeating-linear-gradient(45deg,#78716c 0 6px,#57534e 6px 12px);border-radius:4px}.skgrid i.skf{background:#f5e1c4;border-radius:4px}.skgrid i.skf.g{background:#fde68a}
+.skgrid b.on{filter:drop-shadow(0 0 6px #22c55e)}
+.skpad{display:flex;flex-direction:column;align-items:center;gap:4px;margin:10px 0}.skpad .btn{min-width:60px;min-height:50px;font-size:1.3rem}
+.hnstage{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.hnrod{position:relative;height:220px;border-radius:14px;background:#f1f5f9;cursor:pointer;border:3px solid transparent}.hnrod.sel{border-color:#f59e0b;background:#fffbeb}
+.hnpole{position:absolute;left:50%;bottom:10px;width:10px;height:180px;transform:translateX(-50%);background:#a16207;border-radius:5px}
+.hndisk{position:absolute;left:50%;transform:translateX(-50%);height:22px;border-radius:11px;color:#fff;font-weight:900;font-size:.8rem;display:flex;align-items:center;justify-content:center;transition:bottom .2s;box-shadow:inset 0 -3px 0 #0003}
+.hndisk.up{bottom:200px!important}.hnlab{position:absolute;left:0;right:0;bottom:-2px;text-align:center;font-weight:900;color:#475569;transform:translateY(100%)}
+.cagrid{display:grid;gap:1px;background:#fdba74;max-width:560px;margin:0 auto;border:2px solid #fb923c;border-radius:8px;overflow:hidden}
+.cac{aspect-ratio:1;border:none;background:#fff7ed;font:900 clamp(12px,3.4vw,22px) sans-serif;cursor:pointer;padding:0}
+.cac.x{color:#2563eb}.cac.o{color:#e11d48}.cac.last{background:#fef08a}.cac.win{background:#bbf7d0}
+.cx{color:#2563eb}.co{color:#e11d48}
 </style>
 </head>
 <body>
@@ -5981,6 +6055,570 @@ VIEWS.tv = arg => { _tvKC(arg); if (UI.tvTab !== 'lt' || !UI.tvL) return;
   $('#kct_fl').onclick = () => kcFlip(cards, CD[ci].name, () => go('tv'));
   $('#kct_pr').onclick = () => kcPrint(cards, 'Thẻ cần nhớ – ' + CD[ci].name);
   $('#kct_all').onclick = () => go('the', {kcSub: 'tv', kcDeck: 'tvall'}); };
+
+/* =====================================================================
+   🧊 RUBIK 3D – từ 2×2 đến 9×9 · xoay có hoạt hình · gợi ý · giải tự động · bấm giờ
+   Toạ độ logic: x phải, y lên, z ra trước; vị trí dùng số nguyên bước 2
+   ===================================================================== */
+const RB_COL = {px: '#e11d48', nx: '#f97316', py: '#f8fafc', ny: '#facc15', pz: '#16a34a', nz: '#2563eb'};
+const RB_DIRS = [['px', [1, 0, 0]], ['nx', [-1, 0, 0]], ['py', [0, 1, 0]], ['ny', [0, -1, 0]], ['pz', [0, 0, 1]], ['nz', [0, 0, -1]]];
+const RB_FACE_TF = {px: 'rotateY(90deg)', nx: 'rotateY(-90deg)', py: 'rotateX(90deg)', ny: 'rotateX(-90deg)', pz: '', nz: 'rotateY(180deg)'};
+const rbMul = (A, v) => [A[0][0] * v[0] + A[0][1] * v[1] + A[0][2] * v[2], A[1][0] * v[0] + A[1][1] * v[1] + A[1][2] * v[2], A[2][0] * v[0] + A[2][1] * v[1] + A[2][2] * v[2]];
+const rbMM = (A, B) => [0, 1, 2].map(r => [0, 1, 2].map(c => A[r][0] * B[0][c] + A[r][1] * B[1][c] + A[r][2] * B[2][c]));
+const rbRot = (ax, s) => ax === 0 ? [[1, 0, 0], [0, 0, -s], [0, s, 0]] : ax === 1 ? [[0, 0, s], [0, 1, 0], [-s, 0, 0]] : [[0, -s, 0], [s, 0, 0], [0, 0, 1]];
+const RB_FACEMOVE = {R: [0, 'max', -1], L: [0, 0, 1], U: [1, 'max', -1], D: [1, 0, 1], F: [2, 'max', -1], B: [2, 0, 1]};
+function rbNew(n) {
+  const cubies = [], m = n - 1;
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) for (let k = 0; k < n; k++) {
+    const p = [2 * i - m, 2 * j - m, 2 * k - m];
+    if (!p.some(v => Math.abs(v) === m) && n > 1) continue;
+    const st = RB_DIRS.filter(([key, d]) => d.some((v, a) => v !== 0 && p[a] === v * m)).map(([key, d]) => ({key, n: d}));
+    cubies.push({p, M: [[1, 0, 0], [0, 1, 0], [0, 0, 1]], st});
+  }
+  return cubies;
+}
+const rbInLayer = (c, ax, layer, n) => (c.p[ax] + n - 1) / 2 === layer;
+function rbApply(st, mv) {   // mv = [ax, layer, s]
+  const R = rbRot(mv[0], mv[2]);
+  st.cubies.forEach(c => { if (rbInLayer(c, mv[0], mv[1], st.n)) { c.p = rbMul(R, c.p); c.M = rbMM(R, c.M); } });
+}
+function rbSolved(st) {
+  const seen = {};
+  for (const c of st.cubies) for (const s of c.st) { const w = rbMul(c.M, s.n), k = w.join(','); if (seen[k] === undefined) seen[k] = s.key; else if (seen[k] !== s.key) return false; }
+  return true;
+}
+const rbMvName = (mv, n) => { const [ax, l, s] = mv; for (const [f, [a, L, ss]] of Object.entries(RB_FACEMOVE)) { const LL = L === 'max' ? n - 1 : L; if (a === ax && LL === l) return f + (s === ss ? '' : '\u2032'); } return `${'XYZ'[ax]}${l + 1}${s > 0 ? '↺' : '↻'}`; };
+function rbCubieTF(c, sz) {
+  const C = [[1, 0, 0], [0, -1, 0], [0, 0, 1]], M = rbMM(rbMM(C, c.M), C);
+  const t = [c.p[0] * sz / 2, -c.p[1] * sz / 2, c.p[2] * sz / 2];
+  return `matrix3d(${M[0][0]},${M[1][0]},${M[2][0]},0,${M[0][1]},${M[1][1]},${M[2][1]},0,${M[0][2]},${M[1][2]},${M[2][2]},0,${t[0]},${t[1]},${t[2]},1)`;
+}
+GAME_FN.rubik = () => {
+  const st = UI.rb && UI.rb.cubies ? UI.rb : (UI.rb = {n: 3, cubies: rbNew(3), hist: [], rx: -28, ry: -38, t0: 0, tm: 0, busy: false, scr: false, solvedOnce: false, sel: [0, 1]});
+  const n = st.n, sz = Math.min(64, Math.floor(250 / n)), half = sz * n / 2;
+  if (st.sel[1] > n - 1) st.sel[1] = Math.floor((n - 1) / 2);
+  V().innerHTML = gameHead('🧊 Rubik 3D', `<span class="tag" id="rbtime">⏱ 0.0s</span>`) + `<div class="rbwrap">
+    <div class="card rbmain"><div class="row" style="margin-bottom:6px">${range(2, 9).map(k => `<button class="chip ${k === n ? 'on' : ''}" data-rbn="${k}">${k}×${k}</button>`).join('')}</div>
+      <div class="rbstage" id="rbstage"><div class="rbcube" id="rbcube" style="transform:rotateX(${st.rx}deg) rotateY(${st.ry}deg)"></div></div>
+      <div class="small muted" style="text-align:center">👆 Kéo để xoay cả khối · bàn phím: U D L R F B (giữ Shift để xoay ngược)</div></div>
+    <div class="card rbside"><div class="rbstat" id="rbstat"></div>
+      <div class="ddbtns"><button class="btn sun" id="rbscr">🔀 Xáo trộn</button><button class="btn ghost" id="rbhint">💡 Gợi ý</button><button class="btn toan" id="rbsolve">🤖 Giải tự động</button><button class="btn ghost" id="rbreset">↺ Về ban đầu</button></div>
+      <h4 style="margin:10px 0 4px">Xoay mặt</h4><div class="rbmoves">${Object.keys(RB_FACEMOVE).map(f => `<button class="btn ghost sm" data-rbf="${f}">${f}</button><button class="btn ghost sm" data-rbf="${f}'">${f}′</button>`).join('')}</div>
+      ${n > 2 ? `<h4 style="margin:10px 0 4px">Xoay lớp bất kì</h4><div class="ddbtns"><span class="numctl">Trục ${['X ↔', 'Y ↕', 'Z ⊙'].map((t, a) => `<button class="btn ${st.sel[0] === a ? 'toan' : 'ghost'} sm" data-rbax="${a}">${t}</button>`).join('')}</span>
+        <span class="numctl">Lớp <button class="btn ghost sm" data-rbl="-1">−</button><b>${st.sel[1] + 1}</b>/${n}<button class="btn ghost sm" data-rbl="1">+</button></span>
+        <button class="btn ghost sm" data-rbs="1">↺</button><button class="btn ghost sm" data-rbs="-1">↻</button></div>` : ''}
+      <div class="note small" style="margin-top:10px">💡 <b>Mẹo</b>: mỗi mặt một màu là xong. ${n === 2 ? 'Rubik 2×2 hợp để bắt đầu: làm xong <b>một mặt</b> trước, rồi đến các góc còn lại.' : n === 3 ? 'Rubik 3×3: làm <b>dấu cộng trắng</b> trước, rồi các góc trắng, rồi tầng giữa…' : 'Khối lớn: gom các <b>ô giữa</b> cùng màu trước, rồi ghép các <b>cạnh</b>, cuối cùng giải như 3×3.'}<br>“🤖 Giải tự động” cho xem lại từng bước <b>quay ngược</b> để khối trở về như cũ.</div>
+      <div class="ddch" id="ddch"></div></div></div>`;
+  bindBack();
+  const cube = $('#rbcube');
+  // dựng khối
+  const build = () => { cube.innerHTML = st.cubies.map((c, i) => `<div class="rbc" id="rbc${i}" style="width:${sz}px;height:${sz}px;margin:${-sz / 2}px 0 0 ${-sz / 2}px;transform:${rbCubieTF(c, sz)}">${RB_DIRS.map(([key]) => { const s = c.st.find(x => x.key === key);
+    return `<div class="rbf" style="transform:${RB_FACE_TF[key]} translateZ(${sz / 2}px)">${s ? `<i style="background:${RB_COL[key]}"></i>` : ''}</div>`; }).join('')}</div>`).join(''); };
+  const sync = () => st.cubies.forEach((c, i) => { const el = $('#rbc' + i); if (el) el.style.transform = rbCubieTF(c, sz); });
+  build();
+  const stat = () => { const s = $('#rbstat'); if (!s) return; const ok = rbSolved(st), best = S.best['rubik' + n];
+    s.innerHTML = `<div><b>${n}×${n}</b> · Số bước đã xoay: <b>${st.moves || 0}</b> · ${ok ? '✅ <b>Đã giải xong!</b>' : '🔄 Chưa xong'}</div><div class="small muted">Kỉ lục ${n}×${n}: ${best !== undefined ? best.toFixed(1) + ' giây' : 'chưa có'}</div>`; };
+  stat();
+  const tick = () => { const el = $('#rbtime'); if (!el) return; if (st.t0) el.textContent = '⏱ ' + ((performance.now() - st.t0) / 1000).toFixed(1) + 's'; else el.textContent = '⏱ ' + (st.tm || 0).toFixed(1) + 's'; requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+  const turn = (mv, dur = 260) => new Promise(res => {
+    const [ax, layer, s] = mv, els = st.cubies.map((c, i) => rbInLayer(c, ax, layer, n) ? $('#rbc' + i) : null).filter(Boolean);
+    if (!dur) { rbApply(st, mv); sync(); return res(); }
+    const pv = document.createElement('div'); pv.className = 'rbpivot'; cube.appendChild(pv); els.forEach(e => pv.appendChild(e));
+    const deg = ax === 0 ? -90 * s : ax === 1 ? 90 * s : -90 * s, fn = ['rotateX', 'rotateY', 'rotateZ'][ax];
+    pv.style.transition = `transform ${dur}ms ease-in-out`; void pv.offsetWidth; pv.style.transform = `${fn}(${deg}deg)`;
+    setTimeout(() => { rbApply(st, mv); els.forEach(e => { e.style.transition = 'none'; cube.appendChild(e); }); sync(); pv.remove(); void cube.offsetWidth; els.forEach(e => e.style.transition = ''); res(); }, dur + 20);
+  });
+  const userMove = async mv => {
+    if (st.busy) return; st.busy = true;
+    const last = st.hist[st.hist.length - 1];
+    if (last && last[0] === mv[0] && last[1] === mv[1] && last[2] === -mv[2]) st.hist.pop(); else st.hist.push(mv);
+    if (st.scr && !st.t0 && !rbSolved(st)) st.t0 = performance.now();
+    await turn(mv); st.moves = (st.moves || 0) + 1; st.busy = false; stat();
+    if (st.scr && st.t0 && rbSolved(st)) { st.tm = (performance.now() - st.t0) / 1000; st.t0 = 0; st.scr = false; const rec = bestSet('rubik' + n, +st.tm.toFixed(1), false); bestSet('rubik', n);
+      confetti(); gameEnd('rubik', `Giải xong Rubik ${n}×${n}! 🎉`, `${esc(nm())} giải trong <b>${st.tm.toFixed(1)} giây</b>, ${st.moves} bước. ${rec ? '🏆 Kỉ lục mới!' : ''}`, n >= 4 ? 3 : n === 3 ? 3 : 2); stat(); }
+  };
+  const faceMv = f => { const prime = f.endsWith("'"), [ax, L, s] = RB_FACEMOVE[f[0]]; return [ax, L === 'max' ? n - 1 : L, prime ? -s : s]; };
+  $$('[data-rbf]').forEach(b => b.onclick = () => userMove(faceMv(b.dataset.rbf)));
+  $$('[data-rbn]').forEach(b => b.onclick = () => { UI.rb = {n: +b.dataset.rbn, cubies: rbNew(+b.dataset.rbn), hist: [], rx: st.rx, ry: st.ry, t0: 0, tm: 0, busy: false, scr: false, sel: [0, 1], moves: 0}; GAME_FN.rubik(); });
+  $$('[data-rbax]').forEach(b => b.onclick = () => { st.sel[0] = +b.dataset.rbax; GAME_FN.rubik(); });
+  $$('[data-rbl]').forEach(b => b.onclick = () => { st.sel[1] = Math.max(0, Math.min(n - 1, st.sel[1] + +b.dataset.rbl)); GAME_FN.rubik(); });
+  $$('[data-rbs]').forEach(b => b.onclick = () => userMove([st.sel[0], st.sel[1], +b.dataset.rbs]));
+  $('#rbscr').onclick = async () => { if (st.busy) return; st.busy = true; const k = 12 + 5 * n; let prev = null;
+    for (let i = 0; i < k; i++) { let mv; do { mv = [R(0, 2), R(0, n - 1), pick([1, -1])]; } while (prev && mv[0] === prev[0] && mv[1] === prev[1] && mv[2] === -prev[2]); prev = mv; st.hist.push(mv); await turn(mv, i < 8 ? 110 : 0); }
+    st.busy = false; st.scr = true; st.t0 = 0; st.tm = 0; st.moves = 0; stat(); ddSay('Đã xáo trộn. Xoay để mỗi mặt một màu nhé!'); ddCh('🔀 Đã xáo trộn. Đồng hồ sẽ chạy khi con xoay bước đầu tiên.'); };
+  $('#rbhint').onclick = () => { const last = st.hist[st.hist.length - 1]; if (!last) return ddCh('✅ Khối đang ở trạng thái ban đầu rồi!');
+    const mv = [last[0], last[1], -last[2]], nm2 = rbMvName(mv, n); ddCh(`💡 Thử xoay <b>${nm2}</b>${n > 3 || !/^[RLUDFB]/.test(nm2) ? ` (trục ${'XYZ'[mv[0]]}, lớp ${mv[1] + 1}, chiều ${mv[2] > 0 ? '↺' : '↻'})` : ''}. Còn khoảng <b>${st.hist.length}</b> bước nữa.`);
+    const f = nm2.replace('\u2032', "'"); const b = $(`[data-rbf="${f}"]`); if (b) { b.classList.add('rbflash'); setTimeout(() => b.classList.remove('rbflash'), 1500); } };
+  $('#rbsolve').onclick = async () => { if (st.busy || !st.hist.length) return; st.busy = true; st.scr = false; st.t0 = 0; ddCh(`🤖 Đang quay ngược ${st.hist.length} bước…`);
+    const dur = Math.max(70, Math.min(260, 9000 / st.hist.length)); while (st.hist.length) { if (!$('#rbcube')) return; const mv = st.hist.pop(); await turn([mv[0], mv[1], -mv[2]], dur); }
+    st.busy = false; stat(); ddCh('✅ Xong! Khối đã về như ban đầu. Bấm 🔀 Xáo trộn để thử tự giải nhé.'); };
+  $('#rbreset').onclick = () => { if (st.busy) return; UI.rb = null; GAME_FN.rubik(); };
+  let last = null;
+  dragOn($('#rbstage'), (e, first) => { if (first) { last = [e.clientX, e.clientY]; return; } st.ry += (e.clientX - last[0]) * .5; st.rx = Math.max(-85, Math.min(85, st.rx - (e.clientY - last[1]) * .5)); last = [e.clientX, e.clientY]; cube.style.transform = `rotateX(${st.rx}deg) rotateY(${st.ry}deg)`; });
+  const key = e => { if (!$('#rbcube')) return document.removeEventListener('keydown', key); const k = e.key.toUpperCase(); if (RB_FACEMOVE[k] && !e.ctrlKey && !e.metaKey) { e.preventDefault(); userMove(faceMv(k + (e.shiftKey ? "'" : ''))); } };
+  document.addEventListener('keydown', key);
+};
+
+/* =====================================================================
+   ⚽ SIÊU SAO SÂN CỎ – đấu với máy · hai người · giải đấu · sút luân lưu
+   Sân nhìn từ trên xuống, mỗi đội 1 cầu thủ + 1 thủ môn
+   ===================================================================== */
+const FB_W = 900, FB_H = 540, FB_GOAL = 170, FB_PR = 18, FB_BR = 10;
+const FB_TEAMS = [['Hổ Xanh', '#2563eb', '🐯'], ['Đại Bàng Đỏ', '#dc2626', '🦅'], ['Cá Heo', '#0891b2', '🐬'], ['Sư Tử Vàng', '#ca8a04', '🦁'], ['Gấu Trúc', '#334155', '🐼'], ['Cáo Lửa', '#ea580c', '🦊']];
+const FB_LV = {1: {sp: 2.3, kp: 9, kAcc: .5, react: .6, name: 'Dễ'}, 2: {sp: 3.0, kp: 11, kAcc: .3, react: .8, name: 'Vừa'}, 3: {sp: 3.7, kp: 13, kAcc: .15, react: 1, name: 'Khó'}};
+let FB_RAF = 0;
+function fbMenu() {
+  cancelAnimationFrame(FB_RAF);
+  const T = UI.fbT;
+  V().innerHTML = gameHead('⚽ Siêu sao sân cỏ') + `<div class="fbmenu"><div class="fbhero"><div class="fbball">⚽</div><div><h2>Siêu sao sân cỏ</h2><div>Rê bóng, sút vào khung thành đối phương. Rèn <b>phản xạ</b>, <b>quan sát</b> và <b>tính toán góc sút</b>.</div></div></div>
+    <div class="grid g2">
+      <div class="card fbmode"><h3>🤖 Đấu với máy</h3><p class="small muted">Trận 90 giây. Ai ghi nhiều bàn hơn sẽ thắng.</p><div class="row">${[1, 2, 3].map(l => `<button class="btn ${l === 1 ? 'ok' : l === 2 ? 'sun' : 'bad'}" data-fbcpu="${l}">${FB_LV[l].name}</button>`).join('')}</div></div>
+      <div class="card fbmode"><h3>👫 Hai người chơi</h3><p class="small muted">Cùng một bàn phím: <b>Xanh</b> W A S D + Space · <b>Đỏ</b> ← ↑ → ↓ + Enter.</p><button class="btn toan" id="fb2p">Bắt đầu</button></div>
+      <div class="card fbmode"><h3>🏆 Giải đấu</h3><p class="small muted">Tứ kết → Bán kết → Chung kết, đối thủ mạnh dần. Hoà thì đá luân lưu.</p>${T ? `<div class="small">Đang ở: <b>${['Tứ kết', 'Bán kết', 'Chung kết'][T.r]}</b></div>` : ''}<button class="btn sun" id="fbcup">${T ? 'Đá tiếp' : 'Bắt đầu giải'}</button>${T ? ' <button class="btn ghost sm" id="fbcup0">Bắt đầu lại</button>' : ''}</div>
+      <div class="card fbmode"><h3>🥅 Sút luân lưu</h3><p class="small muted">Canh <b>đúng lúc</b> mũi tên chỉ vào góc khung thành và thanh lực vừa đủ. Khi máy sút, con chọn hướng bay người.</p><button class="btn bad" id="fbpen">Vào chấm phạt đền</button></div>
+    </div><div class="note small sec">🎮 Máy tính: phím mũi tên hoặc W A S D để chạy, Space để sút. Điện thoại/máy tính bảng: kéo <b>cần điều khiển</b> bên trái, bấm nút <b>SÚT</b> bên phải.</div></div>`;
+  bindBack();
+  $$('[data-fbcpu]').forEach(b => b.onclick = () => fbMatch({mode: 'cpu', lv: +b.dataset.fbcpu, opp: R(1, 5)}));
+  $('#fb2p').onclick = () => fbMatch({mode: '2p', opp: 1});
+  $('#fbcup').onclick = () => { if (!UI.fbT) UI.fbT = {r: 0, opps: shuffle([1, 2, 3, 4, 5]).slice(0, 3)}; const T2 = UI.fbT; fbMatch({mode: 'cup', lv: T2.r + 1, opp: T2.opps[T2.r]}); };
+  if ($('#fbcup0')) $('#fbcup0').onclick = () => { UI.fbT = null; fbMenu(); };
+  $('#fbpen').onclick = () => fbPenalty({mode: 'pen', opp: R(1, 5)});
+}
+GAME_FN.bongda = fbMenu;
+function fbMatch(cfg) {
+  cancelAnimationFrame(FB_RAF);
+  const me = FB_TEAMS[0], op = FB_TEAMS[cfg.opp], L = FB_LV[cfg.lv || 2], two = cfg.mode === '2p', DUR = 90;
+  const round = cfg.mode === 'cup' ? ['Tứ kết', 'Bán kết', 'Chung kết'][UI.fbT.r] + ' · ' : '';
+  V().innerHTML = gameHead('⚽ Siêu sao sân cỏ', `<span class="tag">${round}${two ? 'Hai người' : 'Mức ' + L.name}</span>`) + `<div class="fbbar"><span class="fbt" style="--c:${me[1]}">${me[2]} ${two ? 'Xanh' : esc(nm())}</span><b id="fbsc">0 – 0</b><span class="fbt" style="--c:${op[1]}">${op[2]} ${two ? 'Đỏ' : op[0]}</span><span class="tag" id="fbclock">${DUR}s</span></div>
+    <div class="fbrot">📱 Xoay ngang điện thoại để sân to hơn, dễ chơi hơn</div><div class="fbfield"><canvas id="fbc" width="${FB_W}" height="${FB_H}"></canvas><div class="fbmsg" id="fbmsg"></div>
+      <div class="fbjoy" id="fbjoy"><i></i></div><button class="fbkick" id="fbkick">SÚT</button></div>
+    <div class="row" style="justify-content:center;margin-top:8px"><button class="btn ghost" id="fbpause">⏸ Tạm dừng</button><button class="btn ghost" id="fbquit">🏳 Bỏ trận</button></div>`;
+  bindBack();
+  const cv = $('#fbc'), ctx = cv.getContext('2d');
+  const P = (x, y, col, ctrl, side) => ({x, y, vx: 0, vy: 0, col, ctrl, side, fx: side === 0 ? 1 : -1, fy: 0, cd: 0});
+  const st = {score: [0, 0], t: DUR, run: false, paused: false, msgT: 0, over: false};
+  const ball = {x: FB_W / 2, y: FB_H / 2, vx: 0, vy: 0};
+  const p1 = P(260, FB_H / 2, me[1], 'p1', 0), p2 = P(640, FB_H / 2, op[1], two ? 'p2' : 'cpu', 1);
+  const k1 = P(34, FB_H / 2, me[1], 'gk', 0), k2 = P(FB_W - 34, FB_H / 2, op[1], 'gk', 1);
+  const all = [p1, p2, k1, k2];
+  const kickoff = side => { Object.assign(ball, {x: FB_W / 2, y: FB_H / 2, vx: 0, vy: 0}); Object.assign(p1, {x: side === 0 ? 400 : 250, y: FB_H / 2, vx: 0, vy: 0}); Object.assign(p2, {x: side === 1 ? 500 : 650, y: FB_H / 2, vx: 0, vy: 0}); k1.y = k2.y = FB_H / 2; };
+  const msg = (t, ms = 1400) => { const m = $('#fbmsg'); if (!m) return; m.innerHTML = t; m.classList.add('on'); st.msgT = performance.now() + ms; };
+  kickoff(0); msg('Bắt đầu! ⚽', 1200); setTimeout(() => st.run = true, 900);
+  // ---- điều khiển ----
+  const keys = {}; const kd = e => { if (!$('#fbc')) { document.removeEventListener('keydown', kd); document.removeEventListener('keyup', ku); return; } keys[e.code] = true; if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault(); if (e.code === 'Space') p1.kick = true; if (e.code === 'Enter') p2.kick = true; };
+  const ku = e => { keys[e.code] = false; };
+  document.addEventListener('keydown', kd); document.addEventListener('keyup', ku);
+  const joy = {x: 0, y: 0}, jel = $('#fbjoy');
+  const jmove = e => { const r = jel.getBoundingClientRect(), t = e.touches ? e.touches[0] : e; let dx = (t.clientX - r.left - r.width / 2) / (r.width / 2), dy = (t.clientY - r.top - r.height / 2) / (r.height / 2); const d = Math.hypot(dx, dy); if (d > 1) { dx /= d; dy /= d; } joy.x = dx; joy.y = dy; jel.firstChild.style.transform = `translate(${dx * 30}px,${dy * 30}px)`; e.preventDefault(); };
+  const jend = () => { joy.x = joy.y = 0; jel.firstChild.style.transform = ''; };
+  jel.addEventListener('touchstart', jmove, {passive: false}); jel.addEventListener('touchmove', jmove, {passive: false}); jel.addEventListener('touchend', jend);
+  jel.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') return; jmove(e); const mv = ev => jmove(ev), up = () => { jend(); removeEventListener('pointermove', mv); removeEventListener('pointerup', up); }; addEventListener('pointermove', mv); addEventListener('pointerup', up); });
+  $('#fbkick').addEventListener('pointerdown', e => { e.preventDefault(); p1.kick = true; });
+  $('#fbpause').onclick = () => { st.paused = !st.paused; $('#fbpause').textContent = st.paused ? '▶ Chơi tiếp' : '⏸ Tạm dừng'; if (!st.paused) last = performance.now(); };
+  $('#fbquit').onclick = () => { st.over = true; cancelAnimationFrame(FB_RAF); fbMenu(); };
+  // ---- AI ----
+  const goalX = side => side === 0 ? FB_W : 0;   // khung thành đối phương của đội side
+  const cpuThink = (p, lv) => {
+    const gx = goalX(p.side), gy = FB_H / 2, own = p.side === 0 ? 0 : FB_W;
+    const toGoal = Math.atan2(gy - ball.y, gx - ball.x);
+    let tx = ball.x - Math.cos(toGoal) * 24, ty = ball.y - Math.sin(toGoal) * 24;
+    const ballTowardOwn = (own === 0 ? ball.vx < -2 : ball.vx > 2) && Math.abs(ball.x - own) < FB_W * .55;
+    if (ballTowardOwn) { tx = (ball.x + own) / 2; ty = (ball.y + gy) / 2; }
+    const dx = tx - p.x, dy = ty - p.y, d = Math.hypot(dx, dy) || 1, sp = lv.sp * (.75 + .25 * lv.react);
+    p.vx = dx / d * Math.min(sp, d * .2); p.vy = dy / d * Math.min(sp, d * .2);
+    const db = Math.hypot(ball.x - p.x, ball.y - p.y), behind = (gx - p.x) * (ball.x - p.x) > 0 || Math.abs(ball.x - p.x) < 8;
+    if (db < FB_PR + FB_BR + 10 && behind && p.cd <= 0 && Math.random() < .25) { const ang = Math.atan2(gy + (Math.random() - .5) * FB_GOAL * (1 + lv.kAcc * 2) - ball.y, gx - ball.x); p.aim = [Math.cos(ang), Math.sin(ang)]; p.kick = true; p.kp = lv.kp; }
+  };
+  const gkThink = p => { const own = p.side === 0 ? 0 : FB_W, lv = two ? FB_LV[2] : (p.side === 1 ? L : FB_LV[2]);
+    const ty = Math.max(FB_H / 2 - FB_GOAL / 2 + 6, Math.min(FB_H / 2 + FB_GOAL / 2 - 6, ball.y + (ball.vy * 6)));
+    const tx = own === 0 ? 30 + (ball.x < 160 ? 20 : 0) : FB_W - 30 - (ball.x > FB_W - 160 ? 20 : 0);
+    const sp = 2.2 + lv.react * 1.6; p.vy = Math.max(-sp, Math.min(sp, (ty - p.y) * .25)); p.vx = Math.max(-sp, Math.min(sp, (tx - p.x) * .2));
+    if (Math.hypot(ball.x - p.x, ball.y - p.y) < FB_PR + FB_BR + 6 && p.cd <= 0) { const ang = (own === 0 ? 0 : Math.PI) + (Math.random() - .5) * 1.2; p.aim = [Math.cos(ang), Math.sin(ang)]; p.kick = true; p.kp = 12; } };
+  const human = (p, up, dn, lf, rt) => { let ax = (keys[rt] ? 1 : 0) - (keys[lf] ? 1 : 0), ay = (keys[dn] ? 1 : 0) - (keys[up] ? 1 : 0);
+    if (p.ctrl === 'p1') { if (!two) { ax += (keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0); ay += (keys.ArrowDown ? 1 : 0) - (keys.ArrowUp ? 1 : 0); } ax += joy.x; ay += joy.y; }
+    const d = Math.hypot(ax, ay); if (d > .1) { ax /= Math.max(1, d); ay /= Math.max(1, d); p.fx = ax; p.fy = ay; }
+    p.vx = p.vx * .75 + ax * 1.05; p.vy = p.vy * .75 + ay * 1.05; };
+  // ---- vật lí ----
+  const step = () => {
+    human(p1, 'KeyW', 'KeyS', 'KeyA', 'KeyD');
+    if (two) human(p2, 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'); else cpuThink(p2, L);
+    gkThink(k1); gkThink(k2);
+    all.forEach(p => { p.x += p.vx; p.y += p.vy; p.x = Math.max(FB_PR, Math.min(FB_W - FB_PR, p.x)); p.y = Math.max(FB_PR, Math.min(FB_H - FB_PR, p.y)); if (p.cd > 0) p.cd--;
+      const dx = ball.x - p.x, dy = ball.y - p.y, d = Math.hypot(dx, dy);
+      if (p.kick) { p.kick = false; if (d < FB_PR + FB_BR + 16 && p.cd <= 0) { let a = p.aim; if (!a) { const m = Math.hypot(p.fx, p.fy) || 1; a = [p.fx / m, p.fy / m]; if (p.ctrl === 'p1' && !two && Math.hypot(p.vx, p.vy) < .5) { const g = Math.atan2(FB_H / 2 - ball.y, FB_W - ball.x); a = [Math.cos(g), Math.sin(g)]; } }
+        const pw = p.kp || 13; ball.vx = a[0] * pw; ball.vy = a[1] * pw; p.cd = 18; p.aim = null; SND.ok && SND.ok(); } }
+      if (d < FB_PR + FB_BR && d > 0) { const nx = dx / d, ny = dy / d; ball.x = p.x + nx * (FB_PR + FB_BR); ball.y = p.y + ny * (FB_PR + FB_BR); const rel = (ball.vx - p.vx) * nx + (ball.vy - p.vy) * ny; if (rel < 0) { ball.vx -= rel * nx * 1.6; ball.vy -= rel * ny * 1.6; } ball.vx += p.vx * .25; ball.vy += p.vy * .25; } });
+    for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) { const a = all[i], b = all[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy); if (d < 2 * FB_PR && d > 0) { const o = (2 * FB_PR - d) / 2, nx = dx / d, ny = dy / d; a.x -= nx * o; a.y -= ny * o; b.x += nx * o; b.y += ny * o; } }
+    ball.x += ball.vx; ball.y += ball.vy; ball.vx *= .985; ball.vy *= .985;
+    const inMouth = Math.abs(ball.y - FB_H / 2) < FB_GOAL / 2;
+    if (ball.y < FB_BR) { ball.y = FB_BR; ball.vy *= -.8; } if (ball.y > FB_H - FB_BR) { ball.y = FB_H - FB_BR; ball.vy *= -.8; }
+    if (ball.x < FB_BR && !inMouth) { ball.x = FB_BR; ball.vx *= -.8; } if (ball.x > FB_W - FB_BR && !inMouth) { ball.x = FB_W - FB_BR; ball.vx *= -.8; }
+    if (ball.x < -4 || ball.x > FB_W + 4) { const side = ball.x < 0 ? 1 : 0; st.score[side]++; $('#fbsc').textContent = st.score.join(' – ');
+      msg(`⚽ VÀOOO! ${side === 0 ? (two ? 'Xanh' : esc(nm())) : (two ? 'Đỏ' : op[0])} ghi bàn!`); ddSay('Vào!'); st.run = false; setTimeout(() => { if (st.over) return; kickoff(1 - side); st.run = true; }, 1500); }
+  };
+  const draw = () => {
+    ctx.fillStyle = '#15803d'; ctx.fillRect(0, 0, FB_W, FB_H);
+    for (let i = 0; i < 9; i++) { ctx.fillStyle = i % 2 ? '#16a34a' : '#15803d'; ctx.fillRect(i * FB_W / 9, 0, FB_W / 9, FB_H); }
+    ctx.strokeStyle = '#ffffffcc'; ctx.lineWidth = 3; ctx.strokeRect(4, 4, FB_W - 8, FB_H - 8); ctx.beginPath(); ctx.moveTo(FB_W / 2, 4); ctx.lineTo(FB_W / 2, FB_H - 4); ctx.stroke();
+    ctx.beginPath(); ctx.arc(FB_W / 2, FB_H / 2, 64, 0, 7); ctx.stroke(); ctx.strokeRect(4, FB_H / 2 - 120, 110, 240); ctx.strokeRect(FB_W - 114, FB_H / 2 - 120, 110, 240);
+    ctx.fillStyle = '#ffffff55'; ctx.fillRect(0, FB_H / 2 - FB_GOAL / 2, 6, FB_GOAL); ctx.fillRect(FB_W - 6, FB_H / 2 - FB_GOAL / 2, 6, FB_GOAL);
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(3, FB_H / 2 - FB_GOAL / 2); ctx.lineTo(3, FB_H / 2 + FB_GOAL / 2); ctx.moveTo(FB_W - 3, FB_H / 2 - FB_GOAL / 2); ctx.lineTo(FB_W - 3, FB_H / 2 + FB_GOAL / 2); ctx.stroke();
+    all.forEach(p => { ctx.fillStyle = '#0003'; ctx.beginPath(); ctx.ellipse(p.x + 3, p.y + 5, FB_PR, FB_PR * .7, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = p.col; ctx.beginPath(); ctx.arc(p.x, p.y, FB_PR, 0, 7); ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = p.ctrl === 'gk' ? '#fde047' : '#fff'; ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 15px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(p.ctrl === 'gk' ? 'TM' : p.ctrl === 'p1' ? (two ? '1' : '★') : p.ctrl === 'p2' ? '2' : '9', p.x, p.y + 1); });
+    ctx.fillStyle = '#0004'; ctx.beginPath(); ctx.ellipse(ball.x + 3, ball.y + 4, FB_BR, FB_BR * .7, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#000'; ctx.font = `${FB_BR * 2.4}px serif`; ctx.fillText('⚽', ball.x, ball.y + 1);
+  };
+  let last = performance.now(), acc = 0, tAcc = 0;
+  const loop = now => { if (!$('#fbc') || st.over) return; const dt = Math.min(100, now - last); last = now;
+    if (!st.paused) { if (st.run) { acc += dt; while (acc > 16.7) { step(); acc -= 16.7; } tAcc += dt; if (tAcc >= 1000) { tAcc -= 1000; st.t--; $('#fbclock').textContent = st.t + 's'; if (st.t <= 0) return end(); } } draw(); }
+    if (st.msgT && now > st.msgT) { st.msgT = 0; const m = $('#fbmsg'); if (m) m.classList.remove('on'); }
+    FB_RAF = requestAnimationFrame(loop); };
+  FB_RAF = requestAnimationFrame(loop);
+  const end = () => { st.over = true; draw(); const [a, b] = st.score;
+    if (cfg.mode === 'cup' && a === b) { msg('Hoà! Đá luân lưu 🥅', 1800); setTimeout(() => fbPenalty({mode: 'cup', opp: cfg.opp, lv: cfg.lv}), 1800); return; }
+    fbResult(cfg, a, b, false); };
+}
+function fbResult(cfg, a, b, pen) {
+  const op = FB_TEAMS[cfg.opp], win = a > b, two = cfg.mode === '2p';
+  if (two) { gameEnd('bongda', a === b ? 'Hoà!' : (win ? 'Đội Xanh thắng!' : 'Đội Đỏ thắng!'), `Tỉ số <b>${a} – ${b}</b>.`, 2); return fbMenu(); }
+  if (cfg.mode === 'cup') { const T = UI.fbT;
+    if (win) { if (T.r === 2) { UI.fbT = null; bestSet('bongda-cup', (S.best['bongda-cup'] || 0) + 1); confetti(); gameEnd('bongda', '🏆 VÔ ĐỊCH!', `${esc(nm())} thắng chung kết ${a} – ${b}${pen ? ' (luân lưu)' : ''} và giành cúp vàng!`, 3); return fbMenu(); }
+      T.r++; gameEnd('bongda', 'Thắng rồi! Vào vòng trong', `Tỉ số ${a} – ${b}${pen ? ' (luân lưu)' : ''}. Vòng tiếp theo: <b>${['Tứ kết', 'Bán kết', 'Chung kết'][T.r]}</b>.`, 2); return fbMenu(); }
+    UI.fbT = null; gameEnd('bongda', 'Dừng bước ở giải đấu', `Thua ${a} – ${b}${pen ? ' (luân lưu)' : ''}. Luyện thêm rồi thử lại nhé!`, 1); return fbMenu(); }
+  if (win) bestSet('bongda', a - b);
+  gameEnd('bongda', win ? 'Chiến thắng! 🎉' : a === b ? 'Hoà!' : 'Thua sát nút', `${esc(nm())} ${a} – ${b} ${op[0]}${pen ? ' (luân lưu)' : ''}.`, win ? 3 : a === b ? 2 : 1); fbMenu();
+}
+/* ---------------- 🥅 SÚT LUÂN LƯU ---------------- */
+function fbPenalty(cfg) {
+  cancelAnimationFrame(FB_RAF);
+  const op = FB_TEAMS[cfg.opp], lv = FB_LV[cfg.lv || 2];
+  const st = {me: [], cpu: [], turn: 'me', phase: 'aim', ang: 0, pw: 0, dirA: 1, dirP: 1, t0: performance.now(), anim: null};
+  V().innerHTML = gameHead('🥅 Sút luân lưu', `<span class="tag">${esc(nm())} vs ${op[2]} ${op[0]}</span>`) + `<div class="fbpen"><div class="fbpenrow" id="fbpr"></div><canvas id="fbpc" width="600" height="380"></canvas><div class="fbpentxt" id="fbpt"></div>
+    <div class="row" style="justify-content:center" id="fbpbtn"></div></div>`;
+  bindBack();
+  const cv = $('#fbpc'), ctx = cv.getContext('2d'), GX = 150, GW = 300, GY = 60, GH = 130;
+  const rowHTML = () => { const dots = arr => range(0, Math.max(4, arr.length - 1)).map(i => `<i class="${arr[i] === undefined ? '' : arr[i] ? 'ok' : 'no'}"></i>`).join('');
+    $('#fbpr').innerHTML = `<div><b>${esc(nm())}</b> ${dots(st.me)} <b>${st.me.filter(Boolean).length}</b></div><div><b>${op[0]}</b> ${dots(st.cpu)} <b>${st.cpu.filter(Boolean).length}</b></div>`; };
+  const decided = () => { const a = st.me.filter(Boolean).length, b = st.cpu.filter(Boolean).length, na = st.me.length, nb = st.cpu.length;
+    if (na <= 5 && nb <= 5) { if (a > b + (5 - nb)) return true; if (b > a + (5 - na)) return true; if (na === 5 && nb === 5) return a !== b; return false; }
+    return na === nb && a !== b; };
+  const draw = (ball, keeper) => {
+    ctx.fillStyle = '#16a34a'; ctx.fillRect(0, 0, 600, 380); ctx.fillStyle = '#15803d'; for (let i = 0; i < 6; i++) if (i % 2) ctx.fillRect(0, 200 + i * 30, 600, 30);
+    ctx.fillStyle = '#e2e8f0'; ctx.fillRect(GX - 6, GY - 6, GW + 12, 6); ctx.fillRect(GX - 6, GY - 6, 6, GH + 6); ctx.fillRect(GX + GW, GY - 6, 6, GH + 6);
+    ctx.strokeStyle = '#ffffff55'; ctx.lineWidth = 1; for (let x = GX; x <= GX + GW; x += 15) { ctx.beginPath(); ctx.moveTo(x, GY); ctx.lineTo(x, GY + GH); ctx.stroke(); } for (let y = GY; y <= GY + GH; y += 15) { ctx.beginPath(); ctx.moveTo(GX, y); ctx.lineTo(GX + GW, y); ctx.stroke(); }
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(20, GY + GH); ctx.lineTo(580, GY + GH); ctx.stroke();
+    const kp = keeper || {x: 300, y: GY + GH - 40, dive: 0}; ctx.fillStyle = '#000'; ctx.save(); ctx.translate(kp.x, kp.y); ctx.rotate(kp.dive || 0); ctx.font = '62px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(st.turn === 'me' ? op[2] : '🧤', 0, 0); ctx.restore();
+    const b = ball || {x: 300, y: 330, r: 18}; ctx.fillStyle = '#000'; ctx.font = `${b.r * 2}px serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('⚽', b.x, b.y);
+    if (st.turn === 'me' && st.phase !== 'shot') { const a = st.ang * .9; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(300, 330); ctx.lineTo(300 + Math.sin(a) * 200, 330 - Math.cos(a) * 200); ctx.stroke();
+      if (st.phase === 'power') { ctx.fillStyle = '#0006'; ctx.fillRect(540, 200, 30, 150); const h = st.pw * 150; ctx.fillStyle = st.pw > .85 ? '#ef4444' : st.pw > .55 ? '#22c55e' : '#facc15'; ctx.fillRect(540, 350 - h, 30, h); ctx.strokeStyle = '#fff'; ctx.strokeRect(540, 200, 30, 150); ctx.fillStyle = '#fff'; ctx.fillRect(536, 350 - .85 * 150, 38, 2); ctx.fillRect(536, 350 - .55 * 150, 38, 2); } }
+  };
+  const txt = t => { $('#fbpt').innerHTML = t; };
+  const btns = h => { $('#fbpbtn').innerHTML = h; };
+  const shoot = (tx, ty, keeperX, scored, after) => { st.phase = 'shot'; const t0 = performance.now();
+    const loop = now => { if (!$('#fbpc')) return; const k = Math.min(1, (now - t0) / 600), e = 1 - (1 - k) * (1 - k);
+      const kx = 300 + (keeperX - 300) * Math.min(1, k * 1.4), dive = (keeperX - 300) / 300 * Math.min(1, k * 1.4) * 1.2;
+      draw({x: 300 + (tx - 300) * e, y: 330 + (ty - 330) * e, r: 18 - 8 * e}, {x: kx, y: GY + GH - 40 + (keeperX !== 300 ? -10 * Math.sin(k * 3) : 0), dive});
+      if (k < 1) requestAnimationFrame(loop); else setTimeout(after, 700); };
+    requestAnimationFrame(loop); };
+  const next = () => { rowHTML(); if (decided()) { const a = st.me.filter(Boolean).length, b = st.cpu.filter(Boolean).length; const c = {...cfg}; if (cfg.mode === 'cup') return fbResult(c, a, b, true);
+      if (a > b) { bestSet('penalty', a); confetti(); } gameEnd('bongda', a > b ? 'Thắng luân lưu! 🥅' : 'Thua luân lưu', `Tỉ số luân lưu <b>${a} – ${b}</b>.`, a > b ? 3 : 1); return fbMenu(); }
+    if (st.me.length <= st.cpu.length) { st.turn = 'me'; meTurn(); } else { st.turn = 'cpu'; cpuTurn(); } };
+  const meTurn = () => { st.phase = 'aim'; txt('🎯 Bấm <b>SÚT</b> khi mũi tên chỉ vào góc khung thành.'); btns('<button class="btn bad fbbig" id="fbgo">SÚT</button>');
+    let t0 = performance.now(); const spd = .0026 + st.me.length * .0002;
+    const loop = now => { if (!$('#fbpc') || st.turn !== 'me' || st.phase === 'shot') return; if (st.phase === 'aim') st.ang = Math.sin((now - t0) * spd); else if (st.phase === 'power') st.pw = (Math.sin((now - t0) * .004 - Math.PI / 2) + 1) / 2; draw(); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+    const press = () => { if (st.phase === 'aim') { st.phase = 'power'; t0 = performance.now(); txt('💪 Bấm lần nữa khi thanh lực ở <b>vạch xanh</b> (vừa đủ mạnh, không quá mạnh).'); }
+      else if (st.phase === 'power') { const ang = st.ang * .9, pw = st.pw, tx = 300 + Math.sin(ang) * 230, ty = pw > .85 ? GY - 30 : 330 - Math.cos(ang) * 230 * (0.6 + pw * .55);
+        const onTarget = tx > GX + 8 && tx < GX + GW - 8 && pw <= .85 && pw >= .3, dive = pick([GX + 50, 300, GX + GW - 50]), side = x => x < 250 ? 0 : x > 350 ? 2 : 1;
+        const saved = onTarget && side(dive) === side(tx) && (pw < .55 || Math.random() < .5), goal = onTarget && !saved;
+        btns(''); document.removeEventListener('keydown', kk); shoot(tx, Math.max(GY + 10, Math.min(GY + GH - 10, ty)) - (pw > .85 ? 60 : 0), dive, goal, () => { st.me.push(goal); txt(goal ? '⚽ VÀO!' : saved ? '🧤 Thủ môn bắt được!' : '😮 Ra ngoài rồi!'); ddSay(goal ? 'Vào!' : 'Trượt rồi'); setTimeout(next, 600); }); } };
+    $('#fbgo').onpointerdown = e => { e.preventDefault(); press(); };
+    const kk = e => { if (!$('#fbpc')) return document.removeEventListener('keydown', kk); if (e.code === 'Space') { e.preventDefault(); press(); } }; document.addEventListener('keydown', kk); };
+  const cpuTurn = () => { draw(); txt(`🧤 ${op[0]} chuẩn bị sút. Con chọn hướng bay người!`); btns(`<button class="btn ghost fbbig" data-dv="0">⬅️ Trái</button><button class="btn ghost fbbig" data-dv="1">⬆️ Giữa</button><button class="btn ghost fbbig" data-dv="2">➡️ Phải</button>`);
+    const xs = [GX + 50, 300, GX + GW - 50];
+    $$('[data-dv]').forEach(b => b.onclick = () => { const my = +b.dataset.dv, sh = R(0, 2), miss = Math.random() < (.12 + (3 - (cfg.lv || 2)) * .06), tx = miss ? pick([GX - 40, GX + GW + 40]) : xs[sh] + R(-30, 30);
+      const goal = !miss && my !== sh; btns(''); shoot(tx, GY + R(20, GH - 20), xs[my], goal, () => { st.cpu.push(goal); txt(goal ? `😢 ${op[0]} ghi bàn.` : miss ? '😮 Đối thủ sút ra ngoài!' : '🧤 Cản phá xuất sắc!'); ddSay(goal ? 'Vào rồi' : 'Cản phá xuất sắc'); setTimeout(next, 600); }); }); };
+  rowHTML(); meTurn();
+}
+
+/* =====================================================================
+   🏰 THỦ THÀNH HUYỀN THOẠI – trò chơi chiến thuật đặt tháp
+   Lên kế hoạch đặt tháp, quản lí vàng, nâng cấp; giữa các đợt có rương vàng (câu hỏi Toán)
+   ===================================================================== */
+const TD_C = 60, TD_COLS = 12, TD_ROWS = 8;
+const TD_MAPS = [
+  {n: '🌿 Đồng cỏ', way: [[0, 1], [4, 1], [4, 6], [8, 6], [8, 2], [11, 2]], g: ['#86efac', '#7ddf9f'], p: '#e9d5a1'},
+  {n: '🏜️ Sa mạc', way: [[0, 6], [2, 6], [2, 1], [6, 1], [6, 5], [9, 5], [9, 1], [11, 1]], g: ['#fde68a', '#fcd97a'], p: '#d6b98c'},
+  {n: '❄️ Núi tuyết', way: [[0, 3], [3, 3], [3, 0], [5, 0], [5, 7], [7, 7], [7, 3], [9, 3], [9, 6], [11, 6]], g: ['#e0f2fe', '#d3ebfb'], p: '#cbd5e1'}];
+const TD_TW = {
+  cung: {i: '🏹', n: 'Cung thủ', cost: 50, rg: 2.3, dmg: 10, rate: .6, d: 'Bắn nhanh, 1 mục tiêu'},
+  da: {i: '💣', n: 'Máy bắn đá', cost: 90, rg: 2.6, dmg: 20, rate: 1.6, splash: .95, d: 'Nổ lan, đánh cả nhóm'},
+  bang: {i: '❄️', n: 'Pháp sư băng', cost: 70, rg: 2.1, dmg: 4, rate: 1, slow: .5, d: 'Làm quái chậm lại'}};
+const TD_EN = {slime: {i: '🟢', hp: 30, sp: 1, g: 5}, bat: {i: '🦇', hp: 22, sp: 1.8, g: 6}, boar: {i: '🐗', hp: 85, sp: .8, g: 10}, boss: {i: '👹', hp: 420, sp: .55, g: 50}};
+const TD_WAVES = [['slime', 8], ['slime', 10, 'bat', 4], ['bat', 10], ['slime', 8, 'boar', 3], ['boss', 1, 'slime', 8], ['boar', 6, 'bat', 8], ['slime', 14, 'boar', 5], ['bat', 16, 'boar', 4], ['boar', 10, 'slime', 10], ['boss', 2, 'boar', 6, 'bat', 10]];
+let TD_RAF = 0;
+function tdQuestion() {
+  const t = R(0, 5); let q, a;
+  if (t === 0) { const x = R(15, 70), y = R(5, 99 - x); q = `${x} + ${y}`; a = x + y; }
+  else if (t === 1) { const x = R(30, 99), y = R(5, x - 5); q = `${x} − ${y}`; a = x - y; }
+  else if (t === 2) { const k = pick([2, 5]), i = R(2, 10); q = `${k} × ${i}`; a = k * i; }
+  else if (t === 3) { const k = pick([2, 5]), i = R(2, 10); q = `${k * i} : ${k}`; a = i; }
+  else if (t === 4) { const x = R(7, 9), y = R(4, 9); q = `${x} + ${y}`; a = x + y; }
+  else { const x = R(100, 800), y = R(10, 99); q = `${x} + ${y}`; a = x + y; }
+  return {q, a};
+}
+GAME_FN.thuthanh = () => {
+  cancelAnimationFrame(TD_RAF);
+  V().innerHTML = gameHead('🏰 Thủ thành huyền thoại') + `<div class="tdmenu card"><div class="fbhero" style="background:linear-gradient(120deg,#7c2d12,#b45309)"><div class="fbball">🏰</div><div><h2>Thủ thành huyền thoại</h2><div>Lũ quái vật kéo đến lâu đài! Con hãy <b>đặt tháp</b> dọc con đường, <b>tiết kiệm vàng</b> để nâng cấp, giữ lâu đài qua <b>10 đợt</b>. Rèn khả năng <b>lập kế hoạch</b> và <b>tính toán</b>.</div></div></div>
+    <h3>Chọn bản đồ</h3><div class="grid g3">${TD_MAPS.map((m, i) => `<button class="card tdmap" data-tdm="${i}"><b>${m.n}</b><div class="small muted">${i === 0 ? 'Dễ – đường dài, nhiều chỗ đặt tháp' : i === 1 ? 'Vừa – đường gấp khúc' : 'Khó – đường quanh co, quái đi nhanh'}</div>${S.best['td' + i] ? `<div class="tag l1">Kỉ lục: ${S.best['td' + i]} đợt</div>` : ''}</button>`).join('')}</div>
+    <div class="grid g3 sec">${Object.values(TD_TW).map(t => `<div class="card small"><div style="font-size:1.8rem">${t.i}</div><b>${t.n}</b> – ${t.cost} 🪙<div class="muted">${t.d}</div></div>`).join('')}</div>
+    <div class="note small">🎁 Sau mỗi đợt có <b>rương vàng</b>: trả lời đúng phép tính được thêm 40 🪙.</div></div>`;
+  bindBack(); $$('[data-tdm]').forEach(b => b.onclick = () => tdPlay(+b.dataset.tdm));
+};
+function tdPlay(mi) {
+  cancelAnimationFrame(TD_RAF);
+  const M = TD_MAPS[mi], hard = mi === 2 ? 1.12 : mi === 1 ? 1.05 : 1;
+  const pathCells = new Set(), pts = [];
+  for (let i = 0; i < M.way.length - 1; i++) { const [a, b] = [M.way[i], M.way[i + 1]], dx = Math.sign(b[0] - a[0]), dy = Math.sign(b[1] - a[1]); let [x, y] = a; pathCells.add(x + ',' + y); while (x !== b[0] || y !== b[1]) { x += dx; y += dy; pathCells.add(x + ',' + y); } }
+  M.way.forEach(([x, y]) => pts.push([x * TD_C + TD_C / 2, y * TD_C + TD_C / 2])); pts.unshift([-TD_C / 2, pts[0][1]]); pts.push([TD_COLS * TD_C + 20, pts[pts.length - 1][1]]);
+  const segL = pts.slice(1).map((p, i) => Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1])), totL = sum(segL);
+  const posAt = d => { let k = 0; while (k < segL.length - 1 && d > segL[k]) { d -= segL[k]; k++; } const t = Math.min(1, d / segL[k]); return [pts[k][0] + (pts[k + 1][0] - pts[k][0]) * t, pts[k][1] + (pts[k + 1][1] - pts[k][1]) * t]; };
+  const st = {gold: 140, lives: 10, wave: 0, towers: [], en: [], shots: [], fx: [], spawnQ: [], inWave: false, speed: 1, paused: false, sel: null, over: false, chest: false};
+  V().innerHTML = gameHead('🏰 Thủ thành – ' + M.n) + `<div class="tdbar"><span>🪙 <b id="tdg"></b></span><span>❤️ <b id="tdl"></b></span><span>🌊 Đợt <b id="tdw"></b>/10</span><span class="grow"></span>
+      <button class="btn ok sm" id="tdgo">▶ Đợt tiếp</button><button class="btn ghost sm" id="tdsp">⏩ x1</button><button class="btn ghost sm" id="tdpa">⏸</button></div>
+    <div class="tdfield"><canvas id="tdc" width="${TD_COLS * TD_C}" height="${TD_ROWS * TD_C}"></canvas><div class="tdpop" id="tdpop"></div></div>
+    <div class="small muted" style="text-align:center;margin-top:4px">👆 Bấm vào ô cỏ trống để xây tháp · bấm vào tháp để nâng cấp hoặc bán</div><div class="ddch" id="ddch"></div>`;
+  bindBack();
+  const cv = $('#tdc'), ctx = cv.getContext('2d');
+  const hud = () => { $('#tdg').textContent = st.gold; $('#tdl').textContent = st.lives; $('#tdw').textContent = st.wave; $('#tdgo').disabled = st.inWave || st.over || st.wave >= 10; };
+  hud();
+  const pop = (html, cx, cy) => { const p = $('#tdpop'); if (!html) { p.classList.remove('on'); st.sel = null; return; } p.innerHTML = html; p.classList.add('on'); const r = cv.getBoundingClientRect(), s = r.width / cv.width;
+    p.style.left = Math.min(r.width - 230, Math.max(0, cx * s - 110)) + 'px'; p.style.top = Math.min(r.height - 10, (cy + TD_C * .6) * s) + 'px'; };
+  const tStats = t => { const B = TD_TW[t.k], f = 1 + .55 * (t.lv - 1); return {rg: B.rg * (1 + .1 * (t.lv - 1)) * TD_C, dmg: B.dmg * f, rate: B.rate * (1 - .12 * (t.lv - 1)), splash: B.splash, slow: B.slow}; };
+  cv.addEventListener('click', e => { if (st.over) return; const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * cv.width, y = (e.clientY - r.top) / r.height * cv.height, cx = Math.floor(x / TD_C), cy = Math.floor(y / TD_C);
+    if (cx < 0 || cy < 0 || cx >= TD_COLS || cy >= TD_ROWS) return;
+    const t = st.towers.find(t => t.x === cx && t.y === cy);
+    if (t) { st.sel = t; const B = TD_TW[t.k], up = Math.round(B.cost * (t.lv === 1 ? .7 : 1.2)), sell = Math.round(t.spent * .7);
+      pop(`<div><b>${B.i} ${B.n}</b> · cấp ${t.lv}${'⭐'.repeat(t.lv)}</div><div class="row">${t.lv < 3 ? `<button class="btn ok sm" id="tdup" ${st.gold < up ? 'disabled' : ''}>⬆ Nâng cấp ${up}🪙</button>` : '<span class="tag">Cấp tối đa</span>'}<button class="btn ghost sm" id="tdsell">💰 Bán +${sell}</button><button class="btn ghost sm" id="tdx">✕</button></div>`, cx * TD_C + TD_C / 2, cy * TD_C);
+      if ($('#tdup')) $('#tdup').onclick = () => { st.gold -= up; t.lv++; t.spent += up; hud(); pop(''); SND.ok && SND.ok(); };
+      $('#tdsell').onclick = () => { st.gold += sell; st.towers.splice(st.towers.indexOf(t), 1); hud(); pop(''); }; $('#tdx').onclick = () => pop(''); return; }
+    if (pathCells.has(cx + ',' + cy)) { pop(''); return; }
+    st.sel = {x: cx, y: cy, ghost: true};
+    pop(`<div><b>Xây tháp ở đây?</b></div><div class="tdbuild">${Object.entries(TD_TW).map(([k, B]) => `<button class="btn ghost sm" data-tdb="${k}" ${st.gold < B.cost ? 'disabled' : ''}>${B.i} ${B.n}<br><b>${B.cost}🪙</b></button>`).join('')}</div><button class="btn ghost sm" id="tdx">✕ Thôi</button>`, cx * TD_C + TD_C / 2, cy * TD_C);
+    $$('[data-tdb]').forEach(b => b.onclick = () => { const B = TD_TW[b.dataset.tdb]; if (st.gold < B.cost) return; st.gold -= B.cost; st.towers.push({x: cx, y: cy, k: b.dataset.tdb, lv: 1, cd: 0, spent: B.cost, ang: 0}); hud(); pop(''); SND.ok && SND.ok(); });
+    $('#tdx').onclick = () => pop(''); });
+  const startWave = () => { if (st.inWave || st.wave >= 10) return; const W = TD_WAVES[st.wave]; st.wave++; st.inWave = true; st.chest = false; hud(); ddCh('');
+    const q = []; for (let i = 0; i < W.length; i += 2) for (let j = 0; j < W[i + 1]; j++) q.push(W[i]); st.spawnQ = q.sort(() => Math.random() - .5); st.spawnT = 0; ddSay('Đợt ' + st.wave); };
+  $('#tdgo').onclick = startWave;
+  $('#tdsp').onclick = () => { st.speed = st.speed === 1 ? 2 : 1; $('#tdsp').textContent = '⏩ x' + st.speed; };
+  $('#tdpa').onclick = () => { st.paused = !st.paused; $('#tdpa').textContent = st.paused ? '▶' : '⏸'; };
+  const chest = () => { const Q = tdQuestion(), opts = shuffle([Q.a, Q.a + pick([1, 2, 10]), Math.max(0, Q.a - pick([1, 2, 10]))]).filter((v, i, a) => a.indexOf(v) === i);
+    ddCh(`🎁 <b>Rương vàng!</b> Tính: <b style="font-size:1.3rem">${Q.q} = ?</b><div class="ddbtns" style="margin-top:6px">${opts.map(o => `<button class="btn ghost" data-tdq="${o}">${o}</button>`).join('')}</div>`, `Rương vàng. ${Q.q.replace('×', 'nhân').replace(':', 'chia').replace('−', 'trừ').replace('+', 'cộng')} bằng bao nhiêu?`);
+    $$('[data-tdq]').forEach(b => b.onclick = () => { if (+b.dataset.tdq === Q.a) { st.gold += 40; hud(); ddCh(`✅ Đúng! ${Q.q} = ${Q.a}. Nhận <b>+40 🪙</b>. Sẵn sàng thì bấm <b>▶ Đợt tiếp</b>.`); ddSay('Đúng rồi! Thêm 40 vàng'); }
+      else ddCh(`❌ ${Q.q} = <b>${Q.a}</b>. Lần sau cố gắng nhé! Bấm <b>▶ Đợt tiếp</b> khi sẵn sàng.`, 'Chưa đúng rồi'); }); };
+  const step = dt => {
+    if (st.inWave) { st.spawnT -= dt; if (st.spawnQ.length && st.spawnT <= 0) { const k = st.spawnQ.shift(), E = TD_EN[k], f = (1 + .2 * (st.wave - 1)) * hard; st.en.push({k, d: 0, hp: E.hp * f, max: E.hp * f, sp: E.sp * hard, slow: 0}); st.spawnT = k === 'boss' ? 2.2 : k === 'bat' ? .55 : .85; }
+      if (!st.spawnQ.length && !st.en.length) { st.inWave = false; st.gold += 20 + st.wave * 3; hud(); if (st.wave >= 10) return finish(true); chest(); } }
+    st.en.forEach(e => { const sp = e.sp * (e.slow > 0 ? .5 : 1); e.slow -= dt; e.d += sp * TD_C * dt; if (e.d >= totL) { e.dead = true; e.leak = true; st.lives -= e.k === 'boss' ? 3 : 1; hud(); SND.bad && SND.bad(); if (st.lives <= 0) finish(false); } });
+    st.towers.forEach(t => { t.cd -= dt; if (t.cd > 0) return; const S2 = tStats(t), tx = t.x * TD_C + TD_C / 2, ty = t.y * TD_C + TD_C / 2;
+      let best = null; st.en.forEach(e => { if (e.dead) return; const [x, y] = posAt(e.d); if (Math.hypot(x - tx, y - ty) <= S2.rg && (!best || e.d > best.d)) best = e; });
+      if (best) { t.cd = S2.rate; const [x, y] = posAt(best.d); t.ang = Math.atan2(y - ty, x - tx); st.shots.push({k: t.k, x: tx, y: ty, tx: x, ty: y, t: 0, tgt: best, S: S2}); } });
+    st.shots.forEach(s => { s.t += dt * (s.k === 'da' ? 2.2 : 5); if (s.t >= 1 && !s.done) { s.done = true;
+      if (s.S.splash) { st.en.forEach(e => { const [x, y] = posAt(e.d); if (Math.hypot(x - s.tx, y - s.ty) < s.S.splash * TD_C) e.hp -= s.S.dmg; }); st.fx.push({x: s.tx, y: s.ty, t: 0, i: '💥'}); }
+      else if (!s.tgt.dead) { s.tgt.hp -= s.S.dmg; if (s.S.slow) s.tgt.slow = 1.5; } } });
+    st.en.forEach(e => { if (!e.dead && e.hp <= 0) { e.dead = true; st.gold += TD_EN[e.k].g; hud(); const [x, y] = posAt(e.d); st.fx.push({x, y, t: 0, i: '✨'}); } });
+    st.en = st.en.filter(e => !e.dead); st.shots = st.shots.filter(s => !s.done); st.fx.forEach(f => f.t += dt); st.fx = st.fx.filter(f => f.t < .5);
+  };
+  const draw = () => {
+    for (let y = 0; y < TD_ROWS; y++) for (let x = 0; x < TD_COLS; x++) { ctx.fillStyle = pathCells.has(x + ',' + y) ? M.p : M.g[(x + y) % 2]; ctx.fillRect(x * TD_C, y * TD_C, TD_C, TD_C); }
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const s0 = M.way[0], s1 = M.way[M.way.length - 1]; ctx.font = '40px serif'; ctx.fillText('🕳️', s0[0] * TD_C + TD_C / 2, s0[1] * TD_C + TD_C / 2); ctx.font = '50px serif'; ctx.fillText('🏰', s1[0] * TD_C + TD_C / 2, s1[1] * TD_C + TD_C / 2);
+    if (st.sel) { const t = st.sel, cx = t.x * TD_C + TD_C / 2, cy = t.y * TD_C + TD_C / 2; ctx.fillStyle = '#ffffff55'; ctx.strokeStyle = '#1f2a44'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, cy, t.ghost ? 2.2 * TD_C : tStats(t).rg, 0, 7); ctx.fill(); ctx.stroke(); if (t.ghost) { ctx.strokeRect(t.x * TD_C + 3, t.y * TD_C + 3, TD_C - 6, TD_C - 6); } }
+    st.towers.forEach(t => { const cx = t.x * TD_C + TD_C / 2, cy = t.y * TD_C + TD_C / 2; ctx.fillStyle = '#78350f'; ctx.beginPath(); ctx.arc(cx, cy + 4, 24, 0, 7); ctx.fill(); ctx.fillStyle = ['#a8a29e', '#60a5fa', '#facc15'][t.lv - 1]; ctx.beginPath(); ctx.arc(cx, cy, 24, 0, 7); ctx.fill();
+      ctx.font = '30px serif'; ctx.fillText(TD_TW[t.k].i, cx, cy); ctx.font = '11px sans-serif'; ctx.fillStyle = '#1f2a44'; ctx.fillText('★'.repeat(t.lv), cx, cy + 22); });
+    st.en.forEach(e => { const [x, y] = posAt(e.d), big = e.k === 'boss'; ctx.font = (big ? 46 : 32) + 'px serif'; ctx.fillText(TD_EN[e.k].i, x, y + Math.sin(e.d / 9) * 2); if (e.slow > 0) { ctx.font = '14px serif'; ctx.fillText('❄', x + 14, y - 14); }
+      ctx.fillStyle = '#0006'; ctx.fillRect(x - 18, y - (big ? 34 : 26), 36, 5); ctx.fillStyle = e.hp / e.max > .5 ? '#22c55e' : e.hp / e.max > .25 ? '#facc15' : '#ef4444'; ctx.fillRect(x - 18, y - (big ? 34 : 26), 36 * Math.max(0, e.hp / e.max), 5); });
+    st.shots.forEach(s => { const x = s.x + (s.tx - s.x) * s.t, y = s.y + (s.ty - s.y) * s.t - (s.k === 'da' ? Math.sin(s.t * Math.PI) * 40 : 0);
+      if (s.k === 'cung') { ctx.strokeStyle = '#7c2d12'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x - Math.cos(Math.atan2(s.ty - s.y, s.tx - s.x)) * 10, y - Math.sin(Math.atan2(s.ty - s.y, s.tx - s.x)) * 10); ctx.lineTo(x, y); ctx.stroke(); }
+      else { ctx.fillStyle = s.k === 'da' ? '#57534e' : '#7dd3fc'; ctx.beginPath(); ctx.arc(x, y, s.k === 'da' ? 7 : 6, 0, 7); ctx.fill(); } });
+    st.fx.forEach(f => { ctx.globalAlpha = 1 - f.t * 2; ctx.font = '30px serif'; ctx.fillText(f.i, f.x, f.y - f.t * 20); ctx.globalAlpha = 1; });
+    if (!st.inWave && !st.over && st.wave < 10) { ctx.fillStyle = '#0007'; ctx.fillRect(0, 0, cv.width, 34); ctx.fillStyle = '#fff'; ctx.font = 'bold 18px sans-serif'; ctx.fillText(st.wave === 0 ? 'Xây tháp dọc con đường rồi bấm ▶ Đợt tiếp' : `Xong đợt ${st.wave}! Chuẩn bị đợt ${st.wave + 1}`, cv.width / 2, 18); }
+  };
+  let last = performance.now();
+  const loop = now => { if (!$('#tdc') || st.over) return; const dt = Math.min(.05, (now - last) / 1000); last = now; if (!st.paused) for (let i = 0; i < st.speed; i++) step(dt); draw(); TD_RAF = requestAnimationFrame(loop); };
+  TD_RAF = requestAnimationFrame(loop);
+  const finish = win => { if (st.over) return; st.over = true; cancelAnimationFrame(TD_RAF); draw(); const waves = win ? 10 : st.wave - 1; bestSet('td' + mi, waves); bestSet('thuthanh', waves);
+    if (win) confetti(); gameEnd('thuthanh', win ? '🏰 Giữ vững lâu đài!' : 'Lâu đài thất thủ', win ? `${esc(nm())} đã chặn đủ 10 đợt quái, còn <b>${st.lives}</b> ❤️.` : `Con giữ được <b>${waves}</b> đợt. Thử đặt tháp ở <b>khúc cua</b> – nơi quái đi qua lâu nhất!`, win ? (st.lives >= 8 ? 3 : 2) : waves >= 5 ? 1 : 0); GAME_FN.thuthanh(); };
+}
+
+/* =====================================================================
+   🧠 TRÒ LOGIC: 📦 Đẩy thùng · 🗼 Tháp Hà Nội · ⭕ Cờ caro
+   ===================================================================== */
+/* ---------------- 📦 ĐẨY THÙNG (màn đã kiểm chứng giải được) ---------------- */
+const SK_LV = [
+  {m: ['#######', '#@ $ .#', '#######'], best: 3},
+  {m: ['######', '#.   #', '#  $ #', '# @$.#', '######'], best: 6},
+  {m: ['######', '#    #', '# #@ #', '# $* #', '# .* #', '#    #', '######'], best: 16},
+  {m: ['########', '#      #', '# .**$@#', '#      #', '#####  #', '    ####'], best: 23},
+  {m: [' #######', ' #     #', ' # .$. #', '## $@$ #', '#  .$. #', '#      #', '########'], best: 25},
+  {m: ['####', '# .#', '#  ###', '#*@  #', '#  $ #', '#  ###', '####'], best: 33},
+  {m: ['  ####', '###  ####', '#     $ #', '# #  #$ #', '# . .#@ #', '#########'], best: 41}];
+GAME_FN.daythung = lv => {
+  lv = lv ?? (UI.skLv || 0); UI.skLv = lv;
+  const L = SK_LV[lv], walls = new Set(), goals = new Set(); let boxes = [], pl;
+  const W = Math.max(...L.m.map(r => r.length)), H = L.m.length;
+  L.m.forEach((r, y) => [...r].forEach((c, x) => { const k = x + ',' + y; if (c === '#') walls.add(k); if ('.*+'.includes(c)) goals.add(k); if ('$*'.includes(c)) boxes.push(k); if ('@+'.includes(c)) pl = k; }));
+  const hist = []; let moves = 0, done = false;
+  V().innerHTML = gameHead('📦 Đẩy thùng', `<span class="tag">Màn ${lv + 1}/${SK_LV.length}</span>`) + `<div class="card skwrap"><div class="row" style="margin-bottom:8px">${SK_LV.map((_, i) => `<button class="chip ${i === lv ? 'on' : ''}" data-skl="${i}">${S.best['sk' + i] !== undefined ? '✅' : ''}${i + 1}</button>`).join('')}</div>
+    <div class="skinfo">Đẩy hết các thùng 📦 vào ô đích 🎯. Chỉ <b>đẩy</b> được, không <b>kéo</b> được – nghĩ trước khi đi nhé! <span id="skmv"></span></div>
+    <div class="skgrid" id="skg" style="grid-template-columns:repeat(${W},1fr);aspect-ratio:${W}/${H}"></div>
+    <div class="skpad"><button class="btn ghost" data-skd="0,-1">⬆️</button><div><button class="btn ghost" data-skd="-1,0">⬅️</button><button class="btn ghost" data-skd="0,1">⬇️</button><button class="btn ghost" data-skd="1,0">➡️</button></div></div>
+    <div class="row" style="justify-content:center"><button class="btn ghost" id="skun">↶ Đi lại bước trước</button><button class="btn ghost" id="skrs">↺ Chơi lại màn</button></div></div>`;
+  bindBack();
+  const render = () => { let h = ''; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const k = x + ',' + y, c = L.m[y][x];
+      h += walls.has(k) ? '<i class="skw"></i>' : c === undefined || (c === ' ' && !reach.has(k)) ? '<i></i>' : `<i class="skf ${goals.has(k) ? 'g' : ''}">${boxes.includes(k) ? `<b class="${goals.has(k) ? 'on' : ''}">📦</b>` : pl === k ? '<b>🧒</b>' : goals.has(k) ? '🎯' : ''}</i>`; }
+    $('#skg').innerHTML = h; $('#skmv').innerHTML = ` · Số bước: <b>${moves}</b> (ít nhất: ${L.best})`; };
+  // ô nằm trong khu chơi (để không tô ô trống bên ngoài tường)
+  const reach = new Set(); { const q = [pl]; reach.add(pl); while (q.length) { const [x, y] = q.shift().split(',').map(Number); [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dx, dy]) => { const k = (x + dx) + ',' + (y + dy); if (!walls.has(k) && !reach.has(k) && x + dx >= 0 && y + dy >= 0 && x + dx < W && y + dy < H) { reach.add(k); q.push(k); } }); } }
+  render();
+  const mv = (dx, dy) => { if (done) return; const [x, y] = pl.split(',').map(Number), n = (x + dx) + ',' + (y + dy); if (walls.has(n)) return;
+    const bi = boxes.indexOf(n); if (bi >= 0) { const t = (x + 2 * dx) + ',' + (y + 2 * dy); if (walls.has(t) || boxes.includes(t)) return; hist.push([pl, [...boxes]]); boxes[bi] = t; } else hist.push([pl, [...boxes]]);
+    pl = n; moves++; render();
+    if (boxes.every(b => goals.has(b))) { done = true; const st = moves <= L.best ? 3 : moves <= L.best * 1.5 ? 2 : 1; bestSet('sk' + lv, moves, false); bestSet('daythung', lv + 1); confetti();
+      gameEnd('daythung', 'Xong màn ' + (lv + 1) + '! 📦', `${esc(nm())} hoàn thành trong <b>${moves}</b> bước${moves <= L.best ? ' – <b>ít nhất có thể</b>! 🏆' : ` (ít nhất là ${L.best} bước)`}.`, st);
+      setTimeout(() => GAME_FN.daythung(Math.min(SK_LV.length - 1, lv + 1)), 300); } };
+  $$('[data-skd]').forEach(b => b.onclick = () => { const [dx, dy] = b.dataset.skd.split(',').map(Number); mv(dx, dy); });
+  $$('[data-skl]').forEach(b => b.onclick = () => GAME_FN.daythung(+b.dataset.skl));
+  $('#skun').onclick = () => { const h = hist.pop(); if (!h) return; [pl, boxes] = [h[0], h[1]]; moves++; render(); };
+  $('#skrs').onclick = () => GAME_FN.daythung(lv);
+  const key = e => { if (!$('#skg')) return document.removeEventListener('keydown', key); const d = {ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], KeyW: [0, -1], KeyS: [0, 1], KeyA: [-1, 0], KeyD: [1, 0]}[e.code]; if (d) { e.preventDefault(); mv(...d); } if (e.code === 'KeyZ' || e.code === 'Backspace') $('#skun').click(); };
+  document.addEventListener('keydown', key);
+  let sx = null; const g = $('#skg'); g.addEventListener('touchstart', e => { sx = [e.touches[0].clientX, e.touches[0].clientY]; }, {passive: true});
+  g.addEventListener('touchend', e => { if (!sx) return; const dx = e.changedTouches[0].clientX - sx[0], dy = e.changedTouches[0].clientY - sx[1]; if (Math.max(Math.abs(dx), Math.abs(dy)) > 24) Math.abs(dx) > Math.abs(dy) ? mv(Math.sign(dx), 0) : mv(0, Math.sign(dy)); sx = null; });
+};
+/* ---------------- 🗼 THÁP HÀ NỘI ---------------- */
+GAME_FN.hanoi = n => {
+  n = n || UI.hnN || 3; UI.hnN = n;
+  const rods = [range(1, n).reverse(), [], []], minM = Math.pow(2, n) - 1; let sel = null, moves = 0, busy = false, demo = false;
+  const COL = ['#ef4444', '#f97316', '#facc15', '#22c55e', '#3b82f6', '#a855f7'];
+  V().innerHTML = gameHead('🗼 Tháp Hà Nội') + `<div class="card"><div class="row" style="margin-bottom:8px">${[3, 4, 5, 6].map(k => `<button class="chip ${k === n ? 'on' : ''}" data-hnn="${k}">${k} đĩa${S.best['hn' + k] !== undefined ? ' ✅' : ''}</button>`).join('')}</div>
+    <div class="skinfo">Chuyển cả chồng đĩa sang <b>cọc C</b>. Mỗi lần chỉ chuyển <b>1 đĩa</b> trên cùng, và <b>không đặt đĩa to lên đĩa nhỏ</b>. Bấm cọc để nhấc đĩa, bấm cọc khác để đặt xuống. <span id="hnm"></span></div>
+    <div class="hnstage" id="hns"></div><div class="row" style="justify-content:center"><button class="btn ghost" id="hnrs">↺ Chơi lại</button><button class="btn toan" id="hndemo">🎬 Xem cách giải</button></div><div class="ddch" id="ddch"></div></div>`;
+  bindBack();
+  const render = () => { $('#hns').innerHTML = rods.map((r, i) => `<div class="hnrod ${sel === i ? 'sel' : ''}" data-hnr="${i}"><div class="hnpole"></div>${r.map((d, j) => `<div class="hndisk ${sel === i && j === r.length - 1 ? 'up' : ''}" style="width:${28 + d * 60 / n}%;background:${COL[d - 1]};bottom:${12 + j * 24}px">${d}</div>`).join('')}<div class="hnlab">${'ABC'[i]}</div></div>`).join('');
+    $('#hnm').innerHTML = ` · Số lần chuyển: <b>${moves}</b> (ít nhất: ${minM})`;
+    $$('[data-hnr]').forEach(r => r.onclick = () => tap(+r.dataset.hnr)); };
+  const tap = i => { if (busy || demo) return; if (sel === null) { if (rods[i].length) { sel = i; render(); } return; }
+    if (sel === i) { sel = null; render(); return; }
+    const d = rods[sel][rods[sel].length - 1], top = rods[i][rods[i].length - 1];
+    if (top !== undefined && top < d) { toast('❌ Không được đặt đĩa to lên đĩa nhỏ'); ddSay('Không được đặt đĩa to lên đĩa nhỏ'); sel = null; render(); return; }
+    rods[i].push(rods[sel].pop()); sel = null; moves++; render(); check(); };
+  const check = () => { if (rods[2].length === n) { const st = moves === minM ? 3 : moves <= minM * 1.5 ? 2 : 1; if (!demo) { bestSet('hn' + n, moves, false); bestSet('hanoi', n); confetti();
+      gameEnd('hanoi', `Chuyển xong tháp ${n} đĩa! 🗼`, `${esc(nm())} dùng <b>${moves}</b> lần chuyển${moves === minM ? ' – ít nhất có thể! 🏆' : ` (ít nhất là ${minM})`}.`, st); } } };
+  render();
+  $$('[data-hnn]').forEach(b => b.onclick = () => GAME_FN.hanoi(+b.dataset.hnn));
+  $('#hnrs').onclick = () => GAME_FN.hanoi(n);
+  $('#hndemo').onclick = () => { if (demo) return; demo = true; rods[0] = range(1, n).reverse(); rods[1] = []; rods[2] = []; moves = 0; sel = null; render();
+    const seq = []; const solve = (k, a, b, c) => { if (!k) return; solve(k - 1, a, c, b); seq.push([a, c]); solve(k - 1, b, a, c); }; solve(n, 0, 1, 2);
+    ddCh(`🎬 Mẹo: muốn chuyển ${n} đĩa sang C, trước hết chuyển ${n - 1} đĩa trên sang B, rồi đĩa to nhất sang C, cuối cùng chuyển ${n - 1} đĩa từ B sang C.`);
+    seq.forEach(([a, c], i) => ddLater(() => { if (!$('#hns')) return; rods[c].push(rods[a].pop()); moves++; render(); if (i === seq.length - 1) { demo = false; ddCh(`✅ Xong trong ${seq.length} lần chuyển. Bấm <b>↺ Chơi lại</b> để tự thử nhé!`); } }, 400 + i * (n >= 5 ? 350 : 600))); };
+};
+/* ---------------- ⭕ CỜ CARO ---------------- */
+GAME_FN.caro = cfg => {
+  cfg = cfg || UI.caroCfg || {lv: 1}; UI.caroCfg = cfg;
+  const N = cfg.lv === 0 ? 8 : 12, WIN = cfg.lv === 0 ? 4 : 5, B = range(0, N - 1).map(() => Array(N).fill(0)); let turn = 1, over = false, lastMv = null, cnt = 0;
+  V().innerHTML = gameHead('⭕ Cờ caro', `<span class="tag">${['Dễ – 4 quân liền', 'Vừa – 5 quân liền', 'Khó – 5 quân liền'][cfg.lv]}</span>`) + `<div class="card"><div class="row" style="margin-bottom:8px">${['🟢 Dễ', '🟡 Vừa', '🔴 Khó'].map((t, i) => `<button class="chip ${i === cfg.lv ? 'on' : ''}" data-cl2="${i}">${t}</button>`).join('')}</div>
+    <div class="skinfo">Con là <b class="cx">X</b>, máy là <b class="co">O</b>. Ai xếp được <b>${WIN} quân liền nhau</b> (ngang, dọc hoặc chéo) trước thì thắng. Nhớ <b>chặn</b> đường của máy! <span id="cast"></span></div>
+    <div class="cagrid" id="cag" style="grid-template-columns:repeat(${N},1fr)"></div><div class="row" style="justify-content:center"><button class="btn ghost" id="cars">↺ Ván mới</button></div></div>`;
+  bindBack();
+  const render = () => { $('#cag').innerHTML = B.map((r, y) => r.map((v, x) => `<button class="cac ${v === 1 ? 'x' : v === 2 ? 'o' : ''} ${lastMv && lastMv[0] === x && lastMv[1] === y ? 'last' : ''} ${winCells.has(x + ',' + y) ? 'win' : ''}" data-cax="${x}" data-cay="${y}">${v === 1 ? 'X' : v === 2 ? 'O' : ''}</button>`).join('')).join('');
+    $$('[data-cax]').forEach(b => b.onclick = () => human(+b.dataset.cax, +b.dataset.cay)); $('#cast').textContent = over ? '' : turn === 1 ? ' · Đến lượt con' : ' · Máy đang nghĩ…'; };
+  let winCells = new Set();
+  const DIRS = [[1, 0], [0, 1], [1, 1], [1, -1]];
+  const line = (x, y, dx, dy, p) => { let c = 1, o = 0; const cells = [[x, y]];
+    for (const s of [1, -1]) { let k = 1; while (true) { const X = x + dx * k * s, Y = y + dy * k * s; if (X < 0 || Y < 0 || X >= N || Y >= N) break; if (B[Y][X] === p) { c++; cells.push([X, Y]); k++; } else { if (B[Y][X] === 0) o++; break; } } }
+    return {c, o, cells}; };
+  const won = (x, y, p) => { for (const [dx, dy] of DIRS) { const l = line(x, y, dx, dy, p); if (l.c >= WIN) { winCells = new Set(l.cells.map(c => c.join(','))); return true; } } return false; };
+  const val = (c, o) => { if (c >= WIN) return 1e6; if (o === 0) return 0; const t = WIN - c; return t === 1 ? (o === 2 ? 5e4 : 6e3) : t === 2 ? (o === 2 ? 3e3 : 400) : t === 3 ? (o === 2 ? 200 : 40) : 10; };
+  const scoreAt = (x, y, p) => { B[y][x] = p; let s = 0; for (const [dx, dy] of DIRS) { const l = line(x, y, dx, dy, p); s += val(l.c, l.o); } B[y][x] = 0; return s; };
+  const cpu = () => { let cand = [];
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { if (B[y][x]) continue; let near = false; for (let dy = -2; dy <= 2 && !near; dy++) for (let dx = -2; dx <= 2; dx++) { const X = x + dx, Y = y + dy; if (X >= 0 && Y >= 0 && X < N && Y < N && B[Y][X]) { near = true; break; } }
+      if (!near && cnt) continue; const att = scoreAt(x, y, 2), def = scoreAt(x, y, 1); cand.push([att * (cfg.lv === 2 ? 1.1 : 1) + def * (cfg.lv === 0 ? .55 : .95) + Math.random() * 5, x, y]); }
+    if (!cand.length) cand = [[0, N >> 1, N >> 1]];
+    cand.sort((a, b) => b[0] - a[0]); const pickI = cfg.lv === 0 ? R(0, Math.min(3, cand.length - 1)) : cfg.lv === 1 && Math.random() < .2 ? R(0, Math.min(2, cand.length - 1)) : 0;
+    const [, x, y] = cand[pickI]; place(x, y, 2); };
+  const place = (x, y, p) => { B[y][x] = p; lastMv = [x, y]; cnt++;
+    if (won(x, y, p)) { over = true; render(); setTimeout(() => { if (p === 1) { bestSet('caro' + cfg.lv, (S.best['caro' + cfg.lv] || 0) + 1); bestSet('caro', Math.max(S.best.caro || 0, cfg.lv + 1)); confetti(); gameEnd('caro', 'Con thắng rồi! ⭕', `${esc(nm())} xếp được ${WIN} quân liền nhau. Giỏi quá!`, cfg.lv + 1); }
+      else gameEnd('caro', 'Máy thắng ván này', 'Hãy để ý <b>chặn sớm</b> khi máy có 3 quân liền nhau nhé!', 0); }, 700); return; }
+    if (cnt === N * N) { over = true; render(); setTimeout(() => gameEnd('caro', 'Hoà!', 'Bàn cờ đã kín.', 1), 500); return; }
+    turn = 3 - p; render(); if (turn === 2) setTimeout(() => { if ($('#cag') && !over) cpu(); }, 350); };
+  const human = (x, y) => { if (over || turn !== 1 || B[y][x]) return; place(x, y, 1); };
+  render();
+  $$('[data-cl2]').forEach(b => b.onclick = () => GAME_FN.caro({lv: +b.dataset.cl2}));
+  $('#cars').onclick = () => GAME_FN.caro(cfg);
+};
+
+/* =====================================================================
+   🎮 KHU TRÒ CHƠI KIỂU MỚI – thẻ có ảnh, nhãn thể loại, lọc, tìm kiếm
+   ⏰ Đếm thời gian chơi mỗi ngày + giới hạn do bố mẹ đặt
+   ===================================================================== */
+const GH_CAT = {tritue: ['Trí tuệ', '#0ea5e9'], logic: ['Logic', '#8b5cf6'], chienthuat: ['Chiến thuật', '#0369a1'], thethao: ['Thể thao', '#16a34a'], taptrung: ['Tập trung', '#f59e0b'], onbai: ['Ôn bài', '#e11d48']};
+const GH_NEW = [
+  ['rubik', '🧊', 'Rubik 3D', 'Từ 2×2 đến 9×9, có gợi ý, giải tự động và bấm giờ', 'tritue'],
+  ['bongda', '⚽', 'Siêu sao sân cỏ', 'Đấu với máy, đấu hai người, giải đấu và sút luân lưu', 'thethao'],
+  ['thuthanh', '🏰', 'Thủ thành huyền thoại', 'Đặt tháp chặn quái vật, nâng cấp, 3 bản đồ, rương vàng Toán', 'chienthuat'],
+  ['daythung', '📦', 'Đẩy thùng', '7 màn đố mẹo: đẩy thùng vào đích, chỉ đẩy không kéo', 'logic'],
+  ['hanoi', '🗼', 'Tháp Hà Nội', 'Chuyển chồng đĩa, không đặt đĩa to lên đĩa nhỏ', 'logic'],
+  ['caro', '⭕', 'Cờ caro', 'Xếp 4–5 quân liền nhau trước máy, nhớ chặn đường', 'chienthuat']];
+const GH_OLDCAT = {race: 'onbai', memory: 'taptrung', sudoku: 'logic', pattern: 'logic', balance: 'logic', apples: 'onbai', words: 'onbai', bell: 'onbai'};
+function ghThumb(k, ico) {
+  const svg = {
+    rubik: `<svg viewBox="0 0 200 120"><defs><radialGradient id="ghr" cx=".5" cy=".4"><stop offset="0" stop-color="#4c1d95"/><stop offset="1" stop-color="#0f172a"/></radialGradient></defs><rect width="200" height="120" fill="url(#ghr)"/>${(() => { let s = ''; const C = ['#e11d48', '#16a34a', '#facc15', '#2563eb', '#f97316', '#f8fafc']; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) { const x = 100 + (i - j) * 17, y = 22 + (i + j) * 10; s += `<polygon points="${x},${y} ${x + 17},${y + 10} ${x},${y + 20} ${x - 17},${y + 10}" fill="${C[(i * 3 + j) % 6]}" stroke="#111" stroke-width="1.5"/>`; const lx = 66 + j * 17, ly = 52 + j * 10 + i * 20; s += `<polygon points="${lx},${ly} ${lx + 17},${ly + 10} ${lx + 17},${ly + 30} ${lx},${ly + 20}" fill="${C[(i + j + 2) % 6]}" stroke="#111" stroke-width="1.5"/>`; const rx = 117 + j * 17, ry = 72 - j * 10 + i * 20; s += `<polygon points="${rx},${ry} ${rx + 17},${ry - 10} ${rx + 17},${ry + 10} ${rx},${ry + 20}" fill="${C[(i * 2 + j + 4) % 6]}" stroke="#111" stroke-width="1.5"/>`; } return s; })()}</svg>`,
+    bongda: `<svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#15803d"/>${range(0, 4).map(i => `<rect x="${i * 40}" width="20" height="120" fill="#16a34a"/>`).join('')}<rect x="6" y="6" width="188" height="108" fill="none" stroke="#fff" stroke-width="2"/><line x1="100" y1="6" x2="100" y2="114" stroke="#fff" stroke-width="2"/><circle cx="100" cy="60" r="18" fill="none" stroke="#fff" stroke-width="2"/><rect x="6" y="38" width="22" height="44" fill="none" stroke="#fff" stroke-width="2"/><rect x="172" y="38" width="22" height="44" fill="none" stroke="#fff" stroke-width="2"/><circle cx="70" cy="54" r="8" fill="#2563eb" stroke="#fff" stroke-width="2"/><circle cx="135" cy="70" r="8" fill="#dc2626" stroke="#fff" stroke-width="2"/><text x="100" y="66" text-anchor="middle" font-size="18">⚽</text></svg>`,
+    thuthanh: `<svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#86efac"/><path d="M0 30 H70 V90 H130 V45 H200" stroke="#e9d5a1" stroke-width="20" fill="none"/><text x="178" y="56" font-size="30" text-anchor="middle">🏰</text><text x="40" y="38" font-size="18" text-anchor="middle">🟢</text><text x="70" y="70" font-size="18" text-anchor="middle">🦇</text><text x="100" y="96" font-size="18" text-anchor="middle">🐗</text><text x="100" y="66" font-size="22" text-anchor="middle">🏹</text><text x="40" y="74" font-size="22" text-anchor="middle">💣</text><text x="160" y="90" font-size="22" text-anchor="middle">❄️</text></svg>`,
+    daythung: `<svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#78350f"/>${range(0, 6).map(i => range(0, 3).map(j => `<rect x="${30 + i * 20}" y="${20 + j * 20}" width="20" height="20" fill="${(i === 0 || i === 6 || j === 0 || j === 3) ? '#57534e' : '#f5e1c4'}" stroke="#44403c"/>`).join('')).join('')}<text x="70" y="76" font-size="16" text-anchor="middle">🧒</text><text x="90" y="76" font-size="16" text-anchor="middle">📦</text><text x="130" y="76" font-size="16" text-anchor="middle">🎯</text><text x="110" y="56" font-size="16" text-anchor="middle">📦</text><text x="150" y="56" font-size="16" text-anchor="middle">🎯</text></svg>`,
+    hanoi: `<svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#1e3a8a"/><rect x="20" y="100" width="160" height="8" rx="3" fill="#a16207"/>${[45, 100, 155].map(x => `<rect x="${x - 3}" y="30" width="6" height="72" fill="#d97706"/>`).join('')}${['#ef4444', '#f97316', '#facc15', '#22c55e'].map((c, i) => `<rect x="${45 - (34 - i * 7)}" y="${90 - i * 12}" width="${(34 - i * 7) * 2}" height="11" rx="5" fill="${c}"/>`).join('')}<rect x="141" y="90" width="28" height="11" rx="5" fill="#3b82f6"/></svg>`,
+    caro: `<svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#fff7ed"/>${range(0, 10).map(i => `<line x1="${i * 20}" y1="0" x2="${i * 20}" y2="120" stroke="#fed7aa"/><line x1="0" y1="${i * 20}" x2="200" y2="${i * 20}" stroke="#fed7aa"/>`).join('')}${[[3, 2], [4, 3], [5, 4], [6, 5]].map(([x, y]) => `<text x="${x * 20 + 10}" y="${y * 20 + 16}" font-size="16" font-weight="900" fill="#2563eb" text-anchor="middle">X</text>`).join('')}${[[4, 2], [5, 2], [6, 3], [3, 4], [7, 2]].map(([x, y]) => `<text x="${x * 20 + 10}" y="${y * 20 + 16}" font-size="16" font-weight="900" fill="#e11d48" text-anchor="middle">O</text>`).join('')}</svg>`}[k];
+  return svg ? `<div class="ghthumb">${svg}</div>` : `<div class="ghthumb emo" style="--g:${GH_CAT[GH_OLDCAT[k] || 'taptrung'][1]}"><span>${ico}</span></div>`;
+}
+/* ---------- ⏰ thời gian chơi ---------- */
+const ghToday = () => new Date().toISOString().slice(0, 10);
+const ghPlay = () => { if (!S.play || S.play.d !== ghToday()) S.play = {d: ghToday(), s: 0, extra: 0}; return S.play; };
+const ghLimit = () => S.playLim === undefined ? 30 : S.playLim;
+const ghOver = () => { const L = ghLimit(), P = ghPlay(); return L > 0 && P.s >= L * 60 + (P.extra || 0); };
+setInterval(() => { if (CUR === 'game' && UI.gOn && document.visibilityState === 'visible' && $('#gback')) { ghPlay().s += 5; if (ghPlay().s % 60 === 0) save(); } }, 5000);
+function ghLimitView(k) {
+  const P = ghPlay();
+  V().innerHTML = `<div class="ghlimit card"><div style="font-size:4rem">⏰</div><h2>Hôm nay ${esc(nm())} đã chơi đủ ${Math.round(P.s / 60)} phút rồi!</h2><p>Mắt cũng cần nghỉ. Con đứng dậy vươn vai, nhìn ra xa 1 phút, rồi <b>học một bài</b> hoặc <b>ôn thẻ cần nhớ</b> nhé.</p>
+    <div class="row" style="justify-content:center"><button class="btn toan" id="ghl1">📇 Ôn thẻ cần nhớ</button><button class="btn ok" id="ghl2">➗ Học Toán</button><button class="btn ghost" id="ghl3">← Về khu trò chơi</button></div>
+    <div class="ghparent"><div class="small muted">Dành cho bố mẹ:</div><button class="btn ghost" id="ghhold">✋ Giữ nút 2 giây để cho chơi thêm 10 phút</button></div></div>`;
+  $('#ghl1').onclick = () => go('the'); $('#ghl2').onclick = () => go('toan'); $('#ghl3').onclick = () => { UI.gOn = null; go('game'); };
+  let t = null; const hb = $('#ghhold'), start = e => { e.preventDefault(); hb.classList.add('holding'); t = setTimeout(() => { ghPlay().extra = (ghPlay().extra || 0) + 600; save(); toast('✅ Đã cho thêm 10 phút'); go('game', k); }, 2000); }, stop = () => { hb.classList.remove('holding'); clearTimeout(t); };
+  hb.addEventListener('pointerdown', start); hb.addEventListener('pointerup', stop); hb.addEventListener('pointerleave', stop);
+}
+/* ---------- giao diện khu trò chơi ---------- */
+VIEWS.game = arg => {
+  if (arg && GAME_FN[arg]) { if (ghOver()) { UI.gOn = null; return ghLimitView(arg); } UI.gOn = arg; return GAME_FN[arg](); }
+  UI.gOn = null; cancelAnimationFrame(typeof FB_RAF !== 'undefined' ? FB_RAF : 0); cancelAnimationFrame(typeof TD_RAF !== 'undefined' ? TD_RAF : 0);
+  const f = UI.ghF || 'all', q = (UI.ghQ || '').toLowerCase(), P = ghPlay(), L = ghLimit(), used = Math.round(P.s / 60);
+  const all = [...GH_NEW.map(g => ({k: g[0], i: g[1], t: g[2], d: g[3], c: g[4], nw: 1})), ...GAMES.map(g => ({k: g[0], i: g[1], t: g[2], d: g[3], c: GH_OLDCAT[g[0]] || 'onbai'})), ...FOCUS.map(g => ({k: g[0], i: g[1], t: g[2], d: g[3], c: 'taptrung'}))];
+  const show = all.filter(g => (f === 'all' || g.c === f) && (!q || (g.t + ' ' + g.d).toLowerCase().includes(q)));
+  const card = g => { const best = S.best[g.k]; return `<button class="ghcard" data-g="${g.k}"><div class="ghlights"></div>${ghThumb(g.k, g.i)}<span class="ghtag" style="background:${GH_CAT[g.c][1]}">${GH_CAT[g.c][0]}</span>${g.nw ? '<span class="ghnew">MỚI</span>' : ''}
+    <div class="ghbody"><b>${esc(g.t)}</b><span>${esc(g.d)}</span>${best !== undefined ? `<em>🏆 Kỉ lục: ${best}</em>` : ''}</div></button>`; };
+  const sec = (title, list) => list.length ? `<div class="ghsec"><h2>${title} <span>${list.length} trò</span></h2><div class="ghrow">${list.map(card).join('')}</div></div>` : '';
+  V().innerHTML = `<div class="ghhub"><div class="ghtop"><div><div class="ghhi">Chào ${esc(nm())}! 👋</div><div class="ghsub">Hôm nay mình chơi gì để thông minh hơn?</div></div>
+      <input class="ghsearch" id="ghq" placeholder="🔍 Tìm trò chơi, ví dụ: rubik" value="${esc(UI.ghQ || '')}">
+      <div class="ghtime"><div>⏰ Hôm nay đã chơi <b>${used}</b>${L ? `/${L + Math.round((P.extra || 0) / 60)}` : ''} phút</div>${L ? `<div class="ghbar"><i style="width:${Math.min(100, used / (L + (P.extra || 0) / 60) * 100)}%"></i></div>` : ''}<details><summary class="small">Bố mẹ đặt giới hạn</summary><div class="row">${[15, 30, 45, 60, 0].map(m => `<button class="chip ${L === m ? 'on' : ''}" data-ghl="${m}">${m ? m + ' phút' : 'Không giới hạn'}</button>`).join('')}</div></details></div></div>
+    <div class="ghfilters"><button class="ghf ${f === 'all' ? 'on' : ''}" data-ghf="all">🎮 Tất cả <b>${all.length}</b></button>${Object.entries(GH_CAT).map(([k, [t, c]]) => `<button class="ghf ${f === k ? 'on' : ''}" data-ghf="${k}" style="--c:${c}">${t} <b>${all.filter(g => g.c === k).length}</b></button>`).join('')}</div>
+    ${f === 'all' && !q ? sec('🌟 Trò chơi giải trí – tư duy', show.filter(g => g.nw)) + sec('🧩 Rèn tư duy & ôn bài', show.filter(g => !g.nw && g.c !== 'taptrung')) + sec('🎯 Rèn sự tập trung', show.filter(g => !g.nw && g.c === 'taptrung')) : sec(q ? `Kết quả cho “${esc(UI.ghQ)}”` : GH_CAT[f][0], show) || '<p class="ghsub">Không tìm thấy trò chơi nào.</p>'}
+    <div class="ghtip">💡 Mỗi lần chơi 10–15 phút rồi nghỉ mắt. Trò <b>Rubik, Tháp Hà Nội, Đẩy thùng</b> rèn kiên nhẫn và tư duy từng bước; <b>Thủ thành, Cờ caro</b> rèn lập kế hoạch; <b>Siêu sao sân cỏ</b> rèn phản xạ và quan sát.</div></div>`;
+  $$('[data-g]').forEach(c => c.onclick = () => go('game', c.dataset.g));
+  $$('[data-ghf]').forEach(b => b.onclick = () => { UI.ghF = b.dataset.ghf; UI.ghQ = ''; go('game'); });
+  $$('[data-ghl]').forEach(b => b.onclick = () => { S.playLim = +b.dataset.ghl; save(); go('game'); });
+  const qi = $('#ghq'); qi.oninput = () => { UI.ghQ = qi.value; clearTimeout(qi._t); qi._t = setTimeout(() => { go('game'); const n = $('#ghq'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 350); };
+};
 
 /* ---------- khởi động app ---------- */
 init(); paintHeader(); ensureDay();
