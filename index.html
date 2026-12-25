@@ -429,7 +429,7 @@ footer.foot .wrap{display:block}
 
 /* ---------- 🧰 ĐỒ DÙNG HỌC TẬP ---------- */
 nav.tabs{grid-template-columns:repeat(6,1fr)}
-nav.tabs button[data-tab=ph]{grid-column:span 2}
+nav.tabs button[data-tab=the]{background:#fef3c7}nav.tabs button[data-tab=the].on{background:#d97706;color:#fff}
 nav.tabs button[data-tab=dodung]{background:#e0f7fa}
 nav.tabs button[data-tab=dodung].on{background:#0891b2;color:#fff}
 @media(max-width:1180px){nav.tabs{grid-template-columns:repeat(4,1fr)}}
@@ -692,6 +692,60 @@ line.lndraw[stroke-dasharray="7 6"]{animation:none}
 .kndot{display:inline-block;width:18px;height:18px;border-radius:50%;border:2px solid #1f2a44;vertical-align:middle}
 .kntally{display:flex;flex-wrap:wrap;gap:6px;min-height:24px}.kntally .kndot{width:24px;height:24px;animation:cntpop .4s}
 .btn.bad{background:var(--bad);color:#fff}
+
+/* 📇 thẻ cần nhớ */
+.kch-hero{background:linear-gradient(120deg,#d97706,#fbbf24);color:#fff}
+.kcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px;align-items:start}
+.kcgrid.wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.kc{background:#fff;border:1px solid var(--line);border-top:6px solid var(--c);border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;box-shadow:0 2px 0 #e5eaf3}
+.kch{display:flex;align-items:center;gap:8px;font-size:1.05rem;color:var(--c)}.kch b{flex:1;color:var(--ink)}
+.kci{font-size:1.4rem}
+.kcb{font-size:1rem;line-height:1.5}
+.kceq{background:#f8fafc;border-radius:10px;padding:6px 10px;margin:6px 0;font-weight:900;font-size:1.15rem;text-align:center;color:#0f172a}
+.kcsm{font-size:.88rem;color:#475569;margin-top:4px}
+.kct{border-collapse:collapse;width:100%;margin:4px 0;font-size:.95rem}.kct td{border:1px solid #e2e8f0;padding:4px 8px;vertical-align:top}
+.kcname{width:auto;margin:4px auto}.kcname td{border:none;text-align:center;font-size:1.4rem;font-weight:900;padding:0 6px}.kcname tr.sm td{font-size:.8rem;font-weight:700;color:#c2410c}
+.kcdots{display:inline-flex;gap:3px;padding:3px 5px;border:2px dashed #cbd5e1;border-radius:10px;margin:2px}.kcdots i{width:11px;height:11px;border-radius:50%;display:block}
+.kcrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.kcpre{font:900 1.3rem/1.15 ui-monospace,Menlo,Consolas,monospace;background:#f8fafc;border-radius:10px;padding:6px 12px;margin:0;color:#0f172a}
+.kcbg{background:#fffbeb;border-left:4px solid #f59e0b;padding:6px 10px;border-radius:8px;font-family:inherit}
+.kcsvg{width:100%;height:auto;max-height:110px;display:block;margin:4px 0}
+.kctally{font:900 1.6rem ui-monospace,monospace;letter-spacing:2px;margin-top:4px}
+.kcabc{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:4px;margin:6px 0}
+.kcl{border:1px solid var(--line);background:#fff;border-radius:10px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;cursor:pointer;font:inherit}.kcl b{font-size:1.25rem}.kcl small{font-size:.7rem;color:#64748b}
+.kcpairs{display:flex;flex-wrap:wrap;gap:6px}.kcpairs span{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:999px;padding:3px 10px;font-weight:700}
+.kctv td:first-child{width:32%;color:#15803d}
+.kcsrc{font-size:.78rem;color:#94a3b8;text-align:right}
+.kcfoot{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px;border-top:1px dashed #e2e8f0}
+.kcbtn{border:1px solid var(--line);background:#f8fafc;border-radius:999px;padding:3px 10px;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;color:var(--ink)}
+.kc.tbl{padding:8px 10px}
+.kctbl-h{font-weight:900;font-size:1.1rem;color:var(--c);margin-bottom:6px}
+.kcgrp-wrap{display:flex;flex-wrap:wrap;gap:8px}
+.kcgrp{display:flex;flex-direction:column;gap:3px;flex:1 1 120px}
+.kcgh{font-size:.78rem;font-weight:800;color:#64748b}
+.kcf{display:flex;justify-content:space-between;gap:6px;border:1px solid #e2e8f0;background:#fff;border-radius:8px;padding:3px 8px;font:inherit;font-weight:700;font-size:1.02rem;cursor:pointer;color:var(--ink)}
+.kcf b{color:#c2410c;min-width:1.6em;text-align:right}.kcf:hover{border-color:var(--c)}.kcf.seen{background:#fff7ed}
+.kcx{background:#fff7ed;border:2px dashed #fdba74;border-radius:12px;padding:8px 12px;margin-top:8px;font-size:.98rem}
+.kctf{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap}.kctf span{display:grid;grid-template-columns:repeat(5,18px);gap:3px;padding:4px;border:2px solid #1f2a44;border-radius:6px;background:#fff}
+.kctf i{width:18px;height:18px;border-radius:50%;border:1px solid #cbd5e1;display:block}.kctf i.a{background:#ef4444;border-color:#b91c1c}.kctf i.b{background:#3b82f6;border-color:#1d4ed8}
+.kctf i.x{background:#fca5a5;position:relative}.kctf i.x::after{content:'✕';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;color:#7f1d1d;font-weight:900}
+.kcbig{font-size:2.2rem;font-weight:900;text-align:center;margin:6px 0}.kcbig b{color:#c2410c}
+.kch2{font-weight:900;font-size:1.2rem}.kcq{font-size:1.3rem;margin-top:12px;color:#334155}
+.kcflip{perspective:1400px;max-width:620px;margin:10px auto;cursor:pointer}
+.kcin{position:relative;transform-style:preserve-3d;transition:transform .6s;min-height:360px}
+.kcflip.on .kcin{transform:rotateY(180deg)}
+.kcfront,.kcback{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;border:3px solid #fcd34d;border-radius:22px;padding:18px;overflow:auto;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.kcfront{background:linear-gradient(#fffbeb,#fff);text-align:center}.kcback{transform:rotateY(180deg)}
+.kchint{color:#94a3b8;font-size:.9rem;margin-top:14px}
+.kcprog{height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden;max-width:620px;margin:0 auto}.kcprog i{display:block;height:100%;background:#16a34a;transition:width .3s}
+.kcans .btn{min-width:150px;min-height:48px;font-size:1.05rem}
+.kcvocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px;margin-top:6px}.kcvocab .kcl{padding:6px}.kcvocab .kcl b{font-size:1rem}
+.kcpat{background:#f5f3ff;border-radius:10px;padding:6px 10px;margin-top:4px}
+.kcprint{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kcprint .kc{border:1.5px dashed #64748b;border-top:5px solid var(--c);box-shadow:none;break-inside:avoid;page-break-inside:avoid;padding:6px 8px}
+.kcprint-t{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start}.kcprint-t .kctbl{flex:1 1 22%;border:1.5px solid #94a3b8;border-radius:10px;padding:4px 6px;break-inside:avoid;box-sizing:border-box}.kcprint-t .kctbl[data-kct=cong],.kcprint-t .kctbl[data-kct=tru]{flex-basis:47%}.kcprint-t .kcgrp{flex:1 1 30%}
+.kctbl.mini .kcf{font-size:.85rem;padding:1px 6px}.kctbl.mini .kcgh{font-size:.7rem}.kctbl.mini .kctbl-h{font-size:.95rem}.kctbl.mini .kcgrp{flex-basis:90px}
+#print .kc .speak,#print .kcfoot,#print .kcabc small{display:none}
+#print .kc .kcb{font-size:.85rem}#print .kceq{font-size:.95rem;padding:3px}
 </style>
 </head>
 <body>
@@ -716,6 +770,7 @@ line.lndraw[stroke-dasharray="7 6"]{animation:none}
       <button data-tab="tn">🏆 Trạng Nguyên</button>
       <button data-tab="thi">📝 Đề ôn thi</button>
       <button data-tab="phieu">🖨️ Phiếu in</button>
+      <button data-tab="the">📇 Thẻ cần nhớ</button>
       <button data-tab="ph">📊 Phụ huynh</button>
     </nav>
   </div>
@@ -5648,6 +5703,284 @@ VIEWS.onthi = arg => {
 };
 // "Kiến thức cần nhớ" ở mục đề cương tự luyện dùng đúng lời của cô
 ['tuloai', 'maucau', 'daucau'].forEach(k => { DC_KT[k].rows = TC_KT[k].map(r => [r[0], r[1], r[2] || '']); });
+
+/* =====================================================================
+   📇 THẺ CẦN NHỚ – mỗi mục kiến thức một thẻ
+   Toán: thẻ theo chủ đề + bảng cộng, trừ (qua 10), bảng nhân, chia 2, 5
+   Tiếng Việt: từ loại, mẫu câu, dấu câu (nguyên văn đề cương của cô), chính tả, viết hoa, chữ cái…
+   Tiếng Anh: từ vựng + mẫu câu từng Unit
+   Hiện ở: tab 📇 Thẻ cần nhớ · trong từng bài Toán · trong từng học cụ · trong lộ trình Tiếng Việt
+   ===================================================================== */
+const KC_COL = ['#2563eb', '#e11d48', '#0d9488', '#7c3aed', '#ea580c', '#0891b2', '#64748b', '#16a34a', '#a16207', '#db2777', '#4f46e5', '#0f766e', '#9333ea', '#475569'];
+const kcEq = s => `<div class="kceq">${s}</div>`;
+const kcDots = (n, col = '#f59e0b') => `<span class="kcdots">${('<i style="background:' + col + '"></i>').repeat(n)}</span>`;
+/* ---------------- TOÁN ---------------- */
+const KC_TOAN = [
+  // cd 0 – Ôn tập và bổ sung
+  {id: 't_so2', cd: 0, ls: [1, 68], dd: 'pv', ico: '🔢', t: 'Số có hai chữ số', q: 'Số 45 gồm mấy chục, mấy đơn vị?',
+    b: `Số có hai chữ số gồm <b>chục</b> và <b>đơn vị</b>.${kcEq('45 = 40 + 5')}45 gồm <b>4 chục</b> và <b>5 đơn vị</b>, đọc là <i>bốn mươi lăm</i>.<div class="kcsm">Chữ số bên trái chỉ <b>chục</b>, chữ số bên phải chỉ <b>đơn vị</b>.</div>`},
+  {id: 't_docso', cd: 0, ls: [1, 68], ico: '🗣️', t: 'Cách đọc số', q: 'Đọc các số 21, 15, 24, 10.',
+    b: `<table class="kct"><tr><td>21</td><td>hai mươi <b>mốt</b></td></tr><tr><td>11</td><td>mười <b>một</b></td></tr><tr><td>15</td><td>mười <b>lăm</b></td></tr><tr><td>25</td><td>hai mươi <b>lăm</b></td></tr><tr><td>24</td><td>hai mươi <b>tư</b> (hoặc hai mươi bốn)</td></tr><tr><td>10 · 20</td><td><b>mười</b> · hai <b>mươi</b></td></tr></table><div class="kcsm">Từ 21 trở đi, số 1 ở hàng đơn vị đọc là <b>mốt</b>; số 5 ở hàng đơn vị (sau mười, mươi) đọc là <b>lăm</b>.</div>`},
+  {id: 't_tiaso', cd: 0, ls: [2], dd: 'line', ico: '🐸', t: 'Số liền trước, số liền sau', q: 'Số liền trước và số liền sau của 40 là số nào?',
+    b: `${kcEq('39 ← <b>40</b> → 41')}<b>Số liền sau</b> = số đó <b>thêm 1</b>.<br><b>Số liền trước</b> = số đó <b>bớt 1</b>.<div class="kcsm">Trên tia số: số bên phải lớn hơn số bên trái.</div>`},
+  {id: 't_sosanh', cd: 0, ls: [1, 68], ico: '⚖️', t: 'So sánh số có hai chữ số', q: 'So sánh 47 và 52; 36 và 34.',
+    b: `So <b>hàng chục</b> trước: số nào có chữ số hàng chục lớn hơn thì lớn hơn.<br>Hàng chục bằng nhau thì so <b>hàng đơn vị</b>.${kcEq('47 &lt; 52 &nbsp;·&nbsp; 36 &gt; 34')}<div class="kcsm">Mẹo: đầu nhọn của dấu &gt;, &lt; luôn chỉ về <b>số bé hơn</b>.</div>`},
+  {id: 't_thanhphan', cd: 0, ls: [3, 5, 33, 69], ico: '🏷️', t: 'Thành phần phép cộng, phép trừ', q: 'Trong 6 + 3 = 9 và 9 − 3 = 6, mỗi số gọi là gì?',
+    b: `<table class="kct kcname"><tr><td>6</td><td>+</td><td>3</td><td>=</td><td>9</td></tr><tr class="sm"><td>số hạng</td><td></td><td>số hạng</td><td></td><td>tổng</td></tr></table>
+       <table class="kct kcname"><tr><td>9</td><td>−</td><td>3</td><td>=</td><td>6</td></tr><tr class="sm"><td>số bị trừ</td><td></td><td>số trừ</td><td></td><td>hiệu</td></tr></table><div class="kcsm">6 + 3 cũng gọi là <b>tổng</b>; 9 − 3 cũng gọi là <b>hiệu</b>.</div>`},
+  {id: 't_honkem', cd: 0, ls: [4], ico: '↕️', t: 'Hơn, kém nhau bao nhiêu', q: '7 hơn 4 bao nhiêu? 4 kém 7 bao nhiêu?',
+    b: `Muốn biết hai số hơn, kém nhau bao nhiêu: lấy <b>số lớn trừ số bé</b>.${kcEq('7 − 4 = 3')}7 <b>hơn</b> 4 là 3 đơn vị · 4 <b>kém</b> 7 là 3 đơn vị.`},
+  // cd 1 – Phạm vi 20
+  {id: 't_cong10', cd: 1, ls: [7, 8, 33], dd: 'frame', ico: '🔟', t: 'Cộng qua 10: làm tròn 10', q: 'Tính 8 + 5 bằng cách làm tròn 10.',
+    b: `Thêm cho <b>đủ 10</b> rồi cộng phần còn lại.${kcEq('8 + 5 = 8 + 2 + 3 = 10 + 3 = 13')}Tách 5 = <b>2</b> + <b>3</b> → 8 + 2 = 10 → 10 + 3 = <b>13</b>.<div class="kcsm">Đổi chỗ các số hạng thì tổng không đổi: 8 + 5 = 5 + 8.</div>`},
+  {id: 'T_cong', cd: 1, ls: [8, 33, 69], dd: 'frame', ico: '➕', t: 'Bảng cộng (qua 10)', tbl: 'cong'},
+  {id: 't_tru10', cd: 1, ls: [11, 12, 33], dd: 'frame', ico: '🔟', t: 'Trừ qua 10: bớt về 10', q: 'Tính 13 − 5 bằng cách bớt về 10.',
+    b: `Bớt trước để được <b>10</b>, rồi bớt tiếp phần còn lại.${kcEq('13 − 5 = 13 − 3 − 2 = 10 − 2 = 8')}Tách 5 = <b>3</b> + <b>2</b> → 13 − 3 = 10 → 10 − 2 = <b>8</b>.`},
+  {id: 'T_tru', cd: 1, ls: [12, 33, 69], dd: 'frame', ico: '➖', t: 'Bảng trừ (qua 10)', tbl: 'tru'},
+  {id: 't_thembot', cd: 1, ls: [9, 10, 14], ico: '🧺', t: 'Bài toán thêm, bớt', q: 'Khi nào làm phép cộng, khi nào làm phép trừ?',
+    b: `<b>Thêm</b>, mua thêm, cho thêm, có tất cả → <b>phép cộng</b>.<br><b>Bớt</b>, cho đi, bay đi, ăn mất, còn lại → <b>phép trừ</b>.<div class="kcsm">Ví dụ: Có 8 quả cam, mẹ mua thêm 5 quả. Có tất cả: 8 + 5 = 13 (quả).</div>`},
+  {id: 't_nhieuit', cd: 1, ls: [13, 14], ico: '🍬', t: 'Nhiều hơn, ít hơn', q: 'Hà có 6 kẹo, Lan nhiều hơn Hà 3 kẹo. Lan có mấy kẹo?',
+    b: `<b>Nhiều hơn</b> (cao hơn, dài hơn…) → tìm số lớn: <b>cộng</b>.<br><b>Ít hơn</b> (thấp hơn, ngắn hơn…) → tìm số bé: <b>trừ</b>.${kcEq('6 + 3 = 9 (kẹo)')}`},
+  {id: 't_baigiai', cd: 1, ls: [9, 13, 21, 45], ico: '📝', t: 'Trình bày bài giải', q: 'Bài giải gồm mấy dòng?',
+    b: `<div class="kcbg"><b><u>Bài giải</u></b><br>Số quả cam có tất cả là:<br>8 + 5 = 13 (quả)<br><span style="padding-left:3em">Đáp số: 13 quả cam.</span></div><div class="kcsm">Gồm: <b>câu trả lời</b> → <b>phép tính</b> (có tên đơn vị trong ngoặc) → <b>đáp số</b>.</div>`},
+  // cd 2 – kg, lít
+  {id: 't_kg', cd: 2, ls: [15, 17, 18, 35, 73], dd: 'scale', ico: '⚖️', t: 'Ki-lô-gam', q: 'Ki-lô-gam viết tắt là gì? Dùng để làm gì?',
+    b: `<b>Ki-lô-gam</b> là đơn vị đo khối lượng, viết tắt là <b>kg</b>. Dùng <b>cân</b> để biết vật nặng bao nhiêu.${kcEq('5 kg + 3 kg = 8 kg')}<div class="kcsm">Cân đĩa: đĩa nào thấp xuống thì vật ở đĩa đó <b>nặng hơn</b>. Tính xong nhớ viết <b>kg</b>.</div>`},
+  {id: 't_lit', cd: 2, ls: [16, 17, 18, 35, 73], dd: 'liter', ico: '🥛', t: 'Lít', q: 'Lít viết tắt là gì? Dùng để đo gì?',
+    b: `<b>Lít</b> là đơn vị đo dung tích (lượng nước, sữa, dầu…), viết tắt là <b>l</b>.${kcEq('2 l + 3 l = 5 l')}<div class="kcsm">Ca 1 lít, chai 1 lít, can 5 lít…</div>`},
+  // cd 3 – có nhớ phạm vi 100
+  {id: 't_dtcong', cd: 3, ls: [19, 20, 21, 33, 69], dd: 'dat', ico: '🧮', t: 'Phép cộng có nhớ', q: 'Đặt tính rồi tính 38 + 25.',
+    b: `<div class="kcrow"><pre class="kcpre">  ¹\n  38\n+ 25\n────\n  63</pre><div>• <b>8 cộng 5 bằng 13, viết 3, nhớ 1.</b><br>• <b>3 cộng 2 bằng 5, thêm 1 bằng 6, viết 6.</b></div></div><div class="kcsm">Viết các chữ số <b>cùng hàng thẳng cột</b>, tính <b>từ phải sang trái</b>.</div>`},
+  {id: 't_dttru', cd: 3, ls: [22, 23, 24, 33, 69], dd: 'dat', ico: '🧮', t: 'Phép trừ có nhớ', q: 'Đặt tính rồi tính 52 − 25.',
+    b: `<div class="kcrow"><pre class="kcpre">  52\n− 25\n────\n  27</pre><div>• <b>2 không trừ được 5, lấy 12 trừ 5 bằng 7, viết 7, nhớ 1.</b><br>• <b>2 thêm 1 bằng 3, 5 trừ 3 bằng 2, viết 2.</b></div></div><div class="kcsm">Thử lại: 27 + 25 = 52 ✓</div>`},
+  // cd 4 – hình phẳng
+  {id: 't_doan', cd: 4, ls: [25, 28, 34, 72], dd: 'lines', ico: '📏', t: 'Điểm, đoạn thẳng, đường thẳng, đường cong', q: 'Đoạn thẳng khác đường thẳng thế nào?',
+    b: `<svg viewBox="0 0 260 96" class="kcsvg"><line x1="20" y1="22" x2="120" y2="22" stroke="#e8572f" stroke-width="4"/><circle cx="20" cy="22" r="4"/><circle cx="120" cy="22" r="4"/><text x="14" y="44" font-size="13">A</text><text x="116" y="44" font-size="13">B</text><text x="140" y="27" font-size="13">đoạn thẳng AB</text><line x1="5" y1="66" x2="130" y2="66" stroke="#2563eb" stroke-width="4"/><text x="140" y="71" font-size="13">đường thẳng</text><path d="M10 92 Q40 72 70 90 T130 88" stroke="#16a34a" stroke-width="3" fill="none" transform="translate(0,-6)"/></svg>
+       <b>Đoạn thẳng</b> có 2 đầu (AB). <b>Đường thẳng</b> kéo dài mãi về hai phía. <b>Đường cong</b> không thẳng.`},
+  {id: 't_thanghang', cd: 4, ls: [25, 28, 34, 72], dd: 'lines', ico: '📍', t: 'Ba điểm thẳng hàng', q: 'Thế nào là ba điểm thẳng hàng?',
+    b: `Ba điểm <b>cùng nằm trên một đường thẳng</b> gọi là ba điểm thẳng hàng.<svg viewBox="0 0 260 40" class="kcsvg"><line x1="10" y1="20" x2="250" y2="20" stroke="#94a3b8" stroke-width="2"/><circle cx="50" cy="20" r="5"/><circle cx="130" cy="20" r="5"/><circle cx="210" cy="20" r="5"/><text x="46" y="38" font-size="13">A</text><text x="126" y="38" font-size="13">B</text><text x="206" y="38" font-size="13">C</text></svg><div class="kcsm">Kiểm tra: đặt thước qua 2 điểm, điểm thứ ba nằm sát mép thước.</div>`},
+  {id: 't_gapkhuc', cd: 4, ls: [26, 28, 34, 72], dd: 'lines', ico: '〰️', t: 'Đường gấp khúc', q: 'Tính độ dài đường gấp khúc thế nào?',
+    b: `Đường gấp khúc gồm các đoạn thẳng nối liền nhau.<br><b>Độ dài đường gấp khúc = tổng độ dài các đoạn thẳng.</b>${kcEq('AB + BC + CD = 3 cm + 2 cm + 4 cm = 9 cm')}`},
+  {id: 't_tugiac', cd: 4, ls: [26, 28, 34, 72], dd: 'count', ico: '⬜', t: 'Hình tứ giác', q: 'Hình tứ giác có mấy cạnh, mấy đỉnh?',
+    b: `Hình tứ giác có <b>4 cạnh</b> và <b>4 đỉnh</b>.<svg viewBox="0 0 260 70" class="kcsvg"><polygon points="20,60 40,10 110,18 100,62" fill="#dbeafe" stroke="#1f2a44" stroke-width="2"/><rect x="140" y="12" width="48" height="48" fill="#fef3c7" stroke="#1f2a44" stroke-width="2"/><rect x="200" y="20" width="52" height="34" fill="#dcfce7" stroke="#1f2a44" stroke-width="2"/></svg><div class="kcsm">Hình vuông, hình chữ nhật cũng là hình tứ giác.</div>`},
+  {id: 't_demhinh', cd: 4, ls: [26, 28, 34, 72], dd: 'count', ico: '🔺', t: 'Đếm hình không bỏ sót', q: 'Đếm hình theo thứ tự nào để không sót?',
+    b: `1️⃣ Đếm các <b>hình đơn</b> (1 phần).<br>2️⃣ Đếm hình <b>ghép 2 phần</b>, rồi <b>ghép 3 phần</b>…<br>3️⃣ <b>Cộng lại.</b>${kcEq('3 + 2 + 1 = 6 hình')}`},
+  {id: 't_dodoan', cd: 4, ls: [27, 57], dd: 'ruler', ico: '📐', t: 'Đo và vẽ đoạn thẳng', q: 'Đo đoạn thẳng thế nào cho đúng?',
+    b: `Đặt <b>vạch 0</b> của thước trùng với một đầu đoạn thẳng, mép thước sát đoạn thẳng, đọc số ở đầu kia.<div class="kcsm">Vẽ đoạn thẳng 5 cm: chấm điểm ở vạch 0 và vạch 5 rồi nối lại.</div>`},
+  // cd 5 – ngày giờ
+  {id: 't_ngaygio', cd: 5, ls: [29, 31, 32, 35, 73], dd: 'clock', ico: '🌞', t: 'Ngày – giờ', q: 'Một ngày có bao nhiêu giờ? Các buổi trong ngày?',
+    b: `<b>1 ngày có 24 giờ</b>, tính từ 12 giờ đêm hôm trước đến 12 giờ đêm hôm sau.<table class="kct"><tr><td>🌅 Sáng</td><td>1 giờ – 10 giờ</td></tr><tr><td>☀️ Trưa</td><td>11 giờ – 12 giờ</td></tr><tr><td>🌤️ Chiều</td><td>13 giờ – 18 giờ (1 – 6 giờ chiều)</td></tr><tr><td>🌆 Tối</td><td>19 giờ – 21 giờ (7 – 9 giờ tối)</td></tr><tr><td>🌙 Đêm</td><td>22 giờ – 24 giờ (10 – 12 giờ đêm)</td></tr></table>`},
+  {id: 't_giophut', cd: 5, ls: [29, 31, 32, 35, 73], dd: 'clock', ico: '🕐', t: 'Giờ – phút, xem đồng hồ', q: '1 giờ bằng bao nhiêu phút?',
+    b: `<b>1 giờ = 60 phút.</b><br>Kim <b>ngắn</b> chỉ <b>giờ</b>, kim <b>dài</b> chỉ <b>phút</b>.<table class="kct"><tr><td>Kim dài chỉ số 12</td><td>giờ đúng</td></tr><tr><td>Kim dài chỉ số 3</td><td>15 phút</td></tr><tr><td>Kim dài chỉ số 6</td><td>30 phút (… giờ rưỡi)</td></tr></table>`},
+  {id: 't_ngaythang', cd: 5, ls: [30, 31, 32, 35, 73], dd: 'cal', ico: '📅', t: 'Ngày – tháng, xem lịch', q: '1 tuần có mấy ngày? Tháng có bao nhiêu ngày?',
+    b: `<b>1 tuần có 7 ngày</b>: thứ Hai → Chủ nhật.<br>Mỗi tháng có <b>30 hoặc 31 ngày</b>; riêng <b>tháng 2 có 28 hoặc 29 ngày</b>.<div class="kcsm">Mẹo nắm tay: tháng ở <b>chỗ gồ</b> (đốt xương) có 31 ngày, tháng ở <b>chỗ lõm</b> có 30 ngày (trừ tháng 2).</div>`},
+  // cd 7 – nhân chia
+  {id: 't_nhan', cd: 7, ls: [37, 45, 71], dd: 'mul', ico: '✖️', t: 'Phép nhân', q: '2 + 2 + 2 viết thành phép nhân thế nào?',
+    b: `${kcDots(2)} ${kcDots(2)} ${kcDots(2)}${kcEq('2 + 2 + 2 = 6 → 2 × 3 = 6')}<b>2 được lấy 3 lần</b> ta viết 2 × 3, đọc là <i>hai nhân ba</i>.<div class="kcsm">Phép nhân là cách viết gọn phép cộng các số <b>bằng nhau</b>.</div>`},
+  {id: 't_thuaso', cd: 7, ls: [38, 45, 71], dd: 'mul', ico: '🏷️', t: 'Thừa số, tích', q: 'Trong 2 × 5 = 10, mỗi số gọi là gì?',
+    b: `<table class="kct kcname"><tr><td>2</td><td>×</td><td>5</td><td>=</td><td>10</td></tr><tr class="sm"><td>thừa số</td><td></td><td>thừa số</td><td></td><td>tích</td></tr></table><div class="kcsm">2 × 5 cũng gọi là <b>tích</b>.</div>`},
+  {id: 'T_nhan2', cd: 7, ls: [39, 45, 71], dd: 'mul', ico: '2️⃣', t: 'Bảng nhân 2', tbl: 'nhan2'},
+  {id: 'T_nhan5', cd: 7, ls: [40, 45, 71], dd: 'mul', ico: '5️⃣', t: 'Bảng nhân 5', tbl: 'nhan5'},
+  {id: 't_chia', cd: 7, ls: [41, 45, 71], dd: 'mul', ico: '➗', t: 'Phép chia', q: '6 quả chia đều cho 2 bạn, mỗi bạn mấy quả?',
+    b: `${kcEq('6 : 2 = 3')}Đọc: <i>sáu chia hai bằng ba</i>. <b>Chia đều</b> 6 cho 2 bạn, mỗi bạn 3; hoặc 6 chia thành các nhóm 2 thì được 3 nhóm.<div class="kcsm">Từ phép nhân 2 × 3 = 6 ta có hai phép chia: <b>6 : 2 = 3</b> và <b>6 : 3 = 2</b>.</div>`},
+  {id: 't_sobichia', cd: 7, ls: [42, 45, 71], dd: 'mul', ico: '🏷️', t: 'Số bị chia, số chia, thương', q: 'Trong 10 : 2 = 5, mỗi số gọi là gì?',
+    b: `<table class="kct kcname"><tr><td>10</td><td>:</td><td>2</td><td>=</td><td>5</td></tr><tr class="sm"><td>số bị chia</td><td></td><td>số chia</td><td></td><td>thương</td></tr></table><div class="kcsm">10 : 2 cũng gọi là <b>thương</b>.</div>`},
+  {id: 'T_chia2', cd: 7, ls: [43, 45, 71], dd: 'mul', ico: '2️⃣', t: 'Bảng chia 2', tbl: 'chia2'},
+  {id: 'T_chia5', cd: 7, ls: [44, 45, 71], dd: 'mul', ico: '5️⃣', t: 'Bảng chia 5', tbl: 'chia5'},
+  {id: 't_toannc', cd: 7, ls: [45, 71], dd: 'mul', ico: '📝', t: 'Bài toán nhân, chia', q: 'Mỗi hộp 5 bánh, 4 hộp có bao nhiêu bánh?',
+    b: `<b>Mỗi</b> nhóm có …, <b>mấy nhóm</b> → tìm tất cả: <b>phép nhân</b>.${kcEq('5 × 4 = 20 (cái bánh)')}<b>Chia đều</b> / <b>mỗi nhóm</b> có … hỏi <b>được mấy nhóm</b> → <b>phép chia</b>.${kcEq('20 : 5 = 4 (hộp)')}`},
+  // cd 8 – hình khối
+  {id: 't_khoi', cd: 8, ls: [46, 47, 72], dd: 'fold', ico: '🥫', t: 'Khối trụ, khối cầu', q: 'Lon nước, quả bóng có dạng khối gì?',
+    b: `<b>Khối trụ</b>: 2 mặt đáy là hình tròn + 1 mặt cong (🥫 lon nước, 🥁 trống). Đặt nằm thì lăn được.<br><b>Khối cầu</b>: chỉ có mặt cong, lăn mọi hướng (⚽ quả bóng, 🍊 quả cam).<div class="kcsm">Ôn lớp 1: khối lập phương (🎲), khối hộp chữ nhật (📦) có 6 mặt phẳng.</div>`},
+  // cd 9 – số đến 1000
+  {id: 't_tram', cd: 9, ls: [48, 68], dd: 'pv', ico: '💯', t: 'Đơn vị, chục, trăm, nghìn', q: '10 chục bằng mấy trăm? 10 trăm bằng mấy?',
+    b: `<table class="kct"><tr><td>10 đơn vị</td><td>= 1 chục</td></tr><tr><td>10 chục</td><td>= 1 trăm (100)</td></tr><tr><td>10 trăm</td><td>= 1 nghìn (1000)</td></tr></table>`},
+  {id: 't_tron', cd: 9, ls: [49, 50, 59, 61], ico: '🎯', t: 'Số tròn chục, tròn trăm', q: 'Số tròn trăm có đặc điểm gì?',
+    b: `Số <b>tròn chục</b> có chữ số hàng đơn vị là <b>0</b>: 10, 20, …, 350, 990.<br>Số <b>tròn trăm</b> có hai chữ số tận cùng là <b>00</b>: 100, 200, …, 900.`},
+  {id: 't_so3', cd: 9, ls: [51, 52, 54, 68], dd: 'pv', ico: '🔢', t: 'Số có ba chữ số', q: 'Số 345 gồm mấy trăm, mấy chục, mấy đơn vị?',
+    b: `${kcEq('345 = 300 + 40 + 5')}345 gồm <b>3 trăm, 4 chục, 5 đơn vị</b>, đọc là <i>ba trăm bốn mươi lăm</i>.<div class="kcsm">305 đọc là <i>ba trăm linh năm</i> · 310 đọc là <i>ba trăm mười</i>.</div>`},
+  {id: 't_ss3', cd: 9, ls: [53, 54, 68], ico: '⚖️', t: 'So sánh số có ba chữ số', q: 'So sánh 452 và 425.',
+    b: `So lần lượt: hàng <b>trăm</b> → hàng <b>chục</b> → hàng <b>đơn vị</b>.${kcEq('452 &gt; 425')}(cùng 4 trăm; 5 chục &gt; 2 chục)`},
+  // cd 10 – độ dài, tiền
+  {id: 't_dodai', cd: 10, ls: [55, 57, 58, 73], dd: 'ruler', ico: '📏', t: 'Đơn vị đo độ dài', q: '1 m bằng bao nhiêu dm, bao nhiêu cm?',
+    b: `<table class="kct"><tr><td>1 dm</td><td>= 10 cm</td></tr><tr><td>1 m</td><td>= 10 dm = 100 cm</td></tr><tr><td>1 km</td><td>= 1000 m</td></tr></table><div class="kcsm">cm, dm: đo vật nhỏ · m: đo chiều dài lớp học · km: đo quãng đường.</div>`},
+  {id: 't_tien', cd: 10, ls: [56, 58], dd: 'money', ico: '💰', t: 'Tiền Việt Nam', q: '2 tờ 500 đồng đổi được mấy tờ 1000 đồng?',
+    b: `Đơn vị tiền Việt Nam là <b>đồng</b>. Lớp 2 làm quen các tờ: <b>100 đồng, 200 đồng, 500 đồng, 1000 đồng</b>.${kcEq('500 đồng + 500 đồng = 1000 đồng')}`},
+  // cd 11 – cộng trừ 1000
+  {id: 't_nham1000', cd: 11, ls: [59, 61, 63, 70], ico: '🧠', t: 'Cộng, trừ nhẩm số tròn trăm', q: 'Tính nhẩm 300 + 200; 700 − 400.',
+    b: `Nghĩ theo <b>trăm</b>: 3 trăm + 2 trăm = 5 trăm.${kcEq('300 + 200 = 500 · 700 − 400 = 300')}`},
+  {id: 't_dt1000', cd: 11, ls: [60, 62, 63, 70], dd: 'dat', ico: '🧮', t: 'Đặt tính trong phạm vi 1000', q: 'Đặt tính rồi tính 475 + 268.',
+    b: `<div class="kcrow"><pre class="kcpre">  ¹¹\n  475\n+ 268\n─────\n  743</pre><div>Đặt <b>trăm thẳng trăm, chục thẳng chục, đơn vị thẳng đơn vị</b>. Tính từ hàng đơn vị; được 10 trở lên thì <b>nhớ 1</b> sang hàng bên trái.</div></div>`},
+  // cd 12 – thống kê, xác suất
+  {id: 't_kiemdem', cd: 12, ls: [64, 67, 74], ico: '✋', t: 'Kiểm đếm số liệu', q: 'Vạch kiểm đếm nhóm 5 vẽ thế nào?',
+    b: `Mỗi lần đếm được 1 thì vạch <b>1 nét</b>. Đủ 5 thì vẽ 4 nét dọc và <b>1 nét gạch chéo</b> để thành một nhóm 5.<div class="kctally">||||<s></s> ||||<s></s> ||| = 13</div>`},
+  {id: 't_bieudo', cd: 12, ls: [65, 74], ico: '📊', t: 'Biểu đồ tranh', q: 'Đọc biểu đồ tranh thế nào?',
+    b: `Đếm số hình ở mỗi hàng để biết số lượng; so sánh hàng nào <b>nhiều nhất, ít nhất</b>, nhiều hơn bao nhiêu.<div class="kcsm">🐔🐔🐔🐔 Gà: 4 · 🦆🦆 Vịt: 2 → gà nhiều hơn vịt 2 con.</div>`},
+  {id: 't_khanang', cd: 12, ls: [66, 74], dd: 'kn', ico: '🎱', t: 'Chắc chắn, có thể, không thể', q: 'Hộp chỉ có bóng đỏ. Bốc được bóng xanh là…?',
+    b: `<b>Chắc chắn</b>: luôn xảy ra (hộp chỉ có bóng đỏ → chắc chắn bốc được bóng đỏ).<br><b>Có thể</b>: lúc có, lúc không (hộp có cả đỏ và xanh).<br><b>Không thể</b>: không bao giờ xảy ra (hộp không có bóng xanh).`}
+];
+/* ---------------- BẢNG TÍNH ---------------- */
+const KC_TBL = {
+  cong: {t: 'Bảng cộng (qua 10)', groups: [9, 8, 7, 6, 5, 4, 3, 2].map(a => ({h: `${a} cộng với một số`, f: range(11 - a, 9).map(b => [`${a} + ${b}`, a + b, {k: 'cong', a, b}])})), tip: 'Đổi chỗ các số hạng thì tổng không đổi: 9 + 4 = 4 + 9 = 13. Mẹo: thêm cho đủ 10 rồi cộng phần còn lại.'},
+  tru: {t: 'Bảng trừ (qua 10)', groups: range(11, 18).map(n => ({h: `${n} trừ đi một số`, f: range(n - 9, 9).map(b => [`${n} − ${b}`, n - b, {k: 'tru', n, b}])})), tip: 'Mẹo: bớt về 10 trước rồi bớt tiếp. Có thể dựa vào bảng cộng: 13 − 5 = 8 vì 8 + 5 = 13.'},
+  nhan2: {t: 'Bảng nhân 2', groups: [{f: range(1, 10).map(i => [`2 × ${i}`, 2 * i, {k: 'nhan', a: 2, i}])}], tip: 'Kết quả là các số <b>đếm thêm 2</b>: 2, 4, 6, 8, 10, 12, 14, 16, 18, 20.', pair: 'chia2'},
+  nhan5: {t: 'Bảng nhân 5', groups: [{f: range(1, 10).map(i => [`5 × ${i}`, 5 * i, {k: 'nhan', a: 5, i}])}], tip: 'Kết quả là các số <b>đếm thêm 5</b>, tận cùng là <b>5 hoặc 0</b>: 5, 10, 15, …, 50.', pair: 'chia5'},
+  chia2: {t: 'Bảng chia 2', groups: [{f: range(1, 10).map(i => [`${2 * i} : 2`, i, {k: 'chia', a: 2, i}])}], tip: 'Dựa vào <b>bảng nhân 2</b>: 2 × 4 = 8 nên 8 : 2 = 4.', pair: 'nhan2'},
+  chia5: {t: 'Bảng chia 5', groups: [{f: range(1, 10).map(i => [`${5 * i} : 5`, i, {k: 'chia', a: 5, i}])}], tip: 'Dựa vào <b>bảng nhân 5</b>: 5 × 3 = 15 nên 15 : 5 = 3.', pair: 'nhan5'}
+};
+[3, 4].forEach(a => { KC_TBL['nhan' + a] = {t: `Bảng nhân ${a}`, ext: true, groups: [{f: range(1, 10).map(i => [`${a} × ${i}`, a * i, {k: 'nhan', a, i}])}], tip: `Kết quả là các số đếm thêm ${a}.`, pair: 'chia' + a};
+  KC_TBL['chia' + a] = {t: `Bảng chia ${a}`, ext: true, groups: [{f: range(1, 10).map(i => [`${a * i} : ${a}`, i, {k: 'chia', a, i}])}], tip: `Dựa vào bảng nhân ${a}.`, pair: 'nhan' + a}; });
+function kcExplain(x) {
+  if (x.k === 'cong') { const need = 10 - x.a, rest = x.b - need; return `<b>${x.a} + ${x.b} = ${x.a + x.b}</b><br>Tách ${x.b} = ${need} + ${rest} → ${x.a} + ${need} = 10 → 10 + ${rest} = <b>${x.a + x.b}</b><div class="kctf"><span>${'<i class="a"></i>'.repeat(x.a)}${'<i class="b"></i>'.repeat(need)}</span><span>${'<i class="b"></i>'.repeat(rest)}${'<i></i>'.repeat(10 - rest)}</span></div>`; }
+  if (x.k === 'tru') { const u = x.n - 10, rest = x.b - u; return `<b>${x.n} − ${x.b} = ${x.n - x.b}</b><br>Tách ${x.b} = ${u} + ${rest} → ${x.n} − ${u} = 10 → 10 − ${rest} = <b>${x.n - x.b}</b><div class="kctf"><span>${'<i class="a"></i>'.repeat(10 - rest)}${'<i class="x"></i>'.repeat(rest)}</span><span>${'<i class="x"></i>'.repeat(u)}${'<i></i>'.repeat(10 - u)}</span></div><div class="kcsm">(ô gạch chéo là phần bớt đi)</div>`; }
+  if (x.k === 'nhan') return `<b>${x.a} × ${x.i} = ${x.a * x.i}</b><br>${x.a} được lấy ${x.i} lần: ${Array(x.i).fill(x.a).join(' + ')} = ${x.a * x.i}<div>${range(1, x.i).map(() => kcDots(x.a)).join(' ')}</div>`;
+  return `<b>${x.a * x.i} : ${x.a} = ${x.i}</b><br>Vì ${x.a} × ${x.i} = ${x.a * x.i}. Chia ${x.a * x.i} thành các nhóm ${x.a} thì được ${x.i} nhóm.<div>${range(1, x.i).map(() => kcDots(x.a, '#7c3aed')).join(' ')}</div>`;
+}
+const kcSayFact = s => s.replace('×', 'nhân').replace(':', 'chia').replace('−', 'trừ').replace('+', 'cộng');
+function kcTableHTML(k, hide, mini) {
+  const T = KC_TBL[k];
+  return `<div class="kctbl ${mini ? 'mini' : ''}" data-kct="${k}"><div class="kctbl-h">${esc(T.t)}${T.ext ? ' <span class="tag">biết thêm</span>' : ''}</div><div class="kcgrp-wrap">${T.groups.map(g => `<div class="kcgrp">${g.h ? `<div class="kcgh">${g.h}</div>` : ''}${g.f.map((f, i) => `<button class="kcf" data-kcf="${k}|${T.groups.indexOf(g)}|${i}"><span>${f[0]} =</span><b>${hide ? '?' : f[1]}</b></button>`).join('')}</div>`).join('')}</div>${mini ? '' : `<div class="kcsm">💡 ${T.tip}</div>`}</div>`;
+}
+function kcBindTables(root, hideState) {
+  $$('[data-kcf]', root).forEach(b => b.onclick = () => { const [k, g, i] = b.dataset.kcf.split('|'), f = KC_TBL[k].groups[+g].f[+i], res = b.querySelector('b');
+    res.textContent = f[1]; b.classList.add('seen'); ddSay(kcSayFact(f[0]) + ' bằng ' + f[1]);
+    const ex = b.closest('.kctbl').parentElement.querySelector('.kcx') || (() => { const d = document.createElement('div'); d.className = 'kcx'; b.closest('.kctbl').after(d); return d; })();
+    ex.innerHTML = kcExplain(f[2]); });
+}
+/* ---------------- TIẾNG VIỆT ---------------- */
+const KC_ABC = [['a', 'a'], ['ă', 'á'], ['â', 'ớ'], ['b', 'bê'], ['c', 'xê'], ['d', 'dê'], ['đ', 'đê'], ['e', 'e'], ['ê', 'ê'], ['g', 'giê'], ['h', 'hát'], ['i', 'i'], ['k', 'ca'], ['l', 'e-lờ'], ['m', 'em-mờ'], ['n', 'en-nờ'], ['o', 'o'], ['ô', 'ô'], ['ơ', 'ơ'], ['p', 'pê'], ['q', 'quy'], ['r', 'e-rờ'], ['s', 'ét-xì'], ['t', 'tê'], ['u', 'u'], ['ư', 'ư'], ['v', 'vê'], ['x', 'ích-xì'], ['y', 'i dài']];
+const kcTCrows = k => typeof TC_KT !== 'undefined' ? `<table class="kct kctv">${TC_KT[k].map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}${r[2] ? `<div class="kcsm">Ví dụ: <i>${r[2]}</i></div>` : ''}</td></tr>`).join('')}</table><div class="kcsrc">📚 Theo đề cương ôn tập của cô (nguyên văn)</div>` : '';
+const KC_TV = [
+  {id: 'v_abc', sk: 'abc', ico: '🔤', t: 'Bảng chữ cái tiếng Việt', q: 'Bảng chữ cái có bao nhiêu chữ cái?',
+    b: () => `Có <b>29 chữ cái</b>. Bấm để nghe tên chữ:<div class="kcabc">${KC_ABC.map(([c, n]) => `<button class="kcl" data-say="${c} – ${n}"><b>${c}</b><small>${n}</small></button>`).join('')}</div><div class="kcsm">Xếp tên theo thứ tự bảng chữ cái: so <b>chữ cái đầu</b> của tên.</div>`},
+  {id: 'v_quytac', sk: 'ct_quytac', ico: '✍️', t: 'Chính tả: c/k, g/gh, ng/ngh', q: 'Khi nào viết k, gh, ngh?',
+    b: () => `Viết <b>k, gh, ngh</b> khi đứng trước <b>i, e, ê</b>. Còn lại viết <b>c, g, ng</b>.<table class="kct"><tr><td><b>k</b></td><td>kì, kẻ, kể</td><td><b>c</b></td><td>ca, cô, cú</td></tr><tr><td><b>gh</b></td><td>ghi, ghe, ghế</td><td><b>g</b></td><td>ga, gỗ, gù</td></tr><tr><td><b>ngh</b></td><td>nghỉ, nghe, nghề</td><td><b>ng</b></td><td>ngà, ngõ, ngủ</td></tr></table>`},
+  {id: 'v_phanbiet', sk: 'ct_phanbiet', ico: '👂', t: 'Chính tả phân biệt', q: 'Hay nhầm những âm, vần nào?',
+    b: () => `<table class="kct"><tr><td><b>s / x</b></td><td>sân trường · xa xôi</td></tr><tr><td><b>ch / tr</b></td><td>che chở · tre xanh</td></tr><tr><td><b>l / n</b></td><td>lo lắng · nồi cơm</td></tr><tr><td><b>r / d / gi</b></td><td>rổ rá · dỗ dành · giỏ hoa</td></tr><tr><td><b>dấu hỏi / ngã</b></td><td>nghỉ ngơi · suy nghĩ</td></tr></table><div class="kcsm">Mẹo: đọc chậm, nghĩ nghĩa của từ; khi chưa chắc thì xem lại trong sách.</div>`},
+  {id: 'v_tuloai', sk: 'tuloai', ico: '🏷️', t: 'Từ chỉ sự vật, hoạt động, đặc điểm', q: 'Từ chỉ sự vật, hoạt động, đặc điểm là gì?', b: () => kcTCrows('tuloai')},
+  {id: 'v_maucau', sk: 'kieucau', ico: '💬', t: 'Câu giới thiệu, nêu hoạt động, nêu đặc điểm', q: 'Ba kiểu câu đã học là gì?',
+    b: () => kcTCrows('maucau') + `<div class="kcsm">Câu hỏi để nhận ra: <b>Ai (cái gì) là gì?</b> · <b>Ai (con gì) làm gì?</b> · <b>Ai (cái gì) thế nào?</b></div>`},
+  {id: 'v_daucau', sk: 'daucau', ico: '❗', t: 'Dấu chấm, dấu phẩy, dấu chấm hỏi, dấu chấm than', q: 'Mỗi dấu câu dùng khi nào?', b: () => kcTCrows('daucau')},
+  {id: 'v_viethoa', sk: 'viethoa', ico: '🅰️', t: 'Viết hoa', q: 'Những chữ nào phải viết hoa?',
+    b: () => `• Chữ cái <b>đầu câu</b>.<br>• <b>Tên riêng của người</b>: viết hoa chữ cái đầu của mỗi tiếng — <i>Nguyễn Văn An, Trần Thị Mai</i>.<br>• <b>Tên riêng của địa danh</b>: <i>Hà Nội, Việt Nam</i>; <i>sông Hồng, núi Tản Viên</i> (chữ <i>sông, núi</i> không viết hoa).`},
+  {id: 'v_trainghia', sk: 'trainghia', ico: '🔁', t: 'Từ có nghĩa trái ngược nhau', q: 'Tìm từ trái nghĩa với: cao, ngày, nhanh.',
+    b: () => `<div class="kcpairs">${[['cao', 'thấp'], ['to', 'nhỏ'], ['ngày', 'đêm'], ['nhanh', 'chậm'], ['nóng', 'lạnh'], ['vui', 'buồn'], ['sạch', 'bẩn'], ['chăm chỉ', 'lười biếng'], ['đầy', 'vơi'], ['dài', 'ngắn']].map(p => `<span>${p[0]} ↔ ${p[1]}</span>`).join('')}</div>`},
+  {id: 'v_vontu', sk: 'tungu', ico: '📚', t: 'Vốn từ theo chủ điểm', q: 'Kể từ ngữ chỉ tình cảm gia đình, bạn bè.',
+    b: () => typeof DC_KT !== 'undefined' ? `<table class="kct kctv">${DC_KT.vontu.rows.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}<div class="kcsm"><i>${esc(r[2])}</i></div></td></tr>`).join('')}</table>` : ''},
+  {id: 'v_loinoi', sk: 'loinoi', ico: '🙏', t: 'Lời nói lịch sự', q: 'Khi được giúp đỡ, em nói gì?',
+    b: () => `<table class="kct"><tr><td>Chào hỏi</td><td>Cháu chào bác ạ! · Chào bạn!</td></tr><tr><td>Cảm ơn</td><td>Cháu cảm ơn cô ạ!</td></tr><tr><td>Xin lỗi</td><td>Tớ xin lỗi, tớ không cố ý.</td></tr><tr><td>Đề nghị</td><td>Bạn cho mình mượn thước nhé!</td></tr></table><div class="kcsm">Nói với người lớn nhớ thêm <b>ạ</b>, nhìn vào người nghe.</div>`}
+];
+/* ---------------- tiện ích hiển thị ---------------- */
+const kcAll = () => [...KC_TOAN, ...KC_TV];
+const kcColor = c => c.cd !== undefined ? KC_COL[c.cd % KC_COL.length] : c.sk ? '#16a34a' : '#7c3aed';
+function kcCardHTML(c, o = {}) {
+  if (c.tbl) return `<div class="kc tbl" style="--c:${kcColor(c)}">${kcTableHTML(c.tbl, o.hide)}${o.noLinks ? '' : kcLinks(c)}</div>`;
+  const body = typeof c.b === 'function' ? c.b() : c.b, say = c.t + '. ' + strip(body).replace(/\s+/g, ' ').slice(0, 400);
+  return `<div class="kc" style="--c:${kcColor(c)}"><div class="kch"><span class="kci">${c.ico}</span><b>${esc(c.t)}</b>${speakBtn(say)}</div><div class="kcb">${body}</div>${o.noLinks ? '' : kcLinks(c)}</div>`;
+}
+function kcLinks(c) {
+  const ls = (c.ls || []).filter(n => n !== UI.toanL || CUR !== 'toan').slice(0, 4), t = c.dd && ddTool(c.dd);
+  if (!ls.length && !t) return '';
+  return `<div class="kcfoot">${ls.map(n => `<button class="kcbtn" data-kcl="${n}">📘 Bài ${n}</button>`).join('')}${t && !(CUR === 'dodung' && UI.dd === c.dd) ? `<button class="kcbtn" data-kcd="${c.dd}">${t[1]} ${esc(t[2])}</button>` : ''}</div>`;
+}
+function kcBind(root) {
+  bindSay(root); kcBindTables(root);
+  $$('[data-kcl]', root).forEach(b => b.onclick = () => go('toan', +b.dataset.kcl));
+  $$('[data-kcd]', root).forEach(b => b.onclick = () => go('dodung', b.dataset.kcd));
+}
+const kcBlock = (cards, title = '📇 Thẻ cần nhớ', more) => cards.length ? `<div class="card sec kcblock"><h3>${title}</h3><div class="kcgrid">${cards.map(c => kcCardHTML(c)).join('')}</div>${more ? `<div class="row" style="margin-top:8px">${more}</div>` : ''}</div>` : '';
+/* ---------------- 🃏 LUYỆN LẬT THẺ ---------------- */
+function kcDeckFacts(cards) {
+  const out = [];
+  cards.forEach(c => { if (c.tbl) KC_TBL[c.tbl].groups.forEach(g => g.f.forEach(f => out.push({front: `<div class="kcbig">${f[0]} = ?</div>`, back: `<div class="kcbig">${f[0]} = <b>${f[1]}</b></div>${kcExplain(f[2])}`, say: kcSayFact(f[0]) + ' bằng ' + f[1]})));
+    else out.push({front: `<div class="kch2">${c.ico} ${esc(c.t)}</div><div class="kcq">❓ ${esc(c.q || c.t)}</div>`, back: kcCardHTML(c, {noLinks: true}), say: c.t}); });
+  return out;
+}
+function kcFlip(cards, title, back) {
+  const deck = shuffle(kcDeckFacts(cards)), total = deck.length; let known = 0, again = 0;
+  const show = () => {
+    if (!deck.length) { addStars(2); confetti(); V().innerHTML = `<div class="card sec kcflipdone"><h2>🎉 Xong bộ thẻ “${esc(title)}”!</h2><p>Con đã nhớ hết <b>${total}</b> thẻ (ôn lại ${again} lần). Được thưởng ⭐⭐</p><div class="row"><button class="btn ok" id="kcagain">🔁 Luyện lại</button><button class="btn ghost" id="kcback">← Quay lại</button></div></div>`;
+      $('#kcagain').onclick = () => kcFlip(cards, title, back); $('#kcback').onclick = back; ddSay('Giỏi quá! Con đã nhớ hết bộ thẻ'); return; }
+    const f = deck[0];
+    V().innerHTML = `<div class="sec row" style="justify-content:space-between"><button class="btn ghost" id="kcback">← Quay lại</button><b>🃏 ${esc(title)}</b><span class="tag">Đã nhớ ${known}/${total}</span></div>
+      <div class="kcprog"><i style="width:${known / total * 100}%"></i></div>
+      <div class="kcflip" id="kcfl"><div class="kcin"><div class="kcfront">${f.front}<div class="kchint">👆 Bấm để lật thẻ</div></div><div class="kcback">${f.back}</div></div></div>
+      <div class="row kcans" style="justify-content:center"><button class="btn bad" id="kcno" disabled>🔁 Chưa nhớ</button><button class="btn ok" id="kcyes" disabled>✅ Nhớ rồi</button></div>`;
+    bindSay(V());
+    $('#kcfl').onclick = e => { if (e.target.closest('[data-say]')) return; const fl = $('#kcfl'); fl.classList.toggle('on'); if (fl.classList.contains('on')) { $('#kcno').disabled = $('#kcyes').disabled = false; ddSay(f.say); } };
+    $('#kcyes').onclick = () => { deck.shift(); known++; show(); };
+    $('#kcno').onclick = () => { deck.push(deck.shift()); again++; show(); };
+    $('#kcback').onclick = back;
+  };
+  show();
+}
+/* ---------------- 🖨️ IN THẺ ---------------- */
+function kcPrint(cards, title) {
+  const tbls = cards.filter(c => c.tbl), other = cards.filter(c => !c.tbl), secs = [];
+  if (tbls.length) secs.push({h: 'Bảng tính cần thuộc', html: `<div class="kcprint-t">${tbls.map(c => kcTableHTML(c.tbl, false, true)).join('')}</div>`});
+  if (other.length) secs.push({h: 'Thẻ cần nhớ (cắt theo đường nét đứt)', html: `<div class="kcprint">${other.map(c => kcCardHTML(c, {noLinks: true})).join('')}</div>`});
+  printDoc({title, subject: cards[0] && cards[0].sk ? 'tv' : 'toan', headSub: 'Thẻ cần nhớ', noInfo: true, sections: secs});
+}
+/* ---------------- TAB 📇 THẺ CẦN NHỚ ---------------- */
+VIEWS.the = arg => {
+  ddClear(); if (arg) Object.assign(UI, typeof arg === 'string' ? {kcSub: 'toan', kcDeck: arg} : arg);
+  const sub = UI.kcSub || 'toan';
+  let decks;
+  if (sub === 'toan') decks = [{k: 'bang', ico: '🧮', t: 'Bảng cộng, trừ, nhân, chia', cards: KC_TOAN.filter(c => c.tbl)}, ...TOAN.map((C, ci) => ({k: 'cd' + ci, ico: String(ci + 1), t: C.t, cards: KC_TOAN.filter(c => c.cd === ci)})).filter(d => d.cards.length)];
+  else if (sub === 'tv') decks = [{k: 'tvall', ico: '📖', t: 'Tất cả kiến thức Tiếng Việt', cards: KC_TV}, ...KC_TV.map(c => ({k: c.id, ico: c.ico, t: c.t, cards: [c]}))];
+  else decks = UNITS.map(u => ({k: 'u' + u.n, ico: u.n, t: `Unit ${u.n}. ${u.t}`, unit: u}));
+  let D = decks.find(d => d.k === UI.kcDeck) || decks[0]; UI.kcDeck = D.k;
+  const hide = !!UI.kcHide;
+  let main;
+  if (D.unit) { const u = D.unit;
+    main = `<div class="kc" style="--c:#7c3aed"><div class="kch"><span class="kci">🔤</span><b>Unit ${u.n}. ${esc(u.t)}</b>${speakBtn(u.w.map(w => w[0]).join(', '), 'en')}</div><div class="kcb"><div class="small muted">${esc(u.vi)} · Âm: <b>${u.L}</b> ${u.snd}</div>
+      <div class="kcvocab">${u.w.map(w => `<button class="kcl" data-say="${esc(w[0])}" data-lang="en">${emoHTML(w[2])}<b>${esc(w[0])}</b><small>${esc(w[1])}</small></button>`).join('')}</div>
+      <div class="kch2" style="margin-top:8px">🗣️ Mẫu câu</div>${u.p.map(p => `<div class="kcpat"><b>${esc(p[0])}</b> ${speakBtn(p[0].replace(' – ', '. '), 'en')}<br><span class="muted">${esc(p[1])}</span></div>`).join('')}</div>
+      <div class="kcfoot"><button class="kcbtn" data-kcu="${u.n}">📘 Mở Unit ${u.n}</button></div></div>`;
+  } else main = (D.k === 'bang' ? `<div class="row" style="margin-bottom:8px"><button class="btn ${hide ? 'toan' : 'ghost'}" id="kchide">${hide ? '👁 Hiện kết quả' : '🙈 Che kết quả để tự nhẩm'}</button></div>` : '')
+      + `<div class="kcgrid ${D.k === 'bang' ? 'wide' : ''}">${D.cards.map(c => kcCardHTML(c, {hide})).join('')}</div>`
+      + (D.k === 'bang' ? `<details class="sec"><summary><b>➕ Biết thêm: bảng nhân, chia 3 và 4</b> <span class="small muted">(lớp 3 mới học)</span></summary><div class="kcgrid wide">${['nhan3', 'chia3', 'nhan4', 'chia4'].map(k => `<div class="kc tbl" style="--c:#94a3b8">${kcTableHTML(k, hide)}</div>`).join('')}</div></details>` : '');
+  V().innerHTML = `<div class="hero kch-hero sec"><div class="big">📇</div><div><div class="small">Mỗi mục kiến thức một thẻ · bấm 🔊 để nghe đọc</div><h1>Thẻ cần nhớ</h1><div class="small">Xem – nghe – lật thẻ tự kiểm tra – in ra dán góc học tập.</div></div></div>
+    <div class="row sec">${[['toan', '➗ Toán'], ['tv', '📖 Tiếng Việt'], ['ta', '🔤 Tiếng Anh']].map(([k, t]) => `<button class="chip ${sub === k ? 'on' : ''}" data-kcs="${k}">${t}</button>`).join('')}</div>
+    <div class="split"><aside class="card side"><h3>📚 Bộ thẻ</h3><div class="ls" style="display:block">${decks.map(d => `<button class="${d.k === D.k ? 'cur' : ''}" data-kck="${d.k}"><span class="b">${d.ico}</span><span>${esc(d.t)}${d.cards ? `<br><span class="small muted">${d.cards.length} thẻ</span>` : ''}</span></button>`).join('')}</div></aside>
+    <section><div class="card sec"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">${esc(D.t)}</h2><div class="row">${D.cards ? `<button class="btn ok" id="kcfl">🃏 Luyện lật thẻ</button><button class="btn ghost" id="kcpr">🖨️ In bộ thẻ này</button>` : ''}${sub === 'toan' ? `<button class="btn ghost" id="kcpa">🖨️ In tất cả thẻ Toán</button>` : sub === 'tv' ? '' : ''}</div></div></div>${main}</section></div>`;
+  kcBind(V());
+  $$('[data-kcs]').forEach(b => b.onclick = () => { UI.kcSub = b.dataset.kcs; UI.kcDeck = null; go('the'); });
+  $$('[data-kck]').forEach(b => b.onclick = () => { UI.kcDeck = b.dataset.kck; go('the'); });
+  $$('[data-kcu]').forEach(b => b.onclick = () => go('ta', +b.dataset.kcu));
+  if ($('#kchide')) $('#kchide').onclick = () => { UI.kcHide = !hide; go('the'); };
+  if ($('#kcfl')) $('#kcfl').onclick = () => kcFlip(D.cards, D.t, () => go('the'));
+  if ($('#kcpr')) $('#kcpr').onclick = () => kcPrint(D.cards, 'Thẻ cần nhớ – ' + D.t);
+  if ($('#kcpa')) $('#kcpa').onclick = () => kcPrint(KC_TOAN, 'Thẻ cần nhớ – Toán 2');
+};
+/* ---------------- gắn vào bài Toán, học cụ, Tiếng Việt ---------------- */
+const KC_LESSON_TBL = {8: ['T_cong'], 12: ['T_tru'], 33: ['T_cong', 'T_tru'], 39: ['T_nhan2'], 40: ['T_nhan5'], 43: ['T_chia2'], 44: ['T_chia5'], 45: ['T_nhan2', 'T_nhan5', 'T_chia2', 'T_chia5'], 71: ['T_nhan2', 'T_nhan5', 'T_chia2', 'T_chia5'], 69: ['T_cong', 'T_tru']};
+const _toanKC = VIEWS.toan;
+VIEWS.toan = arg => { _toanKC(arg); const L = TOAN_LESSON[UI.toanL]; if (!L) return;
+  const cards = KC_TOAN.filter(c => !c.tbl && c.ls.includes(L.n)), tb = (KC_LESSON_TBL[L.n] || []).map(id => KC_TOAN.find(c => c.id === id));
+  const all = [...cards, ...tb]; if (!all.length) return;
+  const first = $('#view section .card.sec'); if (!first) return;
+  first.insertAdjacentHTML('afterend', kcBlock(all, `📇 Thẻ cần nhớ của bài ${L.n}`, `<button class="btn ok sm" id="kcl_fl">🃏 Luyện lật thẻ</button><button class="btn ghost sm" id="kcl_pr">🖨️ In thẻ</button><button class="btn ghost sm" id="kcl_all">📇 Xem tất cả thẻ Toán</button>`));
+  const blk = $('#view .kcblock'); kcBind(blk);
+  $('#kcl_fl').onclick = () => kcFlip(all, `Bài ${L.n}. ${L.t}`, () => go('toan', L.n));
+  $('#kcl_pr').onclick = () => kcPrint(all, `Thẻ cần nhớ – Bài ${L.n}. ${L.t}`);
+  $('#kcl_all').onclick = () => go('the', {kcSub: 'toan', kcDeck: 'cd' + L.cd}); };
+const _ddKC = VIEWS.dodung;
+VIEWS.dodung = arg => { _ddKC(arg); const t = UI.dd && ddTool(UI.dd); if (!t) return;
+  const cards = KC_TOAN.filter(c => c.dd === t[0]); if (!cards.length) return;
+  $('#ddbox').insertAdjacentHTML('afterend', kcBlock(cards, '📇 Thẻ cần nhớ khi dùng ' + esc(t[2]), `<button class="btn ok sm" id="kcd_fl">🃏 Luyện lật thẻ</button><button class="btn ghost sm" id="kcd_pr">🖨️ In thẻ</button>`));
+  const blk = $('#view .kcblock'); kcBind(blk);
+  $('#kcd_fl').onclick = () => kcFlip(cards, t[2], () => go('dodung', t[0]));
+  $('#kcd_pr').onclick = () => kcPrint(cards, 'Thẻ cần nhớ – ' + t[2]); };
+const _tvKC = VIEWS.tv;
+VIEWS.tv = arg => { _tvKC(arg); if (UI.tvTab !== 'lt' || !UI.tvL) return;
+  const [tap, b] = UI.tvL.split('-').map(Number), ci = cdOf(tap, b); if (ci < 0) return;
+  const cards = KC_TV.filter(c => CD_SKILLS[ci].includes(c.sk)); const first = $('#view section .card.sec'); if (!cards.length || !first) return;
+  first.insertAdjacentHTML('afterend', kcBlock(cards, '📇 Thẻ cần nhớ của chủ điểm', `<button class="btn ok sm" id="kct_fl">🃏 Luyện lật thẻ</button><button class="btn ghost sm" id="kct_pr">🖨️ In thẻ</button><button class="btn ghost sm" id="kct_all">📇 Tất cả thẻ Tiếng Việt</button>`));
+  const blk = $('#view .kcblock'); kcBind(blk); blk.classList.add('kccollapse');
+  $('#kct_fl').onclick = () => kcFlip(cards, CD[ci].name, () => go('tv'));
+  $('#kct_pr').onclick = () => kcPrint(cards, 'Thẻ cần nhớ – ' + CD[ci].name);
+  $('#kct_all').onclick = () => go('the', {kcSub: 'tv', kcDeck: 'tvall'}); };
 
 /* ---------- khởi động app ---------- */
 init(); paintHeader(); ensureDay();
